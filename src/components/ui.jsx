@@ -98,26 +98,51 @@ export const BrassLabel = ({ items, style = {} }) => (
     fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', ...style,
   }}>
     <span className="screw" style={{ left: 9 }} aria-hidden="true" />
-    {items.map((x, i) => (
-      <span key={x} style={{ whiteSpace: 'nowrap' }}>{i > 0 && <span aria-hidden="true" style={{ margin: '0 9px', opacity: 0.55 }}>·</span>}{x}</span>
+    {items.map((x) => (
+      <span key={x} style={{ whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 7, margin: '0 8px' }}>
+        <span aria-hidden="true" style={{ width: 4, height: 4, borderRadius: '50%', background: C.ink, opacity: 0.6 }} />{x}
+      </span>
     ))}
     <span className="screw" style={{ right: 9 }} aria-hidden="true" />
   </div>
 );
 
-/* Little paper tag on a string: "What this shows: Leadership" */
-export const ShowsTag = ({ label, value, line, style = {} }) => (
-  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', ...style }}>
-    <svg width="2" height="22" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="22" stroke={C.brass} strokeWidth="2" strokeDasharray="3 3" /></svg>
-    <div style={{
-      position: 'relative', background: C.sand, color: C.ink, border: `2px solid ${C.ink}`, borderRadius: '14px 14px 6px 6px',
-      padding: '16px 18px 12px', textAlign: 'center', maxWidth: 300, transform: 'rotate(-1.5deg)',
-    }}>
-      <span aria-hidden="true" style={{ position: 'absolute', top: 5, left: '50%', marginLeft: -5, width: 10, height: 10, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
-      <span style={{ display: 'block', fontFamily: F.label, fontSize: 10, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.matcha, marginTop: 4 }}>{label}</span>
-      <span style={{ display: 'block', fontFamily: F.display, fontSize: 22, lineHeight: 1.15, marginTop: 2 }}>{value}</span>
-      {line && <span style={{ display: 'block', fontFamily: F.hand, fontSize: 21, lineHeight: 1.15, marginTop: 4 }}>{line}</span>}
-    </div>
+/* Quiescent cover, drawn as vectors so it stays sharp at any size (the old logo file was 203px) */
+export const QuiescentMark = ({ size = 160, color = C.ink, inner = '#E4EFDC' }) => (
+  <svg viewBox="0 0 200 200" role="img" aria-label="Quiescent logo" style={{ width: size, height: size, flexShrink: 0 }}>
+    <g fill={color}>
+      <ellipse cx="100" cy="40" rx="13" ry="15" />
+      <ellipse cx="52" cy="62" rx="12" ry="19" transform="rotate(-42 52 62)" />
+      <ellipse cx="148" cy="62" rx="12" ry="19" transform="rotate(42 148 62)" />
+      <ellipse cx="52" cy="148" rx="12" ry="19" transform="rotate(42 52 148)" />
+      <path d="M118 140 L170 182 L132 160 Z" />
+      <circle cx="100" cy="104" r="62" />
+    </g>
+    <circle cx="100" cy="104" r="40" fill={inner} />
+    <g fill="none" stroke={color} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M72 100 Q86 89 100 103 Q114 89 128 100" />
+      <path d="M72 114 Q86 103 100 117 Q114 103 128 114" />
+      <path d="M100 103 V117" />
+    </g>
+  </svg>
+);
+
+export const QuiescentCover = ({ height = 240, compact = false, style = {} }) => (
+  <div style={{
+    height, position: 'relative', overflow: 'hidden', background: '#CFE3C6', color: C.ink,
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: compact ? 14 : 'clamp(16px, 3vw, 36px)', flexWrap: 'wrap', padding: 16, ...style,
+  }}>
+    <svg aria-hidden="true" width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.35 }}>
+      <defs><pattern id="qlines" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 27.5 H28" stroke="#9DC09A" strokeWidth="1" /></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#qlines)" />
+    </svg>
+    <span style={{ position: 'relative', display: 'flex' }}><QuiescentMark size={typeof height === 'number' ? Math.min(compact ? 110 : 170, height * (compact ? 0.62 : 0.66)) : (compact ? 110 : 'clamp(110px, 14vw, 170px)')} /></span>
+    {!compact && (
+      <span style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <span style={{ fontFamily: F.display, fontSize: 'clamp(34px, 4.6vw, 58px)', lineHeight: 1 }}>Quiescent</span>
+        <span style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(15px, 1.6vw, 19px)', color: C.inkSoft }}>Turn world knowledge into your own.</span>
+      </span>
+    )}
   </div>
 );
 

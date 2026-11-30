@@ -123,7 +123,7 @@ const Register = () => {
         <div style={{ height: 14 }} />
       </div>
 
-      <a href={LINKS.resume} download="Tam-Mai-Resume.pdf" className="read-btn" style={{
+      <a href={LINKS.resume} download="Tam-Mai-Resume.pdf" className="read-btn" aria-label="Take receipt: download my resume" style={{
         marginTop: 26, display: 'inline-flex', alignItems: 'center', gap: 10, minHeight: 48, padding: '0 22px', borderRadius: 999,
         background: C.gold, color: C.ink, border: `2px solid ${C.ink}`, boxShadow: `3px 3px 0 ${C.ink}`, textDecoration: 'none',
         fontFamily: F.label, fontSize: 13, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', transition: 'background .2s, color .2s',
@@ -131,7 +131,6 @@ const Register = () => {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg>
         {H.take}
       </a>
-      <span style={{ marginTop: 8, fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', color: C.muted, textTransform: 'uppercase' }}>{H.takeNote}</span>
     </div>
   );
 };
@@ -151,7 +150,6 @@ export const SayHi = () => (
             <ArrowLink href={LINKS.linkedin} external diagonal gap={12}>LinkedIn</ArrowLink>
             <ArrowLink href={LINKS.github} external diagonal gap={12}>GitHub</ArrowLink>
           </div>
-          <p style={{ margin: 0, maxWidth: 440, fontFamily: F.body, fontStyle: 'italic', fontSize: 16, lineHeight: 1.5, color: C.muted }}>{H.privacy}</p>
         </Reveal>
         <div style={{ flex: '1 1 340px', minWidth: 0 }}>
           <Register />

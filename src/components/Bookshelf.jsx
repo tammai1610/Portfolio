@@ -61,7 +61,6 @@ export const Bookshelf = () => {
             <span style={{ width: 14, height: 26, background: C.inkSoft }} />
             <span style={{ width: 14, height: 26, background: C.inkSoft }} />
           </div>
-          <p style={{ margin: '12px 0 0', fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', color: C.dust }}>{SHELF.panelHint.toUpperCase()}</p>
         </div>
 
         {/* takeaway panel */}
@@ -105,7 +104,7 @@ export const Bookshelf = () => {
               }}>
                 <span style={{ position: 'absolute', top: -10, left: '50%', marginLeft: -24, width: 48, height: 16, background: 'rgba(237,190,92,0.75)' }} />
                 <Photo src={d.src} alt={d.caption} tint={DISH_TINT[i % 5]} style={{ height: 170 }} />
-                <figcaption style={{ marginTop: 10, fontFamily: F.hand, fontSize: 23, lineHeight: 1.1, textAlign: 'center' }}>{d.caption}</figcaption>
+                <figcaption style={{ marginTop: 10, fontFamily: F.hand, fontSize: 17, lineHeight: 1.25, textAlign: 'center' }}>{d.caption}</figcaption>
               </figure>
             </Reveal>
           ))}

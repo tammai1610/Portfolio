@@ -19,7 +19,7 @@ const Pin = () => (
 
 const Print = ({ p, i, open, onToggle }) => (
   <button type="button" className="print" aria-expanded={open} aria-controls="print-back"
-    onClick={onToggle} aria-label={`${p.company}, ${p.role}, ${p.dates}. ${p.outcome}. ${open ? 'Close' : 'Open'} details`}
+    onClick={onToggle} aria-label={`${p.company}, ${p.role}, ${p.dates}. ${open ? 'Close' : 'Open'} details`}
     style={{
       position: 'relative', width: 250, flexShrink: 0, marginTop: DROP[i % 4], rotate: TILT[i % 4], cursor: 'pointer', textAlign: 'left',
       background: C.card, color: C.ink, border: `1.5px solid ${open ? C.red : C.ink}`, padding: '12px 12px 14px', font: 'inherit',
@@ -31,7 +31,6 @@ const Print = ({ p, i, open, onToggle }) => (
     <span style={{ display: 'block', marginTop: 12, fontFamily: F.display, fontSize: 22, lineHeight: 1.1 }}>{p.company}</span>
     <span style={{ display: 'block', marginTop: 4, fontFamily: F.body, fontSize: 15, lineHeight: 1.3, color: C.inkSoft }}>{p.role}</span>
     <span style={{ display: 'block', marginTop: 6, fontFamily: F.label, fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.matcha }}>{p.dates}</span>
-    <span style={{ display: 'block', marginTop: 10, paddingTop: 8, borderTop: `1px dashed ${C.sageDim}`, fontFamily: F.hand, fontSize: 23, lineHeight: 1.05, color: C.red }}>{p.outcome}</span>
   </button>
 );
 
@@ -48,7 +47,7 @@ const List = ({ title, items, dot }) => (
   </div>
 );
 
-/* The back of the print: responsibilities, impact, lesson */
+/* The back of the print: what I did and the impact */
 const Back = ({ p, onClose }) => (
   <div id="print-back" key={p.id} className="pop" role="region" aria-label={`${p.company} details`} style={{
     marginTop: 40, background: C.card, border: `2px solid ${C.ink}`, borderRadius: 12, boxShadow: `8px 8px 0 ${C.matcha}`,
@@ -65,50 +64,15 @@ const Back = ({ p, onClose }) => (
     <div style={{ marginTop: 24, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '28px 40px' }}>
       <List title={X.labels.resp} items={p.resp} />
       <List title={X.labels.impact} items={p.impact} dot="sq" />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-        <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.matcha }}>{X.labels.lesson}</span>
-        <p style={{ margin: 0, fontFamily: F.body, fontStyle: 'italic', fontSize: 22, lineHeight: 1.45 }}><span className="hl">{p.lesson}</span></p>
-        {p.proof.length > 0 && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 'auto' }}>
-            {p.proof.map((l) => {
-              const internal = l.href.startsWith('#');
-              return <ArrowLink key={l.label} href={l.href} external={!internal} diagonal={!internal} gap={14} style={{ fontSize: 12, alignSelf: 'flex-start' }}>{l.label}</ArrowLink>;
-            })}
-          </div>
-        )}
-      </div>
     </div>
-  </div>
-);
-
-/* One row per stop: the number and where to check it */
-const ProofTable = () => (
-  <div style={{ overflowX: 'auto', border: `2px solid ${C.ink}`, borderRadius: 12, background: C.card }}>
-    <table style={{ width: '100%', minWidth: 560, borderCollapse: 'collapse', color: C.ink }}>
-      <thead>
-        <tr style={{ background: C.ink, color: C.paper }}>
-          {X.proofCols.map((h) => (
-            <th key={h} scope="col" style={{ textAlign: 'left', padding: '12px 18px', fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase' }}>{h}</th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {X.prints.map((p, i) => {
-          const doc = p.proof.find((l) => !l.href.startsWith('#'));
-          return (
-            <tr key={p.id} style={{ borderTop: i ? `1px dashed ${C.sageDim}` : 'none' }}>
-              <th scope="row" style={{ textAlign: 'left', padding: '14px 18px', fontFamily: F.display, fontWeight: 400, fontSize: 20, whiteSpace: 'nowrap' }}>{p.company}</th>
-              <td style={{ padding: '14px 18px', fontFamily: F.body, fontSize: 18, lineHeight: 1.4 }}>{p.outcome}</td>
-              <td style={{ padding: '6px 18px', fontFamily: F.label, fontSize: 12 }}>
-                {doc
-                  ? <ArrowLink href={doc.href} external diagonal gap={10} style={{ fontSize: 11 }}>{doc.label}</ArrowLink>
-                  : <span style={{ color: C.muted, letterSpacing: '0.06em' }}>ON MY RESUME</span>}
-              </td>
-            </tr>
-          );
+    {p.links.length > 0 && (
+      <div style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: '4px 28px' }}>
+        {p.links.map((l) => {
+          const internal = l.href.startsWith('#');
+          return <ArrowLink key={l.label} href={l.href} external={!internal} diagonal={!internal} gap={14} style={{ fontSize: 12 }}>{l.label}</ArrowLink>;
         })}
-      </tbody>
-    </table>
+      </div>
+    )}
   </div>
 );
 
@@ -126,10 +90,7 @@ export const Experience = () => {
     <section id="experience" ref={ref} style={{ maxWidth: 1240, margin: '0 auto', padding: '96px 24px 96px', color: C.ink }}>
       <Reveal>
         <SectionLabel n="02">{X.label}</SectionLabel>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '12px 32px' }}>
-          <BigTitle>{X.title}</BigTitle>
-          <p style={{ margin: '0 0 12px', fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.muted }}>{X.hint}</p>
-        </div>
+        <BigTitle>{X.title}</BigTitle>
       </Reveal>
 
       <Reveal style={{ marginTop: 40 }}>
@@ -148,13 +109,7 @@ export const Experience = () => {
 
       {current && <Back p={current} onClose={() => setOpen(null)} />}
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, margin: '72px 0 28px' }}>
-        <div style={{ flex: 1, height: 1, background: C.sageDim }} />
-        <span style={{ fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' }}>{X.proofLabel}</span>
-        <div style={{ flex: 1, height: 1, background: C.sageDim }} />
-      </div>
-      <Reveal><ProofTable /></Reveal>
-      <div style={{ marginTop: 52 }}>
+      <div style={{ marginTop: 80 }}>
         <LetterCards letters={X.letters} />
       </div>
     </section>

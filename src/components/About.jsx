@@ -158,7 +158,7 @@ const Story = ({ c }) => {
               transform: `rotate(${['-3deg', '2.5deg', '-1.5deg'][k % 3]})`, boxShadow: '0 8px 18px rgba(15,32,56,0.16)',
             }}>
               <Photo src={p.src} alt={p.caption} style={{ height: 'min(180px, 38vw)' }} />
-              <figcaption style={{ marginTop: 8, fontFamily: F.hand, fontSize: 21, lineHeight: 1.05, textAlign: 'center' }}>{p.caption}</figcaption>
+              <figcaption style={{ marginTop: 8, fontFamily: F.hand, fontSize: 16, lineHeight: 1.2, textAlign: 'center' }}>{p.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -175,7 +175,7 @@ const Story = ({ c }) => {
             backgroundImage: `repeating-linear-gradient(0deg, transparent 0 35px, ${C.glass} 35px 36px)`,
           }}>
             <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.muted, textTransform: 'uppercase' }}>{c.noteTitle}</span>
-            <p style={{ margin: '8px 0 0', fontFamily: F.hand, fontSize: 28, lineHeight: '36px' }}>{c.text}</p>
+            <p style={{ margin: '8px 0 0', fontFamily: F.hand, fontSize: 21, lineHeight: '36px' }}>{c.text}</p>
           </div>
         </div>
       </div>
@@ -210,10 +210,7 @@ export const About = () => {
     <section id="about" ref={ref} style={{ maxWidth: 1240, margin: '0 auto', padding: '96px 24px 88px', color: C.ink }}>
       <Reveal>
         <SectionLabel n="04">{A.label}</SectionLabel>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '12px 32px' }}>
-          <BigTitle>{A.title}</BigTitle>
-          <p style={{ margin: '0 0 12px', fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.muted }}>{A.hint}</p>
-        </div>
+        <BigTitle>{A.title}</BigTitle>
       </Reveal>
 
       {/* the oak rack */}
@@ -227,16 +224,11 @@ export const About = () => {
         </div>
       </div>
 
-      <div id="charm-story" aria-live="polite" style={{ marginTop: 56, minHeight: 120 }}>
-        {story ? <div key={story.id} className="pop"><Story c={story} /></div> : (
-          <p style={{ margin: 0, textAlign: 'center', fontFamily: F.hand, fontSize: 26, color: C.muted }}>
-            {active ? '…' : 'Each charm has a little story.'}
-          </p>
-        )}
+      <div id="charm-story" aria-live="polite" style={{ marginTop: 56 }}>
+        {story && <div key={story.id} className="pop"><Story c={story} /></div>}
       </div>
 
       <div style={{ marginTop: 56, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '8px 20px', textAlign: 'center' }}>
-        <span style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 18, color: C.inkSoft }}>{A.lab.line}</span>
         <ArrowLink href="#/lab" gap={18} style={{ fontSize: 12 }}>{A.lab.label}</ArrowLink>
       </div>
     </section>

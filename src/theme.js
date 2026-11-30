@@ -26,9 +26,9 @@ export const F = {
   display: "'DM Serif Display', Georgia, serif",
   body:    "'Caladea', Cambria, Georgia, serif",
   label:   "'Be Vietnam Pro', system-ui, sans-serif",
-  hand:    "'Caveat', cursive",
+  hand:    "'Kalam', 'Comic Neue', cursive",
   mono:    "'Courier Prime', ui-monospace, Menlo, monospace",
 };
 
 export const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@500;600;700&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap';
+  'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@500;600;700&family=Kalam:wght@300;400&family=Courier+Prime:wght@400;700&display=swap';

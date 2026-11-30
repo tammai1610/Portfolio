@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { C, F } from '../theme';
 import { PROJECTS as P } from '../data';
 import { note, useLinger } from '../track';
-import { SectionLabel, BigTitle, Reveal, ArrowLink, Photo } from './ui';
+import { SectionLabel, BigTitle, Reveal, ArrowLink, Photo, QuiescentCover } from './ui';
 
 const STYLE = [
   { magnet: C.red, shape: '50%', tilt: '-1.5deg' },
@@ -54,7 +54,8 @@ const TabIcon = ({ id }) => (
 );
 
 const Poster = ({ p }) => (
-  p.poster === 'shop' ? <ShopPoster />
+  p.poster === 'quiescent' ? <QuiescentCover height={160} compact />
+    : p.poster === 'shop' ? <ShopPoster />
     : p.poster === 'observatory' ? <ObservatoryPoster />
       : p.poster === 'finpulse' ? <FinPulsePoster />
         : <Photo src={p.image} alt="" tint={C.sand} style={{ height: 160 }} />
@@ -77,9 +78,6 @@ const Magnet = ({ p, i, onOpen }) => {
       <Poster p={p} />
       <span style={{ fontFamily: F.display, fontSize: 27, lineHeight: 1.1 }}>{p.name}</span>
       <span style={{ fontFamily: F.body, fontSize: 18, lineHeight: 1.45, flex: 1 }}>{p.line}</span>
-      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.matcha }}>
-        Flip it over <span aria-hidden="true">↻</span>
-      </span>
     </button>
   );
 };
@@ -187,7 +185,6 @@ export const Magnets = () => {
               </button>
             );
           })}
-          <span style={{ marginLeft: 'auto', fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.inkSoft }} className="hide-sm">{P.hint}</span>
         </div>
 
         <div id="magnet-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} key={tab} className="pop"

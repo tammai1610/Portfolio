@@ -73,10 +73,10 @@ const Counter = () => (
         <div style={{
           background: C.card, border: `2px solid ${C.ink}`, padding: '30px 28px 26px',
           backgroundImage: `repeating-linear-gradient(0deg, transparent 0 37px, ${C.glass} 37px 38px)`,
-          display: 'flex', flexDirection: 'column', gap: 12, flex: 1, justifyContent: 'center',
+          display: 'flex', flexDirection: 'column', gap: 12, flex: 1, justifyContent: 'flex-start',
         }}>
           <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.muted, textTransform: 'uppercase' }}>{S.noteLabel}</span>
-          <p style={{ margin: 0, fontFamily: F.hand, fontSize: 28, lineHeight: '38px' }}>{S.note}</p>
+          <p style={{ margin: 0, fontFamily: F.hand, fontSize: 21, lineHeight: '38px' }}>{S.note}</p>
         </div>
       </div>
     </Reveal>
