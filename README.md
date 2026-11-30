@@ -1,59 +1,46 @@
-# Tam Mai Portfolio
+# Tam's Souvenir Shop
 
-Personal portfolio website showcasing my work as a Business Analytics student and aspiring Analytics Engineer.
+The portfolio of Tam Mai, Product Manager and Product Analyst. One long scroll where each section is a display in a small shop.
 
-## 🚀 Quick Start
+Built with Next.js (App Router) and TypeScript, plain CSS with custom properties, and Motion for the charm springs.
 
-### Before You Deploy:
-
-1. **Add your photo**: Place your professional photo as `profile-photo.jpg` in the `public/` folder
-2. **Update your links**: Open `src/Portfolio.jsx` and update the `LINKS` object (around line 68):
-   ```javascript
-   const LINKS = {
-     email: 'mailto:your.email@usf.edu',
-     resume: '/resume.pdf',
-     linkedin: 'https://linkedin.com/in/yourprofile',
-     github: 'https://github.com/yourusername'
-   };
-   ```
-3. **Add your resume**: Place your resume PDF as `resume.pdf` in the `public/` folder
-
-### Local Development
+## Run it
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
-
-# Build for production
-npm run build
 ```
 
-## 📁 File Structure
+Open http://localhost:3000. `npm run build` makes the production build.
 
-```
-portfolio/
-├── public/
-│   ├── profile-photo.jpg    ← Add your photo here
-│   └── resume.pdf           ← Add your resume here
-├── src/
-│   ├── Portfolio.jsx        ← Main component (update LINKS here)
-│   ├── main.jsx
-│   └── index.css
-├── index.html
-├── package.json
-└── vite.config.js
-```
+## Where things live
 
-## 🌐 Deployment
+| What | Where |
+| --- | --- |
+| Every word on the site | `content/site.ts` |
+| Colors, fonts, spacing, motion tokens | top of `app/globals.css` |
+| Pages | `app/page.tsx` (home), `app/quiescent/page.tsx`, `app/lab/page.tsx` |
+| Home displays | `components/home/` |
+| Draft drawings | `scripts/draw-art.mjs` generates `components/art/drawings.ts` (`npm run art`) |
+| Photos | originals in `public/photos/`, small WebP copies in `public/img/` (`npm run images`) |
+| Link preview image | `public/og.jpg` (`node scripts/og.mjs`) |
+| SEO | titles and descriptions in `content/site.ts` (`SEO`), `app/sitemap.ts`, `app/robots.ts` |
 
-This project is configured to deploy easily to Vercel. See deployment guide below.
+## Placeholders
 
-## 🛠️ Built With
+Copy in `[square brackets]` shows on the page as a dashed placeholder until it is filled in:
+Quiescent launch results, Quiescent screenshots and the five charm notes.
+Lines marked `// NEW` in `content/site.ts` are waiting for Tam's yes.
 
-- React
-- Vite
-- Tailwind CSS
-- Lucide React (icons)
+## Drawings
+
+Every drawing is a draft. Review them at `/drafts` (not linked, not indexed). Tam redraws each chosen one by hand
+before launch; then swap the generated art for the hand-drawn SVG and delete `app/drafts`.
+
+## The receipt
+
+The receipt at the counter is stored only in the visitor's browser (localStorage). It never sends anything anywhere.
+
+## Old site
+
+The previous Vite version is kept in `legacy/` for reference, including the music player.
