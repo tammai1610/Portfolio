@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R, arch } from '../theme';
 import { FEATURED as FT } from '../data';
-import { SectionLabel, BigTitle, Reveal, Photo, BrassLabel, Arrow, QuiescentCover } from './ui';
+import { SectionLabel, BigTitle, Reveal, Photo, BrassLabel, Arrow, QuiescentCover, Scallop } from './ui';
 import { useLinger } from '../track';
 
 /* Rough read time from the post body, like a newsletter would show */
@@ -46,7 +46,7 @@ const Spotlight = ({ s }) => (
     <article style={{
       position: 'relative', width: '100%', maxWidth: 1000, background: C.card, color: C.ink,
       border: `5px solid ${C.brass}`, outline: `3px solid ${C.ink}`,
-      borderRadius: 'min(240px, 40vw) min(240px, 40vw) 14px 14px', overflow: 'hidden',
+      borderRadius: arch('min(240px, 40vw)', R.lg), overflow: 'hidden',
       boxShadow: '0 0 0 10px rgba(237,190,92,0.08), 0 0 90px rgba(255,232,170,0.35)',
     }}>
       <div style={{ position: 'relative' }}>
@@ -77,7 +77,7 @@ const SideFrame = ({ s }) => (
   <div id={`story-${s.id}`} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', scrollMarginTop: 90 }}>
     <article className="frame-dim" style={{
       width: '100%', flex: 1, background: C.card, color: C.ink, border: `4px solid ${C.brass}`, outline: `2px solid ${C.ink}`,
-      borderRadius: 10, overflow: 'hidden', display: 'flex', flexDirection: 'column',
+      borderRadius: arch('min(200px, 40vw)', R.lg), overflow: 'hidden', display: 'flex', flexDirection: 'column',
     }}>
       <Cover s={s} height={220} />
       <div style={{ padding: '22px 24px 24px', display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
@@ -120,6 +120,7 @@ export const Featured = () => {
         background: 'linear-gradient(180deg, rgba(255,236,190,0.16), rgba(255,236,190,0.02) 80%, transparent)',
       }} />
 
+      <Scallop color={C.paper} />
       <div style={{ position: 'relative', maxWidth: 1240, margin: '0 auto' }}>
         <Reveal>
           <SectionLabel n="01" light>{FT.label}</SectionLabel>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R, arch } from '../theme';
 import { FEATURED } from '../data';
 import { ArrowLink, Arrow, Photo, BrassLabel, BackLink, QuiescentCover } from './ui';
 import { Byline, Kicker } from './Featured';
@@ -12,7 +12,7 @@ const LivePreview = ({ b }) => {
   const [live, setLive] = useState(false);
   return (
     <figure style={{ margin: '40px 0' }}>
-      <div style={{ background: C.card, border: `3px solid ${C.ink}`, borderRadius: 14, boxShadow: `8px 8px 0 ${C.ink}`, overflow: 'hidden' }}>
+      <div style={{ background: C.card, border: `3px solid ${C.ink}`, borderRadius: R.lg, boxShadow: `8px 8px 0 ${C.ink}`, overflow: 'hidden' }}>
         <div style={{ height: 38, background: C.glass, borderBottom: `2px solid ${C.ink}`, display: 'flex', alignItems: 'center', gap: 6, padding: '0 12px' }}>
           {[C.red, C.gold, C.sage].map((c) => <span key={c} style={{ width: 11, height: 11, borderRadius: '50%', background: c, border: `1.5px solid ${C.ink}` }} />)}
           <span style={{
@@ -58,7 +58,7 @@ const Block = ({ b }) => {
       return <h2 style={{ margin: '44px 0 14px', fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(26px, 3.4vw, 32px)', lineHeight: 1.15 }}>{b.text}</h2>;
     case 'quote':
       return (
-        <blockquote style={{ margin: '36px 0', padding: '4px 0 4px 24px', borderLeft: `4px solid ${C.red}` }}>
+        <blockquote style={{ margin: '36px 0', padding: '22px 26px', background: C.paper, borderRadius: R.lg, borderLeft: `6px solid ${C.red}` }}>
           <p style={{ margin: 0, fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(22px, 2.8vw, 27px)', lineHeight: 1.45 }}>“{b.text}”</p>
           {b.by && <footer style={{ marginTop: 10, fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', color: C.muted }}>{b.by}</footer>}
         </blockquote>
@@ -67,7 +67,7 @@ const Block = ({ b }) => {
       return (
         <div style={{ margin: '32px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 14 }}>
           {b.items.map((x) => (
-            <div key={x.l} style={{ background: C.card, border: `2px solid ${C.ink}`, borderRadius: 10, padding: '16px 18px', boxShadow: `4px 4px 0 ${C.gold}` }}>
+            <div key={x.l} style={{ background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.lg, padding: '16px 20px', boxShadow: `4px 4px 0 ${C.gold}` }}>
               <div style={{ fontFamily: F.display, fontSize: 'clamp(26px, 3vw, 32px)', lineHeight: 1.05 }}>{x.n}</div>
               <div style={{ marginTop: 6, fontFamily: F.label, fontSize: 12, fontWeight: 600, color: C.muted }}>{x.l}</div>
             </div>
@@ -79,10 +79,10 @@ const Block = ({ b }) => {
         <div style={{ margin: '40px 0', display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'center' }}>
           {b.items.map((p, i) => (
             <figure key={p.src} style={{
-              margin: 0, width: b.items.length > 2 ? 'min(210px, 80vw)' : 'min(300px, 80vw)', background: C.card, padding: '10px 10px 12px', border: `1.5px solid ${C.ink}`,
+              margin: 0, width: b.items.length > 2 ? 'min(210px, 80vw)' : 'min(300px, 80vw)', background: C.card, padding: '10px 10px 12px', border: `1.5px solid ${C.ink}`, borderRadius: R.md,
               transform: `rotate(${TILT[i % 3]})`, boxShadow: '0 10px 22px rgba(15,32,56,0.16)',
             }}>
-              <Photo src={p.src} alt={p.caption} style={{ height: b.items.length > 2 ? 220 : 240 }} />
+              <Photo src={p.src} alt={p.caption} style={{ height: b.items.length > 2 ? 220 : 240, borderRadius: arch(b.items.length > 2 ? '95px' : '140px', R.xs) }} />
               <figcaption style={{ marginTop: 8, fontFamily: F.hand, fontSize: 18, textAlign: 'center' }}>{p.caption}</figcaption>
             </figure>
           ))}
@@ -126,7 +126,7 @@ export const StoryPage = ({ id }) => {
         </header>
       </div>
 
-      <div style={{ maxWidth: 900, margin: '32px auto 40px', border: `2px solid ${C.ink}`, borderRadius: 12, overflow: 'hidden' }}>
+      <div style={{ maxWidth: 900, margin: '32px auto 40px', border: `3px solid ${C.ink}`, borderRadius: arch('min(240px, 40vw)', R.lg), overflow: 'hidden' }}>
         {s.cover === 'quiescent' ? <QuiescentCover height="clamp(220px, 34vw, 380px)" /> : <Photo src={s.cover} alt="" style={{ height: 'clamp(240px, 40vw, 460px)' }} />}
       </div>
 

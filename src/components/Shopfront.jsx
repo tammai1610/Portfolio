@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R, arch } from '../theme';
 import { NAV, LINKS, SHOPFRONT as S } from '../data';
 import { ArrowLink, PillButton, Photo, Reveal } from './ui';
 
@@ -51,11 +51,11 @@ const Door = ({ side }) => {
     <div className={left ? 'door-l' : 'door-r'} aria-hidden="true" style={{
       position: 'absolute', top: 0, [left ? 'left' : 'right']: 0, width: '50%', height: '100%',
       background: C.matcha, border: `4px solid ${C.ink}`,
-      borderRadius: left ? '160px 0 0 10px' : '0 160px 10px 0',
+      borderRadius: left ? `160px 0 0 ${R.md}px` : `0 160px ${R.md}px 0`,
       padding: '70px 22px 30px', display: 'flex', flexDirection: 'column', gap: 16,
     }}>
       <div style={{ flex: 1, border: `3px solid ${C.ink}`, borderRadius: left ? '110px 0 0 0' : '0 110px 0 0', background: C.teal }} />
-      <div style={{ height: 110, border: `3px solid ${C.ink}`, background: C.teal }} />
+      <div style={{ height: 110, border: `3px solid ${C.ink}`, borderRadius: R.sm, background: C.teal }} />
       <div style={{
         position: 'absolute', [left ? 'right' : 'left']: 16, top: '54%', width: 12, height: 12,
         borderRadius: '50%', background: C.gold, border: `2px solid ${C.ink}`,
@@ -71,7 +71,7 @@ const Counter = () => (
       <div style={{ position: 'relative', transform: 'rotate(-0.8deg)', flex: 1, display: 'flex' }}>
         <div style={{ position: 'absolute', top: -12, left: '50%', marginLeft: -10, width: 20, height: 20, borderRadius: '50%', background: C.red, border: `2.5px solid ${C.ink}`, zIndex: 1 }} />
         <div style={{
-          background: C.card, border: `2px solid ${C.ink}`, padding: '30px 28px 26px',
+          background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, padding: '30px 28px 26px',
           backgroundImage: `repeating-linear-gradient(0deg, transparent 0 37px, ${C.glass} 37px 38px)`,
           display: 'flex', flexDirection: 'column', gap: 12, flex: 1, justifyContent: 'flex-start',
         }}>
@@ -82,7 +82,7 @@ const Counter = () => (
     </Reveal>
 
     <Reveal delay={150} style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: 26 }}>
-      <div style={{ background: C.ink, color: C.paper, borderRadius: 16, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: `6px 6px 0 ${C.sage}` }}>
+      <div style={{ background: C.ink, color: C.paper, borderRadius: R.lg, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: `6px 6px 0 ${C.sage}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', color: C.sage }}>MEMBER CARD</span>
           <span style={{ width: 34, height: 26, borderRadius: 5, background: C.gold }} />
@@ -98,7 +98,7 @@ const Counter = () => (
         {S.tags.map((t, i) => (
           <div key={t.title} style={{
             display: 'flex', flexDirection: 'column', gap: 6, padding: '12px 14px 12px 30px',
-            background: C.sand, border: `2px solid ${C.ink}`, borderRadius: '4px 14px 14px 4px',
+            background: C.sand, border: `2px solid ${C.ink}`, borderRadius: `${R.xs}px ${R.lg}px ${R.lg}px ${R.xs}px`,
             position: 'relative', transform: `rotate(${[-1.5, 1.2, -0.8, 1.4][i % 4]}deg)`,
           }}>
             <span style={{ position: 'absolute', left: 9, top: '50%', marginTop: -6, width: 12, height: 12, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
@@ -135,7 +135,7 @@ export const Shopfront = () => {
             <circle cx="60" cy="3" r="3" fill={C.ink} />
           </svg>
           <div style={{
-            background: C.red, color: C.card, border: `3px solid ${C.ink}`, borderRadius: 8,
+            background: C.red, color: C.card, border: `3px solid ${C.ink}`, borderRadius: R.sm,
             padding: '8px 22px 6px', marginTop: -3, display: 'flex', flexDirection: 'column', alignItems: 'center',
           }}>
             <span style={{ fontFamily: F.display, fontSize: 32, letterSpacing: '0.1em', lineHeight: 1 }}>{S.signTop}</span>
@@ -146,7 +146,7 @@ export const Shopfront = () => {
         {/* shop window */}
         <div style={{ position: 'relative', width: '100%', perspective: 1800 }}>
           <div style={{
-            border: `4px solid ${C.ink}`, borderRadius: '160px 160px 10px 10px', background: C.glass,
+            border: `4px solid ${C.ink}`, borderRadius: arch('160px'), background: C.glass,
             padding: '80px 28px 64px', display: 'flex', flexDirection: 'column', alignItems: 'center',
             textAlign: 'center', boxShadow: `10px 10px 0 ${C.ink}`, position: 'relative', overflow: 'hidden',
           }}>
@@ -155,11 +155,11 @@ export const Shopfront = () => {
             {/* polaroid taped to the glass */}
             <div className="after-doors polaroid" style={{
               position: 'absolute', right: '3%', bottom: 30, transform: 'rotate(6deg)',
-              background: C.card, padding: '8px 8px 22px', border: `1.5px solid ${C.ink}`,
+              background: C.card, padding: '8px 8px 22px', border: `1.5px solid ${C.ink}`, borderRadius: R.sm,
               boxShadow: '0 6px 14px rgba(15,32,56,0.18)',
             }}>
               <div style={{ position: 'absolute', top: -10, left: '50%', marginLeft: -22, width: 44, height: 16, background: 'rgba(237,190,92,0.7)' }} />
-              <Photo src={S.photo} alt="Tam Mai" style={{ width: 92, height: 92 }} />
+              <Photo src={S.photo} alt="Tam Mai" style={{ width: 92, height: 92, borderRadius: '46px 46px 6px 6px' }} />
             </div>
 
             <div className="after-doors" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, maxWidth: 680, color: C.ink }}>

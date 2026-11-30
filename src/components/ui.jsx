@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R } from '../theme';
 
 /* Fade-up on scroll (kept from the old site) */
 export const Reveal = ({ children, delay = 0, style = {} }) => {
@@ -90,20 +90,28 @@ export const Photo = ({ src, alt, tint = C.sageDim, style = {} }) => {
   );
 };
 
+/* The awning's scalloped edge, repeated at the top of every section in the previous room's color */
+export const Scallop = ({ color, rim = C.ink }) => (
+  <div aria-hidden="true" style={{
+    position: 'absolute', left: 0, right: 0, top: 0, height: 22, pointerEvents: 'none', zIndex: 1,
+    background: `radial-gradient(circle at 50% 0, ${color} 0 18.5px, ${rim} 19px 21.5px, transparent 22px) 0 0 / 44px 22px repeat-x`,
+  }} />
+);
+
 /* Brass plaque with the skills, readable before any click */
 export const BrassLabel = ({ items, style = {} }) => (
   <div className="brass" style={{
     position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '4px 0',
-    padding: '9px 30px', borderRadius: 6, border: `2px solid ${C.ink}`, color: C.ink,
+    padding: '9px 30px', borderRadius: R.pill, border: `2px solid ${C.ink}`, color: C.ink,
     fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', ...style,
   }}>
-    <span className="screw" style={{ left: 9 }} aria-hidden="true" />
+    <span className="screw" style={{ left: 13 }} aria-hidden="true" />
     {items.map((x) => (
       <span key={x} style={{ whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 7, margin: '0 8px' }}>
         <span aria-hidden="true" style={{ width: 4, height: 4, borderRadius: '50%', background: C.ink, opacity: 0.6 }} />{x}
       </span>
     ))}
-    <span className="screw" style={{ right: 9 }} aria-hidden="true" />
+    <span className="screw" style={{ right: 13 }} aria-hidden="true" />
   </div>
 );
 
@@ -170,7 +178,7 @@ section[id] { scroll-margin-top: 60px; }
 .airmail { background: repeating-linear-gradient(135deg, ${C.red} 0 14px, ${C.card} 14px 24px, ${C.sky} 24px 38px, ${C.card} 38px 48px); }
 .hl { background: ${C.gold}; color: ${C.ink}; padding: 1px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .brass { background: linear-gradient(180deg, ${C.brassHi} 0%, ${C.brass} 55%, #B08A38 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 ${C.ink}; }
-.screw { position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F4E3AE, #8C6A26); border: 1px solid ${C.ink}; }
+.screw { position: absolute; top: 50%;  width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F4E3AE, #8C6A26); border: 1px solid ${C.ink}; }
 .screw::after { content: ''; position: absolute; left: 1px; right: 1px; top: 50%; height: 1px; background: ${C.ink}; transform: rotate(-35deg); }
 
 @keyframes doorL { from { transform: rotateY(0) } to { transform: rotateY(-112deg) } }

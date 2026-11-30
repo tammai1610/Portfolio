@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R } from '../theme';
 import { Reveal, ArrowLink } from './ui';
 
 const TILTS = ['-1deg', '1.2deg'];
@@ -9,7 +9,7 @@ const LogoStamp = ({ l }) => {
   const [ok, setOk] = useState(true);
   return (
     <div style={{
-      width: 116, height: 78, background: C.card, border: `1.5px dashed ${C.ink}`, transform: 'rotate(3deg)',
+      width: 116, height: 78, background: C.card, border: `1.5px dashed ${C.ink}`, borderRadius: R.sm, transform: 'rotate(3deg)',
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '10px 12px',
       boxShadow: `0 0 0 4px ${C.card}`,
     }}>
@@ -24,8 +24,8 @@ export const LetterCards = ({ letters }) => (
   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 40, justifyContent: 'center' }}>
       {letters.map((l, i) => (
         <Reveal key={l.no} delay={i * 120} style={{ flex: '1 1 440px', maxWidth: 560 }}>
-          <article className="airmail" style={{ padding: 12, boxShadow: '8px 10px 0 rgba(15,32,56,0.12)', transform: `rotate(${TILTS[i % 2]})`, height: '100%' }}>
-            <div style={{ background: C.glass, padding: '28px 30px 24px', display: 'flex', flexDirection: 'column', gap: 20, height: '100%' }}>
+          <article className="airmail" style={{ padding: 12, borderRadius: R.lg, boxShadow: '8px 10px 0 rgba(15,32,56,0.12)', transform: `rotate(${TILTS[i % 2]})`, height: '100%' }}>
+            <div style={{ background: C.glass, borderRadius: R.md, padding: '28px 30px 24px', display: 'flex', flexDirection: 'column', gap: 20, height: '100%' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16 }}>
                 <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.16em' }}>LETTER NO. {l.no}</span>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, flexShrink: 0 }}>

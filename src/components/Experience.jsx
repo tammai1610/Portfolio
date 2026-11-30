@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R, arch } from '../theme';
 import { EXPERIENCE as X } from '../data';
-import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink } from './ui';
+import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink, Scallop } from './ui';
 import { LetterCards } from './Letters';
 import { note, useLinger } from '../track';
 
@@ -22,12 +22,12 @@ const Print = ({ p, i, open, onToggle }) => (
     onClick={onToggle} aria-label={`${p.company}, ${p.role}, ${p.dates}. ${open ? 'Close' : 'Open'} details`}
     style={{
       position: 'relative', width: 250, flexShrink: 0, marginTop: DROP[i % 4], rotate: TILT[i % 4], cursor: 'pointer', textAlign: 'left',
-      background: C.card, color: C.ink, border: `1.5px solid ${open ? C.red : C.ink}`, padding: '12px 12px 14px', font: 'inherit',
+      background: C.card, color: C.ink, border: `1.5px solid ${open ? C.red : C.ink}`, borderRadius: R.md, padding: '12px 12px 16px', font: 'inherit',
       boxShadow: '0 10px 18px rgba(15,32,56,0.16)', transformOrigin: 'top center',
       outline: open ? `3px solid ${C.gold}` : 'none',
     }}>
     <Pin />
-    <Photo src={p.photo} alt="" style={{ height: 170 }} />
+    <Photo src={p.photo} alt="" style={{ height: 180, borderRadius: arch('113px', R.xs) }} />
     <span style={{ display: 'block', marginTop: 12, fontFamily: F.display, fontSize: 22, lineHeight: 1.1 }}>{p.company}</span>
     <span style={{ display: 'block', marginTop: 4, fontFamily: F.body, fontSize: 15, lineHeight: 1.3, color: C.inkSoft }}>{p.role}</span>
     <span style={{ display: 'block', marginTop: 6, fontFamily: F.label, fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.matcha }}>{p.dates}</span>
@@ -40,7 +40,7 @@ const List = ({ title, items, dot }) => (
     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
       {items.map((x) => (
         <li key={x} style={{ display: 'flex', gap: 10, alignItems: 'baseline', fontFamily: F.body, fontSize: 18, lineHeight: 1.45 }}>
-          <span aria-hidden="true" style={{ flexShrink: 0, width: 8, height: 8, borderRadius: dot === 'sq' ? 2 : '50%', background: dot === 'sq' ? C.gold : C.red, border: dot === 'sq' ? `1px solid ${C.ink}` : 'none', transform: 'translateY(-1px)' }} />{x}
+          <span aria-hidden="true" style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: dot === 'sq' ? C.gold : C.red, border: dot === 'sq' ? `1px solid ${C.ink}` : 'none', transform: 'translateY(-1px)' }} />{x}
         </li>
       ))}
     </ul>
@@ -50,7 +50,7 @@ const List = ({ title, items, dot }) => (
 /* The back of the print: what I did and the impact */
 const Back = ({ p, onClose }) => (
   <div id="print-back" key={p.id} className="pop" role="region" aria-label={`${p.company} details`} style={{
-    marginTop: 40, background: C.card, border: `2px solid ${C.ink}`, borderRadius: 12, boxShadow: `8px 8px 0 ${C.matcha}`,
+    marginTop: 40, background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.lg, boxShadow: `8px 8px 0 ${C.matcha}`,
     padding: 'clamp(22px, 3.5vw, 34px)', color: C.ink, position: 'relative',
   }}>
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '6px 18px', paddingRight: 48 }}>
@@ -87,7 +87,9 @@ export const Experience = () => {
   const current = X.prints.find((p) => p.id === open);
 
   return (
-    <section id="experience" ref={ref} style={{ maxWidth: 1240, margin: '0 auto', padding: '96px 24px 96px', color: C.ink }}>
+    <section id="experience" ref={ref} style={{ position: 'relative', padding: '96px 24px 96px', color: C.ink }}>
+      <Scallop color={C.film} />
+      <div style={{ maxWidth: 1240, margin: '0 auto' }}>
       <Reveal>
         <SectionLabel n="02">{X.label}</SectionLabel>
         <BigTitle>{X.title}</BigTitle>
@@ -111,6 +113,7 @@ export const Experience = () => {
 
       <div style={{ marginTop: 80 }}>
         <LetterCards letters={X.letters} />
+      </div>
       </div>
     </section>
   );

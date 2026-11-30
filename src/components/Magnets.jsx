@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R, arch } from '../theme';
 import { PROJECTS as P } from '../data';
 import { note, useLinger } from '../track';
-import { SectionLabel, BigTitle, Reveal, ArrowLink, Photo, QuiescentCover } from './ui';
+import { SectionLabel, BigTitle, Reveal, ArrowLink, Photo, QuiescentCover, Scallop } from './ui';
 
 const STYLE = [
   { magnet: C.red, shape: '50%', tilt: '-1.5deg' },
@@ -13,7 +13,7 @@ const STYLE = [
 
 /* Type-only cover art, so these two projects need no image files */
 const ObservatoryPoster = () => (
-  <div style={{ height: 160, background: C.ink, color: C.paper, padding: '16px 18px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
+  <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.ink, color: C.paper, padding: '16px 18px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
     <svg width="100%" height="100%" style={{ position: 'absolute', inset: 0 }} aria-hidden="true">
       {[...Array(60)].map((_, i) => {
         const x = (i % 12) * 26 + 14, y = Math.floor(i / 12) * 22 + 14;
@@ -27,7 +27,7 @@ const ObservatoryPoster = () => (
 );
 
 const FinPulsePoster = () => (
-  <div style={{ height: 160, background: C.gold, color: C.ink, padding: '16px 18px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+  <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.gold, color: C.ink, padding: '16px 18px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
     <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em' }}>1.15M ROWS · 26 FEATURES</span>
     <svg viewBox="0 0 300 50" width="100%" height="50" aria-hidden="true" style={{ position: 'absolute', left: 0, top: 54 }}>
       <path d="M0 30 H90 L104 30 L114 8 L126 46 L136 18 L146 30 H200 L210 22 L220 30 H300" fill="none" stroke={C.red} strokeWidth="3" strokeLinejoin="round" />
@@ -37,7 +37,7 @@ const FinPulsePoster = () => (
 );
 
 const ShopPoster = () => (
-  <div style={{ height: 160, background: C.glass, color: C.ink, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 18 }}>
+  <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.glass, color: C.ink, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 18 }}>
     <div className="awning" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 34, borderBottom: `2px solid ${C.ink}` }} />
     <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.matcha }}>A LITTLE SOUVENIR SHOP</span>
     <span style={{ fontFamily: F.display, fontSize: 46, lineHeight: 1 }}>Tam's</span>
@@ -54,11 +54,11 @@ const TabIcon = ({ id }) => (
 );
 
 const Poster = ({ p }) => (
-  p.poster === 'quiescent' ? <QuiescentCover height={160} compact />
+  p.poster === 'quiescent' ? <QuiescentCover height={160} compact style={{ borderRadius: arch('130px', R.sm) }} />
     : p.poster === 'shop' ? <ShopPoster />
     : p.poster === 'observatory' ? <ObservatoryPoster />
       : p.poster === 'finpulse' ? <FinPulsePoster />
-        : <Photo src={p.image} alt="" tint={C.sand} style={{ height: 160 }} />
+        : <Photo src={p.image} alt="" tint={C.sand} style={{ height: 160, borderRadius: arch('130px', R.sm) }} />
 );
 
 /* The magnet face: name and one-line result. Tap to flip it over. */
@@ -68,7 +68,7 @@ const Magnet = ({ p, i, onOpen }) => {
     <button type="button" className="magnet" onClick={onOpen} aria-haspopup="dialog" aria-label={`${p.name}: ${p.line} Open details`}
       style={{
         position: 'relative', width: '100%', height: '100%', rotate: st.tilt, textAlign: 'left', font: 'inherit', color: C.ink,
-        background: C.card, border: `2px solid ${C.ink}`, boxShadow: `6px 6px 0 ${C.ink}`, padding: '34px 18px 18px',
+        background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.lg, boxShadow: `6px 6px 0 ${C.ink}`, padding: '34px 18px 20px',
         display: 'flex', flexDirection: 'column', gap: 12,
       }}>
       <span aria-hidden="true" style={{
@@ -105,8 +105,8 @@ const Detail = ({ p, onClose }) => {
     <div onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(5,11,20,0.55)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
       <div role="dialog" aria-modal="true" aria-labelledby="magnet-title" className="pop" onClick={(e) => e.stopPropagation()} style={{
         position: 'relative', width: '100%', maxWidth: 680, maxHeight: 'calc(100vh - 32px)', overflowY: 'auto',
-        background: C.card, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: 14, boxShadow: `10px 10px 0 ${C.ink}`,
-        padding: 'clamp(22px, 4vw, 34px)', display: 'flex', flexDirection: 'column', gap: 22,
+        background: C.card, color: C.ink, border: `3px solid ${C.ink}`, borderRadius: arch('min(120px, 18vw)', R.lg), boxShadow: `10px 10px 0 ${C.ink}`,
+        padding: 'clamp(40px, 6vw, 56px) clamp(22px, 4vw, 34px) clamp(22px, 4vw, 34px)', display: 'flex', flexDirection: 'column', gap: 22,
       }}>
         <button ref={close} type="button" onClick={onClose} aria-label="Close" style={{
           position: 'absolute', top: 14, right: 14, width: 44, height: 44, borderRadius: '50%', border: `2px solid ${C.ink}`,
@@ -159,7 +159,8 @@ export const Magnets = () => {
   };
 
   return (
-    <section id="projects" ref={ref} style={{ background: C.gold, padding: '96px 24px', color: C.ink }}>
+    <section id="projects" ref={ref} style={{ position: 'relative', background: C.gold, padding: '96px 24px', color: C.ink }}>
+      <Scallop color={C.paper} />
       <div style={{ maxWidth: 1240, margin: '0 auto' }}>
         <Reveal>
           <SectionLabel n="03">{P.label}</SectionLabel>
@@ -176,7 +177,7 @@ export const Magnets = () => {
               <button key={t.id} id={`tab-${t.id}`} type="button" role="tab" aria-selected={on} aria-controls="magnet-panel" tabIndex={on ? 0 : -1}
                 className="tab" onClick={() => setTab(t.id)} style={{
                   position: 'relative', display: 'inline-flex', alignItems: 'center', gap: 8, minHeight: 44, padding: '0 14px', marginBottom: -1.5,
-                  border: 'none', borderBottom: `2.5px solid ${on ? C.ink : 'transparent'}`, borderRadius: '6px 6px 0 0', cursor: 'pointer',
+                  border: 'none', borderBottom: `2.5px solid ${on ? C.ink : 'transparent'}`, borderRadius: `${R.sm}px ${R.sm}px 0 0`, cursor: 'pointer',
                   background: 'transparent', color: on ? C.ink : C.inkSoft, opacity: on ? 1 : 0.75,
                   fontFamily: F.label, fontSize: 14, fontWeight: on ? 700 : 500,
                 }}>

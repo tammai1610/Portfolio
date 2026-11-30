@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R } from '../theme';
 import { SAYHI as H, LINKS } from '../data';
-import { SectionLabel, Reveal, ArrowLink } from './ui';
+import { SectionLabel, Reveal, ArrowLink, Scallop } from './ui';
 import { useReceipt } from '../track';
 
 const KIND = { opened: 'OPENED', lingered: '5s+' };
@@ -96,15 +96,15 @@ const Register = () => {
     <div ref={ref} style={{ width: '100%', maxWidth: 410, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       {/* register body */}
       <div aria-hidden="true" style={{ width: '100%', position: 'relative' }}>
-        <div style={{ margin: '0 auto', width: '62%', height: 54, background: C.ink, borderRadius: '10px 10px 0 0', border: `3px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ fontFamily: F.mono, fontSize: 18, color: C.sage, letterSpacing: '0.1em', background: '#0B1A2C', padding: '4px 12px', borderRadius: 4 }}>
+        <div style={{ margin: '0 auto', width: '62%', height: 58, background: C.ink, borderRadius: '90px 90px 0 0', border: `3px solid ${C.ink}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ fontFamily: F.mono, fontSize: 18, color: C.sage, letterSpacing: '0.1em', background: '#0B1A2C', padding: '4px 14px', borderRadius: R.pill, marginTop: 6 }}>
             {String(items.length).padStart(2, '0')} ITEMS
           </span>
         </div>
-        <div style={{ background: C.matcha, border: `3px solid ${C.ink}`, borderRadius: 14, padding: '16px 18px 14px', boxShadow: `8px 8px 0 ${C.ink}` }}>
+        <div style={{ background: C.matcha, border: `3px solid ${C.ink}`, borderRadius: R.lg, padding: '16px 18px 14px', boxShadow: `8px 8px 0 ${C.ink}` }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 7 }}>
             {[...Array(8)].map((_, k) => (
-              <span key={k} style={{ height: 18, borderRadius: 4, background: k === 7 ? C.gold : C.card, border: `2px solid ${C.ink}` }} />
+              <span key={k} style={{ height: 18, borderRadius: R.pill, background: k === 7 ? C.gold : C.card, border: `2px solid ${C.ink}` }} />
             ))}
           </div>
           <div style={{ marginTop: 14, height: 10, borderRadius: 5, background: C.film, boxShadow: 'inset 0 2px 0 rgba(0,0,0,.5)' }} />
@@ -113,7 +113,7 @@ const Register = () => {
 
       {/* the receipt, feeding out of the slot */}
       <div role="region" aria-label="Your receipt" style={{
-        width: '86%', marginTop: -16, padding: '22px 18px 18px', background: '#FFFDF7', color: C.ink, fontFamily: F.mono, fontSize: 'clamp(11px, 3.3vw, 14px)', lineHeight: 1.5,
+        width: '86%', marginTop: -16, padding: '22px 18px 18px', background: '#FFFDF7', borderRadius: `${R.xs}px ${R.xs}px 0 0`, color: C.ink, fontFamily: F.mono, fontSize: 'clamp(11px, 3.3vw, 14px)', lineHeight: 1.5,
         boxShadow: '0 12px 24px rgba(15,32,56,0.18)', position: 'relative',
         clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px))',
         minHeight: 60,
@@ -136,7 +136,8 @@ const Register = () => {
 };
 
 export const SayHi = () => (
-  <section id="hi" style={{ background: C.glass, padding: '96px 24px 104px', color: C.ink }}>
+  <section id="hi" style={{ position: 'relative', background: C.glass, padding: '96px 24px 104px', color: C.ink }}>
+    <Scallop color={C.paper} />
     <div style={{ maxWidth: 1240, margin: '0 auto' }}>
       <SectionLabel n="05">{H.label}</SectionLabel>
       <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 56 }}>

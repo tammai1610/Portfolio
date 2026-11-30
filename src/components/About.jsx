@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R, arch } from '../theme';
 import { ABOUT as A } from '../data';
-import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink } from './ui';
+import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink, Scallop } from './ui';
 import { note, useLinger } from '../track';
 
 const S = { stroke: C.ink, strokeWidth: 3, strokeLinejoin: 'round' };
@@ -154,10 +154,10 @@ const Story = ({ c }) => {
         <div style={{ flex: '1 1 360px', display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center' }}>
           {c.photos.map((p, k) => (
             <figure key={p.src} style={{
-              margin: 0, width: 'min(190px, 40vw)', background: C.card, padding: '8px 8px 12px', border: `1.5px solid ${C.ink}`,
+              margin: 0, width: 'min(190px, 40vw)', background: C.card, padding: '8px 8px 12px', border: `1.5px solid ${C.ink}`, borderRadius: R.md,
               transform: `rotate(${['-3deg', '2.5deg', '-1.5deg'][k % 3]})`, boxShadow: '0 8px 18px rgba(15,32,56,0.16)',
             }}>
-              <Photo src={p.src} alt={p.caption} style={{ height: 'min(180px, 38vw)' }} />
+              <Photo src={p.src} alt={p.caption} style={{ height: 'min(180px, 38vw)', borderRadius: arch('90px', R.xs) }} />
               <figcaption style={{ marginTop: 8, fontFamily: F.hand, fontSize: 16, lineHeight: 1.2, textAlign: 'center' }}>{p.caption}</figcaption>
             </figure>
           ))}
@@ -171,7 +171,7 @@ const Story = ({ c }) => {
         <div style={{ position: 'relative', maxWidth: 560, transform: 'rotate(-1deg)' }}>
           <span aria-hidden="true" style={{ position: 'absolute', top: -10, left: '50%', marginLeft: -26, width: 52, height: 18, background: 'rgba(237,190,92,0.75)' }} />
           <div style={{
-            background: C.card, border: `2px solid ${C.ink}`, padding: '28px 28px 24px',
+            background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, padding: '28px 28px 24px',
             backgroundImage: `repeating-linear-gradient(0deg, transparent 0 35px, ${C.glass} 35px 36px)`,
           }}>
             <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.muted, textTransform: 'uppercase' }}>{c.noteTitle}</span>
@@ -207,7 +207,9 @@ export const About = () => {
   const story = A.charms.find((c) => c.id === shown);
 
   return (
-    <section id="about" ref={ref} style={{ maxWidth: 1240, margin: '0 auto', padding: '96px 24px 88px', color: C.ink }}>
+    <section id="about" ref={ref} style={{ position: 'relative', padding: '96px 24px 88px', color: C.ink }}>
+      <Scallop color={C.gold} />
+      <div style={{ maxWidth: 1240, margin: '0 auto' }}>
       <Reveal>
         <SectionLabel n="04">{A.label}</SectionLabel>
         <BigTitle>{A.title}</BigTitle>
@@ -215,9 +217,9 @@ export const About = () => {
 
       {/* the oak rack */}
       <div style={{ marginTop: 'clamp(72px, 9vw, 110px)' }}>
-        <div style={{ position: 'relative', height: 22, borderRadius: 6, border: `2.5px solid ${C.ink}`, background: `linear-gradient(180deg, #B8844F, ${C.oak} 60%, ${C.oakDark})`, boxShadow: `0 4px 0 ${C.ink}` }}>
-          <span aria-hidden="true" style={{ position: 'absolute', left: 10, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
-          <span aria-hidden="true" style={{ position: 'absolute', right: 10, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
+        <div style={{ position: 'relative', height: 22, borderRadius: R.pill, border: `2.5px solid ${C.ink}`, background: `linear-gradient(180deg, #B8844F, ${C.oak} 60%, ${C.oakDark})`, boxShadow: `0 4px 0 ${C.ink}` }}>
+          <span aria-hidden="true" style={{ position: 'absolute', left: 14, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
+          <span aria-hidden="true" style={{ position: 'absolute', right: 14, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-around', gap: 'clamp(4px, 1.5vw, 20px)', padding: '0 clamp(0px, 2vw, 24px)' }}>
           {A.charms.map((c, i) => <Charm key={c.id} c={c} i={i} active={active === c.id} onPush={() => push(c)} />)}
@@ -230,6 +232,7 @@ export const About = () => {
 
       <div style={{ marginTop: 56, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '8px 20px', textAlign: 'center' }}>
         <ArrowLink href="#/lab" gap={18} style={{ fontSize: 12 }}>{A.lab.label}</ArrowLink>
+      </div>
       </div>
     </section>
   );

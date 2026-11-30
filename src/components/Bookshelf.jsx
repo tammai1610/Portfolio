@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R, arch } from '../theme';
 import { SHELF } from '../data';
 import { SectionLabel, BigTitle, Reveal, Photo, BackLink } from './ui';
 import { note } from '../track';
@@ -44,7 +44,7 @@ export const Bookshelf = () => {
                   onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
                   style={{
                     position: 'relative', width: `${STACK_W[i % STACK_W.length]}%`, minHeight: 44, marginLeft: `${STACK_X[i % STACK_X.length]}%`,
-                    marginTop: -2, background: s.color, color: C.card, border: `2px solid ${C.ink}`, borderRadius: '3px 6px 6px 3px',
+                    marginTop: -2, background: s.color, color: C.card, border: `2px solid ${C.ink}`, borderRadius: `${R.xs}px ${R.md}px ${R.md}px ${R.xs}px`,
                     display: 'flex', alignItems: 'center', gap: 10, padding: '8px 14px', textAlign: 'left', cursor: 'pointer',
                     fontFamily: F.label, fontSize: 13, fontWeight: 600, letterSpacing: '0.02em',
                     translate: on ? '14px 0' : '0 0', transition: 'translate .25s',
@@ -56,17 +56,17 @@ export const Bookshelf = () => {
               );
             })}
           </div>
-          <div style={{ height: 16, background: C.ink, borderRadius: 3, marginTop: -2 }} />
+          <div style={{ height: 16, background: C.ink, borderRadius: R.pill, marginTop: -2 }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0 30px' }}>
-            <span style={{ width: 14, height: 26, background: C.inkSoft }} />
-            <span style={{ width: 14, height: 26, background: C.inkSoft }} />
+            <span style={{ width: 14, height: 26, background: C.inkSoft, borderRadius: '0 0 7px 7px' }} />
+            <span style={{ width: 14, height: 26, background: C.inkSoft, borderRadius: '0 0 7px 7px' }} />
           </div>
         </div>
 
         {/* takeaway panel */}
         <div aria-live="polite" style={{
           flex: '1 1 320px', maxWidth: 440, alignSelf: 'center', background: C.card, border: `2px solid ${C.ink}`,
-          borderRadius: 12, boxShadow: `6px 6px 0 ${spine.color}`, padding: '24px 26px', display: 'flex', flexDirection: 'column', gap: 12,
+          borderRadius: R.lg, boxShadow: `6px 6px 0 ${spine.color}`, padding: '24px 26px', display: 'flex', flexDirection: 'column', gap: 12,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.18em', color: C.matcha }}>{SHELF.panelLabel}</span>
@@ -85,9 +85,9 @@ export const Bookshelf = () => {
       {/* Homemade jar + dish polaroids, 3 then 2 */}
       <div style={{ marginTop: 88, display: 'flex', flexWrap: 'wrap', gap: 48, alignItems: 'center', justifyContent: 'center' }}>
         <Reveal style={{ flex: '1 1 300px', maxWidth: 400, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div style={{ width: 160, height: 28, background: C.red, border: `3px solid ${C.ink}`, borderRadius: '6px 6px 2px 2px', backgroundImage: 'repeating-linear-gradient(90deg, transparent 0 12px, rgba(247,248,246,0.6) 12px 20px)' }} />
+          <div style={{ width: 160, height: 28, background: C.red, border: `3px solid ${C.ink}`, borderRadius: `${R.sm}px ${R.sm}px ${R.xs}px ${R.xs}px`, backgroundImage: 'repeating-linear-gradient(90deg, transparent 0 12px, rgba(247,248,246,0.6) 12px 20px)' }} />
           <div style={{ width: '100%', marginTop: -2, background: C.glass, border: `3px solid ${C.ink}`, borderRadius: '22px 22px 36px 36px', padding: '30px 20px 36px' }}>
-            <div style={{ background: C.card, border: `2px solid ${C.ink}`, borderRadius: 10, padding: '20px 20px 18px', display: 'flex', flexDirection: 'column', gap: 10, textAlign: 'center' }}>
+            <div style={{ background: C.card, border: `2px solid ${C.ink}`, borderRadius: arch('90px', R.sm), padding: '34px 20px 18px', display: 'flex', flexDirection: 'column', gap: 10, textAlign: 'center' }}>
               <span style={{ fontFamily: F.display, fontSize: 34, lineHeight: 1 }}>{SHELF.homemade.label}</span>
               <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.dust }}>{SHELF.homemade.small}</span>
               <p style={{ margin: '6px 0 0', fontFamily: F.body, fontSize: 18, lineHeight: 1.55 }}>{SHELF.homemade.text}</p>
@@ -99,11 +99,11 @@ export const Bookshelf = () => {
           {SHELF.dishes.map((d, i) => (
             <Reveal key={d.src} delay={i * 80}>
               <figure className="dish" style={{
-                margin: 0, background: C.card, border: `1.5px solid ${C.ink}`, padding: '10px 10px 14px',
+                margin: 0, background: C.card, border: `1.5px solid ${C.ink}`, borderRadius: R.md, padding: '10px 10px 14px',
                 transform: `rotate(${DISH_TILT[i % 5]})`, boxShadow: '0 8px 18px rgba(15,32,56,0.14)', position: 'relative',
               }}>
                 <span style={{ position: 'absolute', top: -10, left: '50%', marginLeft: -24, width: 48, height: 16, background: 'rgba(237,190,92,0.75)' }} />
-                <Photo src={d.src} alt={d.caption} tint={DISH_TINT[i % 5]} style={{ height: 170 }} />
+                <Photo src={d.src} alt={d.caption} tint={DISH_TINT[i % 5]} style={{ height: 170, borderRadius: arch('80px', R.xs) }} />
                 <figcaption style={{ marginTop: 10, fontFamily: F.hand, fontSize: 17, lineHeight: 1.25, textAlign: 'center' }}>{d.caption}</figcaption>
               </figure>
             </Reveal>

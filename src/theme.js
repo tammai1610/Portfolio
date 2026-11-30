@@ -32,3 +32,10 @@ export const F = {
 
 export const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@500;600;700&family=Kalam:wght@300;400&family=Courier+Prime:wght@400;700&display=swap';
+
+/* Shape language. Three rhymes repeat across the shop:
+   1. the arch of the shop window (big curved top, small rounded bottom)
+   2. the scalloped awning edge (opens every section)
+   3. soft corners from one scale, never square */
+export const R = { xs: 8, sm: 12, md: 18, lg: 26, pill: 999 };
+export const arch = (top, bottom = R.md) => `${top} ${top} ${bottom}px ${bottom}px`;
