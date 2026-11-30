@@ -90,6 +90,48 @@ export const Photo = ({ src, alt, tint = C.sageDim, style = {} }) => {
   );
 };
 
+/* Brass plaque with the skills, readable before any click */
+export const BrassLabel = ({ items, style = {} }) => (
+  <div className="brass" style={{
+    position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '4px 0',
+    padding: '9px 30px', borderRadius: 6, border: `2px solid ${C.ink}`, color: C.ink,
+    fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', ...style,
+  }}>
+    <span className="screw" style={{ left: 9 }} aria-hidden="true" />
+    {items.map((x, i) => (
+      <span key={x} style={{ whiteSpace: 'nowrap' }}>{i > 0 && <span aria-hidden="true" style={{ margin: '0 9px', opacity: 0.55 }}>·</span>}{x}</span>
+    ))}
+    <span className="screw" style={{ right: 9 }} aria-hidden="true" />
+  </div>
+);
+
+/* Little paper tag on a string: "What this shows: Leadership" */
+export const ShowsTag = ({ label, value, line, style = {} }) => (
+  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', ...style }}>
+    <svg width="2" height="22" aria-hidden="true"><line x1="1" y1="0" x2="1" y2="22" stroke={C.brass} strokeWidth="2" strokeDasharray="3 3" /></svg>
+    <div style={{
+      position: 'relative', background: C.sand, color: C.ink, border: `2px solid ${C.ink}`, borderRadius: '14px 14px 6px 6px',
+      padding: '16px 18px 12px', textAlign: 'center', maxWidth: 300, transform: 'rotate(-1.5deg)',
+    }}>
+      <span aria-hidden="true" style={{ position: 'absolute', top: 5, left: '50%', marginLeft: -5, width: 10, height: 10, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
+      <span style={{ display: 'block', fontFamily: F.label, fontSize: 10, fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.matcha, marginTop: 4 }}>{label}</span>
+      <span style={{ display: 'block', fontFamily: F.display, fontSize: 22, lineHeight: 1.15, marginTop: 2 }}>{value}</span>
+      {line && <span style={{ display: 'block', fontFamily: F.hand, fontSize: 21, lineHeight: 1.15, marginTop: 4 }}>{line}</span>}
+    </div>
+  </div>
+);
+
+/* "← Back to the shop" */
+export const BackLink = ({ href, children, light = false }) => (
+  <a href={href} className="arrow-link back-link" style={{
+    display: 'inline-flex', alignItems: 'center', gap: 10, minHeight: 44, textDecoration: 'none', color: light ? C.paper : C.ink,
+    fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase',
+  }}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+    {children}
+  </a>
+);
+
 /* Global CSS: fonts, animations, hover states, mobile tweaks */
 export const GLOBAL_CSS = `
 * { box-sizing: border-box; }
@@ -97,47 +139,76 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: ${C.paper}; }
 ::selection { background: ${C.gold}; }
 a { color: inherit; }
+section[id] { scroll-margin-top: 60px; }
+:focus-visible { outline: 3px solid ${C.gold}; outline-offset: 3px; }
 .awning { background: repeating-linear-gradient(90deg, ${C.red} 0 44px, ${C.card} 44px 88px, ${C.sky} 88px 132px, ${C.card} 132px 176px); }
 .airmail { background: repeating-linear-gradient(135deg, ${C.red} 0 14px, ${C.card} 14px 24px, ${C.sky} 24px 38px, ${C.card} 38px 48px); }
-.sprockets { background: radial-gradient(circle at 50% 50%, ${C.paper} 0 5px, transparent 5.5px) 0 0/26px 18px repeat-x; background-color: ${C.film}; }
 .hl { background: ${C.gold}; color: ${C.ink}; padding: 1px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.filmrow::-webkit-scrollbar { height: 8px; }
-.filmrow::-webkit-scrollbar-thumb { background: ${C.dust}; border-radius: 4px; }
+.brass { background: linear-gradient(180deg, ${C.brassHi} 0%, ${C.brass} 55%, #B08A38 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 ${C.ink}; }
+.screw { position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F4E3AE, #8C6A26); border: 1px solid ${C.ink}; }
+.screw::after { content: ''; position: absolute; left: 1px; right: 1px; top: 50%; height: 1px; background: ${C.ink}; transform: rotate(-35deg); }
 
 @keyframes doorL { from { transform: rotateY(0) } to { transform: rotateY(-112deg) } }
 @keyframes doorR { from { transform: rotateY(0) } to { transform: rotateY(112deg) } }
 @keyframes swing { 0% { rotate: -5deg } 50% { rotate: 5deg } 100% { rotate: -5deg } }
 @keyframes rise  { from { opacity: 0; translate: 0 14px } to { opacity: 1; translate: 0 0 } }
+@keyframes printLine { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98) } to { opacity: 1; transform: none } }
 .door-l { transform-origin: left center;  animation: doorL 1.8s cubic-bezier(.65,.05,.25,1) .6s forwards; }
 .door-r { transform-origin: right center; animation: doorR 1.8s cubic-bezier(.65,.05,.25,1) .6s forwards; }
 .sign   { transform-origin: top center; animation: swing 3.4s ease-in-out infinite; }
 .after-doors { opacity: 0; animation: rise .9s ease-out 1.7s forwards; }
-.keychain { transform-origin: top center; background: none; border: none; padding: 0; color: inherit; font: inherit; }
-.keychain:hover { animation: swing 1.4s ease-in-out infinite; }
 .sign:hover > div { background: #B23730; }
-.spine { transition: translate .3s; background: none; padding: 0; font: inherit; cursor: pointer; }
-.spine:hover, .spine:focus-visible, .spine[aria-pressed="true"] { translate: 0 -12px; }
-.filmrow { scroll-behavior: smooth; }
-.film-fade { position: absolute; top: 0; right: 0; bottom: 16px; width: 90px; pointer-events: none; background: linear-gradient(to right, rgba(15,32,56,0), ${C.ink}); transition: opacity .3s; }
-.float-resume { transition: opacity .3s, translate .3s; }
-.dish { width: 180px; }
-@keyframes tlPulse { 0% { box-shadow: 0 0 0 0 rgba(111,168,160,.7) } 100% { box-shadow: 0 0 0 10px rgba(111,168,160,0) } }
-.tl-pulse { animation: tlPulse 1.8s ease-out infinite; }
-.tl-row:hover { background: rgba(238,240,238,0.06) !important; }
-@media (max-width: 560px) { .tl-grid { --tl-label: 96px; } }
-@media (max-width: 480px) { .dish { width: 146px; } }
 .arrow-link svg { transition: translate .25s; }
 .arrow-link:hover svg { translate: 4px 0; }
+.back-link:hover svg { translate: -4px 0; }
 .nav-links a:hover { color: ${C.matcha}; }
+.float-resume { transition: opacity .3s, translate .3s; }
+.pop { animation: pop .35s ease-out both; }
+
+/* featured: the room dims, the spotlight comes up */
+.stage { transition: background-color 1.4s ease; }
+.spot { transition: opacity 1.6s ease .2s; }
+.frame-dim { filter: brightness(.82) saturate(.9); transition: filter .4s, translate .4s; }
+.frame-dim:hover, .frame-dim:focus-within { filter: none; translate: 0 -4px; }
+.read-btn:hover { background: ${C.ink} !important; color: ${C.gold} !important; }
+
+/* experience: prints on a string */
+.string-row::-webkit-scrollbar { height: 8px; }
+.string-row::-webkit-scrollbar-thumb { background: ${C.dust}; border-radius: 4px; }
+.print { transition: translate .3s ease, rotate .3s ease, box-shadow .3s ease; }
+.print:hover, .print:focus-visible, .print[aria-expanded="true"] { translate: 0 -12px; rotate: 0deg !important; box-shadow: 0 22px 30px rgba(15,32,56,.22) !important; }
+
+/* projects: notion-style tabs + magnets */
+.tab { transition: background .2s, color .2s; }
+.tab:hover { background: rgba(15,32,56,.07); }
+.magnet { transition: translate .25s, rotate .25s, box-shadow .25s; cursor: pointer; }
+.magnet:hover, .magnet:focus-visible { translate: 0 -6px; rotate: 0deg !important; box-shadow: 9px 11px 0 ${C.ink} !important; }
+
+/* about: charms */
+.charm-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.charm-idle:hover { animation: swing 1.4s ease-in-out infinite; }
+.charm-art svg { width: 100%; max-width: 134px; height: auto; }
+
+/* book stack (lab) */
+.dish { width: 180px; }
+
+/* receipt */
+.r-line { animation: printLine .28s steps(4, end) both; }
+.r-link:hover { background: ${C.gold}; }
 
 @media (max-width: 860px) {
   .nav-links .nav-text { display: none; }
   .polaroid { position: relative !important; right: auto !important; bottom: auto !important; margin-top: 28px; order: 2; }
 }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+@media (max-width: 480px) { .dish { width: 146px; } }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .door-l, .door-r { display: none; }
-  .sign, .keychain:hover, .tl-pulse { animation: none; }
+  .sign, .charm-idle:hover { animation: none; }
   .after-doors { opacity: 1; animation: none; }
   .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+  .r-line, .pop { animation: none; }
 }
 `;

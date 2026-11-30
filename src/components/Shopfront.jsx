@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { C, F } from '../theme';
 import { NAV, LINKS, SHOPFRONT as S } from '../data';
-import { ArrowLink, PillButton, Photo } from './ui';
+import { ArrowLink, PillButton, Photo, Reveal } from './ui';
 
-/* Sticky top bar: name, 7-dot scroll progress, shelf links, Resume */
+/* Sticky top bar: name, one dot per room for scroll progress, shelf links, Resume */
+const ROOMS = NAV.length;
 export const TopBar = () => {
   const [dots, setDots] = useState(1);
   useEffect(() => {
     const h = () => {
       const max = document.body.scrollHeight - window.innerHeight;
-      setDots(Math.min(7, Math.floor((max > 0 ? window.scrollY / max : 0) * 7) + 1));
+      setDots(Math.min(ROOMS, Math.floor((max > 0 ? window.scrollY / max : 0) * ROOMS) + 1));
     };
     window.addEventListener('scroll', h);
     h();
@@ -21,7 +22,7 @@ export const TopBar = () => {
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '10px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
         <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', color: C.ink }}>
           <span style={{ display: 'flex', gap: 5, alignItems: 'center' }} aria-hidden="true">
-            {[...Array(7)].map((_, i) => (
+            {[...Array(ROOMS)].map((_, i) => (
               <span key={i} style={{
                 width: i < dots ? 7 : 5, height: i < dots ? 7 : 5, borderRadius: '50%',
                 background: i < dots ? C.matcha : C.sageDim, transition: 'all .4s ease',
@@ -63,6 +64,53 @@ const Door = ({ side }) => {
   );
 };
 
+/* The counter under the window: owner's note, member card, price tags */
+const Counter = () => (
+  <div style={{ marginTop: 64, width: '100%', display: 'flex', flexWrap: 'wrap', gap: 40, alignItems: 'stretch', color: C.ink }}>
+    <Reveal style={{ flex: '1.1 1 400px', display: 'flex' }}>
+      <div style={{ position: 'relative', transform: 'rotate(-0.8deg)', flex: 1, display: 'flex' }}>
+        <div style={{ position: 'absolute', top: -12, left: '50%', marginLeft: -10, width: 20, height: 20, borderRadius: '50%', background: C.red, border: `2.5px solid ${C.ink}`, zIndex: 1 }} />
+        <div style={{
+          background: C.card, border: `2px solid ${C.ink}`, padding: '30px 28px 26px',
+          backgroundImage: `repeating-linear-gradient(0deg, transparent 0 37px, ${C.glass} 37px 38px)`,
+          display: 'flex', flexDirection: 'column', gap: 12, flex: 1, justifyContent: 'center',
+        }}>
+          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.muted, textTransform: 'uppercase' }}>{S.noteLabel}</span>
+          <p style={{ margin: 0, fontFamily: F.hand, fontSize: 28, lineHeight: '38px' }}>{S.note}</p>
+        </div>
+      </div>
+    </Reveal>
+
+    <Reveal delay={150} style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: 26 }}>
+      <div style={{ background: C.ink, color: C.paper, borderRadius: 16, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: `6px 6px 0 ${C.sage}` }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', color: C.sage }}>MEMBER CARD</span>
+          <span style={{ width: 34, height: 26, borderRadius: 5, background: C.gold }} />
+        </div>
+        <span style={{ fontFamily: F.display, fontSize: 28, lineHeight: 1.1 }}>{S.member.school}</span>
+        <span style={{ fontFamily: F.body, fontSize: 17, color: C.sageDim }}>{S.member.degree}</span>
+        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: `1px dashed ${C.inkSoft}`, paddingTop: 12, fontFamily: F.label, fontSize: 13, fontWeight: 500 }}>
+          <span>{S.member.date}</span>
+          <span style={{ color: C.gold, fontWeight: 700 }}>{S.member.gpa}</span>
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14 }}>
+        {S.tags.map((t, i) => (
+          <div key={t.title} style={{
+            display: 'flex', flexDirection: 'column', gap: 6, padding: '12px 14px 12px 30px',
+            background: C.sand, border: `2px solid ${C.ink}`, borderRadius: '4px 14px 14px 4px',
+            position: 'relative', transform: `rotate(${[-1.5, 1.2, -0.8, 1.4][i % 4]}deg)`,
+          }}>
+            <span style={{ position: 'absolute', left: 9, top: '50%', marginTop: -6, width: 12, height: 12, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
+            <span style={{ fontFamily: F.label, fontSize: 11, letterSpacing: '0.14em', fontWeight: 700 }}>{t.title}</span>
+            <span style={{ fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>{t.body}</span>
+          </div>
+        ))}
+      </div>
+    </Reveal>
+  </div>
+);
+
 export const Shopfront = () => {
   const scallops = [C.red, C.card, C.sky, C.card];
   return (
@@ -77,7 +125,7 @@ export const Shopfront = () => {
         ))}
       </div>
 
-      <div style={{ maxWidth: 1000, margin: '0 auto', padding: '24px 24px 72px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ maxWidth: 1040, margin: '0 auto', padding: '24px 24px 64px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         {/* hanging sign */}
         <a className="sign" href={LINKS.resume} target="_blank" rel="noreferrer" 
           aria-label="Open to work: open my resume"
@@ -124,8 +172,10 @@ export const Shopfront = () => {
           <Door side="right" />
         </div>
 
-        <div style={{ marginTop: 48, color: C.ink }}>
-          <ArrowLink href="#keychains" gap={48}>{S.cta}</ArrowLink>
+        <Counter />
+
+        <div style={{ marginTop: 56, color: C.ink }}>
+          <ArrowLink href="#featured" gap={48}>{S.cta}</ArrowLink>
         </div>
       </div>
     </header>

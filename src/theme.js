@@ -16,6 +16,10 @@ export const C = {
   gold:    '#EDBE5C',
   sand:    '#F2D3A0',
   film:    '#050B14',
+  brass:   '#C9A24A',
+  brassHi: '#EBD38A',
+  oak:     '#9A6B3F',
+  oakDark: '#6E4A2A',
 };
 
 export const F = {
@@ -23,7 +27,8 @@ export const F = {
   body:    "'Caladea', Cambria, Georgia, serif",
   label:   "'Be Vietnam Pro', system-ui, sans-serif",
   hand:    "'Caveat', cursive",
+  mono:    "'Courier Prime', ui-monospace, Menlo, monospace",
 };
 
 export const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@500;600;700&family=Caveat:wght@500;700&display=swap';
+  'https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Caladea:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@500;600;700&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&display=swap';

@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { C, F } from '../theme';
 import { SHELF } from '../data';
-import { SectionLabel, BigTitle, Reveal, Photo } from './ui';
+import { SectionLabel, BigTitle, Reveal, Photo, BackLink } from './ui';
+import { note } from '../track';
 
 const SPINES = [
   { color: C.sage, w: 42, h: 170 }, { color: '#A88878', w: 38, h: 196 }, { color: '#7B96A6', w: 50, h: 214 },
@@ -13,15 +14,18 @@ const STACK_X = [2, 6, 0, 9, 3, 7, 1, 5];
 const DISH_TILT = ['-4deg', '3deg', '-2deg', '4deg', '-3deg'];
 const DISH_TINT = [C.sand, '#B9D3CF', C.glass, C.sand, '#B9D3CF'];
 
+/* The lab (#/lab): the full bookshelf and the kitchen, behind the About rack */
 export const Bookshelf = () => {
   const [active, setActive] = useState(0);
+  useEffect(() => { note('lab', 'Visited the lab'); }, []);
   const book = SHELF.books[active];
   const spine = SPINES[active % SPINES.length];
 
   return (
-    <section id="shelf" style={{ maxWidth: 1240, margin: '0 auto', padding: '96px 24px 88px', color: C.ink }}>
-      <Reveal>
-        <SectionLabel n="06">{SHELF.label}</SectionLabel>
+    <section id="shelf" style={{ maxWidth: 1240, margin: '0 auto', padding: '40px 24px 88px', color: C.ink }}>
+      <BackLink href="#about">Back to the rack</BackLink>
+      <Reveal style={{ marginTop: 36 }}>
+        <SectionLabel n="04">{SHELF.label}</SectionLabel>
         <BigTitle>{SHELF.title}</BigTitle>
       </Reveal>
 
