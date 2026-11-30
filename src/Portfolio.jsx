@@ -1,37 +1,70 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { C, F, FONTS_URL } from './theme';
 import { GLOBAL_CSS } from './components/ui';
 import { TopBar, Shopfront } from './components/Shopfront';
-import { Keychains } from './components/Keychains';
-import { Quiescent } from './components/Quiescent';
-import { FloatingResume } from './components/FloatingResume';
-import { FilmRoll } from './components/FilmRoll';
-import { Letters } from './components/Letters';
+import { Featured } from './components/Featured';
+import { Experience } from './components/Experience';
 import { Magnets } from './components/Magnets';
+import { About } from './components/About';
+import { SayHi } from './components/SayHi';
+import { StoryPage } from './components/StoryPage';
 import { Bookshelf } from './components/Bookshelf';
-import { ThankYou } from './components/ThankYou';
+import { FloatingResume } from './components/FloatingResume';
 import { MusicPlayer } from './components/MusicPlayer';
 
-const Portfolio = () => (
-  <div style={{ minHeight: '100vh', background: C.paper, color: C.ink, fontFamily: F.body, fontSize: 18, overflowX: 'hidden' }}>
-    <link rel="stylesheet" href={FONTS_URL} />
-    <style>{GLOBAL_CSS}</style>
+/* Tiny hash router: "#/story/quiescent" and "#/lab" are pages, any other "#id" is a spot on the home page */
+const useHash = () => {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const h = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', h);
+    return () => window.removeEventListener('hashchange', h);
+  }, []);
+  return hash;
+};
 
-    <TopBar />
+const Home = () => (
+  <>
     <Shopfront />
     <main>
-      <Keychains />
-      <Quiescent />
-      <FilmRoll />
-      <Letters />
+      <Featured />
+      <Experience />
       <Magnets />
-      <Bookshelf />
-      <ThankYou />
+      <About />
+      <SayHi />
     </main>
-    <footer className="awning" style={{ height: 18 }} />
-    <FloatingResume />
-    <MusicPlayer />
-  </div>
+  </>
 );
+
+const Portfolio = () => {
+  const hash = useHash();
+  const route = hash.startsWith('#/') ? hash.slice(2).split('/') : null;
+  const page = route?.[0];
+
+  useEffect(() => {
+    if (route) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+    if (hash.length > 1) {
+      // coming back from a page: wait a frame so the home sections exist, then jump to the spot
+      requestAnimationFrame(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    }
+  }, [page, route?.[1]]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  let body = <Home />;
+  if (page === 'story') body = <main><StoryPage id={route[1]} /></main>;
+  if (page === 'lab') body = <main><Bookshelf /></main>;
+
+  return (
+    <div style={{ minHeight: '100vh', background: C.paper, color: C.ink, fontFamily: F.body, fontSize: 18, overflowX: 'clip' }}>
+      <link rel="stylesheet" href={FONTS_URL} />
+      <style>{GLOBAL_CSS}</style>
+
+      <TopBar />
+      {body}
+      <footer className="awning" style={{ height: 18 }} />
+      <FloatingResume />
+      <MusicPlayer />
+    </div>
+  );
+};
 
 export default Portfolio;

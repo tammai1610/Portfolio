@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { C, F } from '../theme';
+import { C, F, R } from '../theme';
 
 /* Fade-up on scroll (kept from the old site) */
 export const Reveal = ({ children, delay = 0, style = {} }) => {
@@ -90,6 +90,81 @@ export const Photo = ({ src, alt, tint = C.sageDim, style = {} }) => {
   );
 };
 
+/* The awning's scalloped edge, repeated at the top of every section in the previous room's color */
+export const Scallop = ({ color, rim = C.ink }) => (
+  <div aria-hidden="true" style={{
+    position: 'absolute', left: 0, right: 0, top: 0, height: 22, pointerEvents: 'none', zIndex: 1,
+    background: `radial-gradient(circle at 50% 0, ${color} 0 18.5px, ${rim} 19px 21.5px, transparent 22px) 0 0 / 44px 22px repeat-x`,
+  }} />
+);
+
+/* Brass plaque with the skills, readable before any click */
+export const BrassLabel = ({ items, style = {} }) => (
+  <div className="brass" style={{
+    position: 'relative', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '4px 0',
+    padding: '9px 30px', borderRadius: R.pill, border: `2px solid ${C.ink}`, color: C.ink,
+    fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', ...style,
+  }}>
+    <span className="screw" style={{ left: 13 }} aria-hidden="true" />
+    {items.map((x) => (
+      <span key={x} style={{ whiteSpace: 'nowrap', display: 'inline-flex', alignItems: 'center', gap: 7, margin: '0 8px' }}>
+        <span aria-hidden="true" style={{ width: 4, height: 4, borderRadius: '50%', background: C.ink, opacity: 0.6 }} />{x}
+      </span>
+    ))}
+    <span className="screw" style={{ right: 13 }} aria-hidden="true" />
+  </div>
+);
+
+/* Quiescent cover, drawn as vectors so it stays sharp at any size (the old logo file was 203px) */
+export const QuiescentMark = ({ size = 160, color = C.ink, inner = '#E4EFDC' }) => (
+  <svg viewBox="0 0 200 200" role="img" aria-label="Quiescent logo" style={{ width: size, height: size, flexShrink: 0 }}>
+    <g fill={color}>
+      <ellipse cx="100" cy="40" rx="13" ry="15" />
+      <ellipse cx="52" cy="62" rx="12" ry="19" transform="rotate(-42 52 62)" />
+      <ellipse cx="148" cy="62" rx="12" ry="19" transform="rotate(42 148 62)" />
+      <ellipse cx="52" cy="148" rx="12" ry="19" transform="rotate(42 52 148)" />
+      <path d="M118 140 L170 182 L132 160 Z" />
+      <circle cx="100" cy="104" r="62" />
+    </g>
+    <circle cx="100" cy="104" r="40" fill={inner} />
+    <g fill="none" stroke={color} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M72 100 Q86 89 100 103 Q114 89 128 100" />
+      <path d="M72 114 Q86 103 100 117 Q114 103 128 114" />
+      <path d="M100 103 V117" />
+    </g>
+  </svg>
+);
+
+export const QuiescentCover = ({ height = 240, compact = false, style = {} }) => (
+  <div style={{
+    height, position: 'relative', overflow: 'hidden', background: '#CFE3C6', color: C.ink,
+    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: compact ? 14 : 'clamp(16px, 3vw, 36px)', flexWrap: 'wrap', padding: 16, ...style,
+  }}>
+    <svg aria-hidden="true" width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.35 }}>
+      <defs><pattern id="qlines" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 27.5 H28" stroke="#9DC09A" strokeWidth="1" /></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#qlines)" />
+    </svg>
+    <span style={{ position: 'relative', display: 'flex' }}><QuiescentMark size={typeof height === 'number' ? Math.min(compact ? 110 : 170, height * (compact ? 0.62 : 0.66)) : (compact ? 110 : 'clamp(110px, 14vw, 170px)')} /></span>
+    {!compact && (
+      <span style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <span style={{ fontFamily: F.display, fontSize: 'clamp(34px, 4.6vw, 58px)', lineHeight: 1 }}>Quiescent</span>
+        <span style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(15px, 1.6vw, 19px)', color: C.inkSoft }}>Turn world knowledge into your own.</span>
+      </span>
+    )}
+  </div>
+);
+
+/* "← Back to the shop" */
+export const BackLink = ({ href, children, light = false }) => (
+  <a href={href} className="arrow-link back-link" style={{
+    display: 'inline-flex', alignItems: 'center', gap: 10, minHeight: 44, textDecoration: 'none', color: light ? C.paper : C.ink,
+    fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase',
+  }}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" /></svg>
+    {children}
+  </a>
+);
+
 /* Global CSS: fonts, animations, hover states, mobile tweaks */
 export const GLOBAL_CSS = `
 * { box-sizing: border-box; }
@@ -97,47 +172,76 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: ${C.paper}; }
 ::selection { background: ${C.gold}; }
 a { color: inherit; }
+section[id] { scroll-margin-top: 60px; }
+:focus-visible { outline: 3px solid ${C.gold}; outline-offset: 3px; }
 .awning { background: repeating-linear-gradient(90deg, ${C.red} 0 44px, ${C.card} 44px 88px, ${C.sky} 88px 132px, ${C.card} 132px 176px); }
 .airmail { background: repeating-linear-gradient(135deg, ${C.red} 0 14px, ${C.card} 14px 24px, ${C.sky} 24px 38px, ${C.card} 38px 48px); }
-.sprockets { background: radial-gradient(circle at 50% 50%, ${C.paper} 0 5px, transparent 5.5px) 0 0/26px 18px repeat-x; background-color: ${C.film}; }
 .hl { background: ${C.gold}; color: ${C.ink}; padding: 1px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.filmrow::-webkit-scrollbar { height: 8px; }
-.filmrow::-webkit-scrollbar-thumb { background: ${C.dust}; border-radius: 4px; }
+.brass { background: linear-gradient(180deg, ${C.brassHi} 0%, ${C.brass} 55%, #B08A38 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 0 ${C.ink}; }
+.screw { position: absolute; top: 50%;  width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F4E3AE, #8C6A26); border: 1px solid ${C.ink}; }
+.screw::after { content: ''; position: absolute; left: 1px; right: 1px; top: 50%; height: 1px; background: ${C.ink}; transform: rotate(-35deg); }
 
 @keyframes doorL { from { transform: rotateY(0) } to { transform: rotateY(-112deg) } }
 @keyframes doorR { from { transform: rotateY(0) } to { transform: rotateY(112deg) } }
 @keyframes swing { 0% { rotate: -5deg } 50% { rotate: 5deg } 100% { rotate: -5deg } }
 @keyframes rise  { from { opacity: 0; translate: 0 14px } to { opacity: 1; translate: 0 0 } }
+@keyframes printLine { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98) } to { opacity: 1; transform: none } }
 .door-l { transform-origin: left center;  animation: doorL 1.8s cubic-bezier(.65,.05,.25,1) .6s forwards; }
 .door-r { transform-origin: right center; animation: doorR 1.8s cubic-bezier(.65,.05,.25,1) .6s forwards; }
 .sign   { transform-origin: top center; animation: swing 3.4s ease-in-out infinite; }
 .after-doors { opacity: 0; animation: rise .9s ease-out 1.7s forwards; }
-.keychain { transform-origin: top center; background: none; border: none; padding: 0; color: inherit; font: inherit; }
-.keychain:hover { animation: swing 1.4s ease-in-out infinite; }
 .sign:hover > div { background: #B23730; }
-.spine { transition: translate .3s; background: none; padding: 0; font: inherit; cursor: pointer; }
-.spine:hover, .spine:focus-visible, .spine[aria-pressed="true"] { translate: 0 -12px; }
-.filmrow { scroll-behavior: smooth; }
-.film-fade { position: absolute; top: 0; right: 0; bottom: 16px; width: 90px; pointer-events: none; background: linear-gradient(to right, rgba(15,32,56,0), ${C.ink}); transition: opacity .3s; }
-.float-resume { transition: opacity .3s, translate .3s; }
-.dish { width: 180px; }
-@keyframes tlPulse { 0% { box-shadow: 0 0 0 0 rgba(111,168,160,.7) } 100% { box-shadow: 0 0 0 10px rgba(111,168,160,0) } }
-.tl-pulse { animation: tlPulse 1.8s ease-out infinite; }
-.tl-row:hover { background: rgba(238,240,238,0.06) !important; }
-@media (max-width: 560px) { .tl-grid { --tl-label: 96px; } }
-@media (max-width: 480px) { .dish { width: 146px; } }
 .arrow-link svg { transition: translate .25s; }
 .arrow-link:hover svg { translate: 4px 0; }
+.back-link:hover svg { translate: -4px 0; }
 .nav-links a:hover { color: ${C.matcha}; }
+.float-resume { transition: opacity .3s, translate .3s; }
+.pop { animation: pop .35s ease-out both; }
+
+/* featured: the room dims, the spotlight comes up */
+.stage { transition: background-color 1.4s ease; }
+.spot { transition: opacity 1.6s ease .2s; }
+.frame-dim { filter: brightness(.82) saturate(.9); transition: filter .4s, translate .4s; }
+.frame-dim:hover, .frame-dim:focus-within { filter: none; translate: 0 -4px; }
+.read-btn:hover { background: ${C.ink} !important; color: ${C.gold} !important; }
+
+/* experience: prints on a string */
+.string-row::-webkit-scrollbar { height: 8px; }
+.string-row::-webkit-scrollbar-thumb { background: ${C.dust}; border-radius: 4px; }
+.print { transition: translate .3s ease, rotate .3s ease, box-shadow .3s ease; }
+.print:hover, .print:focus-visible, .print[aria-expanded="true"] { translate: 0 -12px; rotate: 0deg !important; box-shadow: 0 22px 30px rgba(15,32,56,.22) !important; }
+
+/* projects: notion-style tabs + magnets */
+.tab { transition: background .2s, color .2s; }
+.tab:hover { background: rgba(15,32,56,.07); }
+.magnet { transition: translate .25s, rotate .25s, box-shadow .25s; cursor: pointer; }
+.magnet:hover, .magnet:focus-visible { translate: 0 -6px; rotate: 0deg !important; box-shadow: 9px 11px 0 ${C.ink} !important; }
+
+/* about: charms */
+.charm-btn { background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.charm-idle:hover { animation: swing 1.4s ease-in-out infinite; }
+.charm-art svg { width: 100%; max-width: 134px; height: auto; }
+
+/* book stack (lab) */
+.dish { width: 180px; }
+
+/* receipt */
+.r-line { animation: printLine .28s steps(4, end) both; }
+.r-link:hover { background: ${C.gold}; }
 
 @media (max-width: 860px) {
   .nav-links .nav-text { display: none; }
   .polaroid { position: relative !important; right: auto !important; bottom: auto !important; margin-top: 28px; order: 2; }
 }
+@media (max-width: 640px) { .hide-sm { display: none; } }
+@media (max-width: 480px) { .dish { width: 146px; } }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .door-l, .door-r { display: none; }
-  .sign, .keychain:hover, .tl-pulse { animation: none; }
+  .sign, .charm-idle:hover { animation: none; }
   .after-doors { opacity: 1; animation: none; }
   .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+  .r-line, .pop { animation: none; }
 }
 `;

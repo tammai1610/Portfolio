@@ -1,0 +1,188 @@
+import React, { useEffect, useState } from 'react';
+import { C, F, R, arch } from '../theme';
+import { FEATURED } from '../data';
+import { ArrowLink, Arrow, Photo, BrassLabel, BackLink, QuiescentCover } from './ui';
+import { Byline, Kicker } from './Featured';
+import { note } from '../track';
+
+const COL = 700; // reading column width
+
+/* The live prototype, framed like a browser window. Click "Try it here" to use it in place. */
+const LivePreview = ({ b }) => {
+  const [live, setLive] = useState(false);
+  return (
+    <figure style={{ margin: '40px 0' }}>
+      <div style={{ background: C.card, border: `3px solid ${C.ink}`, borderRadius: R.lg, boxShadow: `8px 8px 0 ${C.ink}`, overflow: 'hidden' }}>
+        <div style={{ height: 38, background: C.glass, borderBottom: `2px solid ${C.ink}`, display: 'flex', alignItems: 'center', gap: 6, padding: '0 12px' }}>
+          {[C.red, C.gold, C.sage].map((c) => <span key={c} style={{ width: 11, height: 11, borderRadius: '50%', background: c, border: `1.5px solid ${C.ink}` }} />)}
+          <span style={{
+            flex: 1, minWidth: 0, margin: '0 10px', height: 24, borderRadius: 12, background: C.card, border: `1px solid ${C.sageDim}`,
+            display: 'flex', alignItems: 'center', padding: '0 12px', fontFamily: F.label, fontSize: 12, color: C.muted,
+            whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+          }}>{b.label}</span>
+          <a href={b.src} target="_blank" rel="noreferrer" aria-label="Open the prototype in a new tab" style={{ color: C.ink, display: 'inline-flex', padding: 6 }}>
+            <Arrow size={16} diagonal />
+          </a>
+        </div>
+        <div style={{ position: 'relative', aspectRatio: '16 / 10', maxWidth: '100%' }}>
+          {live ? (
+            <iframe src={b.src} title="Live prototype" loading="lazy"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0, background: C.card }} />
+          ) : (
+            <>
+              <QuiescentCover height="100%" style={{ position: 'absolute', inset: 0 }} />
+              <button type="button" onClick={() => { setLive(true); note('live-quiescent', 'Tried the Quiescent prototype'); }} style={{
+                position: 'absolute', left: '50%', bottom: '12%', transform: 'translateX(-50%)',
+                display: 'inline-flex', alignItems: 'center', gap: 10, minHeight: 50, padding: '0 24px', borderRadius: 999, cursor: 'pointer',
+                background: C.gold, color: C.ink, border: `2px solid ${C.ink}`, boxShadow: `4px 4px 0 ${C.ink}`,
+                fontFamily: F.label, fontSize: 13, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase',
+              }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg>
+                Try it here
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+      {b.caption && <figcaption style={{ marginTop: 12, fontFamily: F.body, fontStyle: 'italic', fontSize: 16, color: C.muted, textAlign: 'center' }}>{b.caption}</figcaption>}
+    </figure>
+  );
+};
+
+const TILT = ['-2deg', '1.5deg', '-1deg'];
+
+/* One block of the post body */
+const Block = ({ b }) => {
+  switch (b.t) {
+    case 'h':
+      return <h2 style={{ margin: '44px 0 14px', fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(26px, 3.4vw, 32px)', lineHeight: 1.15 }}>{b.text}</h2>;
+    case 'quote':
+      return (
+        <blockquote style={{ margin: '36px 0', padding: '22px 26px', background: C.paper, borderRadius: R.lg, borderLeft: `6px solid ${C.red}` }}>
+          <p style={{ margin: 0, fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(22px, 2.8vw, 27px)', lineHeight: 1.45 }}>“{b.text}”</p>
+          {b.by && <footer style={{ marginTop: 10, fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', color: C.muted }}>{b.by}</footer>}
+        </blockquote>
+      );
+    case 'stats':
+      return (
+        <div style={{ margin: '32px 0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: 14 }}>
+          {b.items.map((x) => (
+            <div key={x.l} style={{ background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.lg, padding: '16px 20px', boxShadow: `4px 4px 0 ${C.gold}` }}>
+              <div style={{ fontFamily: F.display, fontSize: 'clamp(26px, 3vw, 32px)', lineHeight: 1.05 }}>{x.n}</div>
+              <div style={{ marginTop: 6, fontFamily: F.label, fontSize: 12, fontWeight: 600, color: C.muted }}>{x.l}</div>
+            </div>
+          ))}
+        </div>
+      );
+    case 'photos':
+      return (
+        <div style={{ margin: '40px 0', display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'center' }}>
+          {b.items.map((p, i) => (
+            <figure key={p.src} style={{
+              margin: 0, width: b.items.length > 2 ? 'min(210px, 80vw)' : 'min(300px, 80vw)', background: C.card, padding: '10px 10px 12px', border: `1.5px solid ${C.ink}`, borderRadius: R.md,
+              transform: `rotate(${TILT[i % 3]})`, boxShadow: '0 10px 22px rgba(15,32,56,0.16)',
+            }}>
+              <Photo src={p.src} alt={p.caption} style={{ height: b.items.length > 2 ? 220 : 240, borderRadius: arch(b.items.length > 2 ? '95px' : '140px', R.xs) }} />
+              <figcaption style={{ marginTop: 8, fontFamily: F.hand, fontSize: 18, textAlign: 'center' }}>{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      );
+    case 'embed':
+      return <LivePreview b={b} />;
+    default:
+      return <p style={{ margin: '0 0 22px', fontFamily: F.body, fontSize: 20, lineHeight: 1.7 }}>{b.text}</p>;
+  }
+};
+
+export const StoryPage = ({ id }) => {
+  const s = FEATURED.stories.find((x) => x.id === id);
+  useEffect(() => { if (s) note(`story-${id}`, `Read: ${s.title}`); }, [id, s]);
+
+  if (!s) {
+    return (
+      <section style={{ padding: '120px 24px', textAlign: 'center' }}>
+        <p style={{ fontFamily: F.body, fontSize: 22 }}>That story is not on the shelf.</p>
+        <BackLink href="#featured">Back to the shop</BackLink>
+      </section>
+    );
+  }
+
+  const others = FEATURED.stories.filter((x) => x.id !== id);
+
+  return (
+    <article style={{ background: C.card, color: C.ink, padding: '32px 24px 96px' }}>
+      <div style={{ maxWidth: COL, margin: '0 auto' }}>
+        <BackLink href={`#story-${id}`}>Back to the shop</BackLink>
+
+        <header style={{ marginTop: 32 }}>
+          <Kicker s={s} />
+          <h1 style={{ margin: '14px 0 0', fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(40px, 6.5vw, 64px)', lineHeight: 1.02, letterSpacing: '-0.015em' }}>{s.title}</h1>
+          <p style={{ margin: '16px 0 0', fontFamily: F.body, fontSize: 'clamp(20px, 2.4vw, 24px)', lineHeight: 1.4, color: C.inkSoft }}>{s.dek}</p>
+          <div style={{ marginTop: 24, padding: '14px 0', borderTop: `1px solid ${C.sageDim}`, borderBottom: `1px solid ${C.sageDim}` }}>
+            <Byline s={s} size={40} />
+          </div>
+          <p style={{ margin: '14px 0 0', fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: C.matcha }}>{s.meta}</p>
+        </header>
+      </div>
+
+      <div style={{ maxWidth: 900, margin: '32px auto 40px', border: `3px solid ${C.ink}`, borderRadius: arch('min(240px, 40vw)', R.lg), overflow: 'hidden' }}>
+        {s.cover === 'quiescent' ? <QuiescentCover height="clamp(220px, 34vw, 380px)" /> : <Photo src={s.cover} alt="" style={{ height: 'clamp(240px, 40vw, 460px)' }} />}
+      </div>
+
+      <div style={{ maxWidth: COL, margin: '0 auto' }}>
+        {s.body.map((b, i) => <Block key={i} b={b} />)}
+
+        <div style={{ marginTop: 40 }}><BrassLabel items={s.skills} /></div>
+
+        {s.links?.length > 0 && (
+          <div style={{ marginTop: 32, display: 'flex', flexWrap: 'wrap', gap: '8px 28px' }}>
+            {s.links.map((l) => <ArrowLink key={l.label} href={l.href} external diagonal gap={16} style={{ fontSize: 12 }}>{l.label}</ArrowLink>)}
+          </div>
+        )}
+
+        {s.comments && (
+          <section aria-label={s.commentsLabel} style={{ marginTop: 56, borderTop: `2px solid ${C.ink}`, paddingTop: 20 }}>
+            <h2 style={{ margin: 0, fontFamily: F.label, fontSize: 13, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+              {s.commentsLabel} <span style={{ color: C.muted }}>· {s.comments.length}</span>
+            </h2>
+            <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column' }}>
+              {s.comments.map((c, i) => (
+                <div key={c.name} style={{ display: 'flex', gap: 14, padding: '16px 0', borderTop: i ? `1px solid ${C.sageDim}` : 'none' }}>
+                  <span aria-hidden="true" style={{
+                    flexShrink: 0, width: 38, height: 38, borderRadius: '50%', background: [C.gold, C.sage, C.sky][i % 3], border: `1.5px solid ${C.ink}`,
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontSize: 18,
+                  }}>{c.name[0]}</span>
+                  <div>
+                    <div style={{ fontFamily: F.label, fontSize: 13 }}><strong>{c.name}</strong> <span style={{ color: C.muted }}>· {c.role}</span></div>
+                    <p style={{ margin: '6px 0 0', fontFamily: F.body, fontSize: 18, lineHeight: 1.55 }}>{c.quote}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* keep reading */}
+        <section style={{ marginTop: 64, borderTop: `2px solid ${C.ink}`, paddingTop: 20 }}>
+          <h2 style={{ margin: 0, fontFamily: F.label, fontSize: 13, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase' }}>Keep reading</h2>
+          <div style={{ marginTop: 8 }}>
+            {others.map((o) => (
+              <a key={o.id} href={`#/story/${o.id}`} className="arrow-link" style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '16px 0', borderBottom: `1px solid ${C.sageDim}`, textDecoration: 'none', color: C.ink }}>
+                <span style={{ flex: 1 }}>
+                  <span style={{ display: 'block' }}><Kicker s={o} /></span>
+                  <span style={{ display: 'block', marginTop: 4, fontFamily: F.display, fontSize: 24, lineHeight: 1.15 }}>{o.title}</span>
+                </span>
+                <Arrow size={18} />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <div style={{ marginTop: 40 }}>
+          <BackLink href={`#story-${id}`}>Back to the shop</BackLink>
+        </div>
+      </div>
+    </article>
+  );
+};
