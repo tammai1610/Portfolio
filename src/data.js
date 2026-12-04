@@ -57,7 +57,7 @@ export const FEATURED = {
   readSuffix: 'min read',
   stories: [
     {
-      id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Pre-launch · MVP Dec 1',
+      id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Pre-launch · MVP Dec 6',
       title: 'The streak we never shipped',
       dek: 'What 18 reader interviews taught our team of 9 about building for retention, not habits.',
       period: 'Sep 2026 – Present',
@@ -80,7 +80,7 @@ export const FEATURED = {
         { t: 'h', text: 'Pricing the AI before we build it' },
         { t: 'p', text: 'We are planning an AI assistant. Before anyone builds it, I benchmarked 8 LLMs on cost, latency, and risk. The estimate came out to about $0.0005 per query, which keeps projected costs under $5 a month at 100 users, with a daily usage cap and API key security rules.' },
         { t: 'h', text: 'Getting ready to launch' },
-        { t: 'p', text: 'Right now I am leading our Chrome Web Store submission: Manifest V3, least-privilege permissions, a privacy policy, and a consent flow. I also wrote the invite and feedback form for a beta of 30 to 50 external testers, ahead of our December 1 MVP.' },
+        { t: 'p', text: 'Right now I am leading our Chrome Web Store submission: Manifest V3, least-privilege permissions, a privacy policy, and a consent flow. I also wrote the invite and feedback form for a beta of 30 to 50 external testers, ahead of our December 6 MVP.' },
         { t: 'embed', src: 'https://quiescenttest.netlify.app/signin', label: 'quiescenttest.netlify.app' },
       ],
       links: [
