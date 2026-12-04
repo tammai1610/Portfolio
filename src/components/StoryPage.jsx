@@ -56,6 +56,18 @@ const Block = ({ b }) => {
   switch (b.t) {
     case 'h':
       return <h2 style={{ margin: '44px 0 14px', fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(26px, 3.4vw, 32px)', lineHeight: 1.15 }}>{b.text}</h2>;
+    case 'h3':
+      return <h3 style={{ margin: '30px 0 10px', fontFamily: F.label, fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.matcha }}>{b.text}</h3>;
+    case 'list':
+      return (
+        <ul style={{ margin: '0 0 26px', padding: '18px 22px', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12, background: C.paper, borderRadius: R.lg }}>
+          {b.items.map((x) => (
+            <li key={x} style={{ display: 'flex', gap: 12, alignItems: 'baseline', fontFamily: F.body, fontSize: 19, lineHeight: 1.55 }}>
+              <span aria-hidden="true" style={{ flexShrink: 0, width: 8, height: 8, borderRadius: '50%', background: C.red, transform: 'translateY(-2px)' }} />{x}
+            </li>
+          ))}
+        </ul>
+      );
     case 'quote':
       return (
         <blockquote style={{ margin: '36px 0', padding: '22px 26px', background: C.paper, borderRadius: R.lg, borderLeft: `6px solid ${C.red}` }}>
