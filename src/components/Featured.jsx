@@ -6,7 +6,7 @@ import { useLinger } from '../track';
 
 /* Rough read time from the post body, like a newsletter would show */
 export const readTime = (s) => {
-  const words = s.body.reduce((n, b) => n + [b.text, ...(b.items || []).map((x) => `${x.n || ''} ${x.l || x.caption || ''}`)].join(' ').split(/\s+/).filter(Boolean).length, 0);
+  const words = s.body.reduce((n, b) => n + [b.text, ...(b.items || []).map((x) => (typeof x === 'string' ? x : `${x.n || ''} ${x.l || x.caption || ''}`))].join(' ').split(/\s+/).filter(Boolean).length, 0);
   return Math.max(1, Math.round(words / 220));
 };
 
