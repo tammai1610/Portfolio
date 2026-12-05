@@ -23,13 +23,12 @@ export const SHOPFRONT = {
   name: 'Tam Mai',
   signTop: 'OPEN',
   signBottom: 'to work',
-  label: 'A little souvenir shop',
-  title: "Tam's",
-  tagline: 'A data person who cares about product, people, and the memories they make.',
+  hello: "Hi, I'm Tam.",
+  headline: 'I help teams ship the right product, on time, backed by data.',
+  roles: ['Business Analytics @ USF', 'TPM Intern @ Micron', 'BI Developer'],
+  scrollCue: 'Scroll to read my note',
   cta: 'Step inside',
   photo: '/photos/profile-photo.jpg',
-  noteLabel: 'A note from the owner',
-  note: "Hi, I'm Tam, and welcome to my little souvenir shop! My journey started in Vietnam and brought me to Florida, learning, making memories, and enjoying the process along the way. Everything here is a small souvenir of my work. I hope you enjoy it, and come back to visit again.",
   member: {
     school: 'University of South Florida',
     degree: 'B.S. in AI & Business Analytics',
@@ -42,6 +41,17 @@ export const SHOPFRONT = {
     { title: 'AI TOOLS', body: 'Claude · Microsoft Copilot Studio · Atlassian Rovo' },
     { title: 'PLANNING & COLLABORATION', body: 'ProChain Fusion · Microsoft Project · Jira · Confluence · Stakeholder Interviews · Competitive Analysis' },
     { title: 'DATA PLATFORMS', body: 'Databricks · Snowflake · Spark · HDFS · AWS · Docker · GitHub' },
+  ],
+};
+
+/* The keepsakes note under the hero. **word** = highlighter. */
+export const KEEPSAKES = {
+  label: 'A note from the owner',
+  paragraphs: [
+    "Hi, I'm Tam. Welcome to my keepsakes!",
+    'My story started in **Vietnam** and carried me to **Florida**. Looking back, my years in the US have been a blast. They helped me **grow**, both as a person and as a professional.',
+    "I love building **products**, and the **people** I build them with. My work lives where three things meet. **Program management** keeps the team moving. **Product management** decides what's worth building. **Data** tells us if it worked.",
+    'Everything here is a small **souvenir** from that journey. Take a look around, and come back to visit again.',
   ],
 };
 

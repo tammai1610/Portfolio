@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { C, F, FONTS_URL } from './theme';
 import { GLOBAL_CSS } from './components/ui';
+import { KEEPSAKES_CSS } from './components/Keepsakes';
 import { TopBar, Shopfront } from './components/Shopfront';
 import { Featured } from './components/Featured';
 import { Experience } from './components/Experience';
@@ -56,7 +57,7 @@ const Portfolio = () => {
   return (
     <div style={{ minHeight: '100vh', background: C.paper, color: C.ink, fontFamily: F.body, fontSize: 18, overflowX: 'clip' }}>
       <link rel="stylesheet" href={FONTS_URL} />
-      <style>{GLOBAL_CSS}</style>
+      <style>{GLOBAL_CSS + KEEPSAKES_CSS}</style>
 
       <TopBar />
       {body}

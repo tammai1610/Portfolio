@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { C, F, R, arch } from '../theme';
 import { NAV, LINKS, SHOPFRONT as S } from '../data';
 import { ArrowLink, PillButton, Photo, Reveal } from './ui';
+import { KeepsakesNote } from './Keepsakes';
 
 /* Sticky top bar: name, one dot per room for scroll progress, shelf links, Resume */
 const ROOMS = NAV.length;
@@ -45,43 +46,10 @@ export const TopBar = () => {
   );
 };
 
-const Door = ({ side }) => {
-  const left = side === 'left';
-  return (
-    <div className={left ? 'door-l' : 'door-r'} aria-hidden="true" style={{
-      position: 'absolute', top: 0, [left ? 'left' : 'right']: 0, width: '50%', height: '100%',
-      background: C.matcha, border: `4px solid ${C.ink}`,
-      borderRadius: left ? `160px 0 0 ${R.md}px` : `0 160px ${R.md}px 0`,
-      padding: '70px 22px 30px', display: 'flex', flexDirection: 'column', gap: 16,
-    }}>
-      <div style={{ flex: 1, border: `3px solid ${C.ink}`, borderRadius: left ? '110px 0 0 0' : '0 110px 0 0', background: C.teal }} />
-      <div style={{ height: 110, border: `3px solid ${C.ink}`, borderRadius: R.sm, background: C.teal }} />
-      <div style={{
-        position: 'absolute', [left ? 'right' : 'left']: 16, top: '54%', width: 12, height: 12,
-        borderRadius: '50%', background: C.gold, border: `2px solid ${C.ink}`,
-      }} />
-    </div>
-  );
-};
-
-/* The counter under the window: owner's note, member card, price tags */
+/* The counter under the note: member card and price tags */
 const Counter = () => (
   <div style={{ marginTop: 64, width: '100%', display: 'flex', flexWrap: 'wrap', gap: 40, alignItems: 'stretch', color: C.ink }}>
-    <Reveal style={{ flex: '1.1 1 400px', display: 'flex' }}>
-      <div style={{ position: 'relative', transform: 'rotate(-0.8deg)', flex: 1, display: 'flex' }}>
-        <div style={{ position: 'absolute', top: -12, left: '50%', marginLeft: -10, width: 20, height: 20, borderRadius: '50%', background: C.red, border: `2.5px solid ${C.ink}`, zIndex: 1 }} />
-        <div style={{
-          background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, padding: '30px 28px 26px',
-          backgroundImage: `repeating-linear-gradient(0deg, transparent 0 37px, ${C.glass} 37px 38px)`,
-          display: 'flex', flexDirection: 'column', gap: 12, flex: 1, justifyContent: 'flex-start',
-        }}>
-          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.muted, textTransform: 'uppercase' }}>{S.noteLabel}</span>
-          <p style={{ margin: 0, fontFamily: F.hand, fontSize: 21, lineHeight: '38px' }}>{S.note}</p>
-        </div>
-      </div>
-    </Reveal>
-
-    <Reveal delay={150} style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: 26 }}>
+    <Reveal style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: 26 }}>
       <div style={{ background: C.ink, color: C.paper, borderRadius: R.lg, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: `6px 6px 0 ${C.sage}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', color: C.sage }}>MEMBER CARD</span>
@@ -147,29 +115,41 @@ export const Shopfront = () => {
         <div style={{ position: 'relative', width: '100%', perspective: 1800 }}>
           <div style={{
             border: `4px solid ${C.ink}`, borderRadius: arch('160px'), background: C.glass,
-            padding: '80px 28px 64px', display: 'flex', flexDirection: 'column', alignItems: 'center',
+            padding: 'clamp(64px, 9vw, 80px) clamp(16px, 4vw, 28px) clamp(48px, 7vw, 64px)', display: 'flex', flexDirection: 'column', alignItems: 'center',
             textAlign: 'center', boxShadow: `10px 10px 0 ${C.ink}`, position: 'relative', overflow: 'hidden',
           }}>
             <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: 3, marginLeft: -1.5, background: 'rgba(15,32,56,0.08)' }} />
 
             {/* polaroid taped to the glass */}
-            <div className="after-doors polaroid" style={{
+            <div className="polaroid" style={{
               position: 'absolute', right: '3%', bottom: 30, transform: 'rotate(6deg)',
               background: C.card, padding: '8px 8px 22px', border: `1.5px solid ${C.ink}`, borderRadius: R.sm,
               boxShadow: '0 6px 14px rgba(15,32,56,0.18)',
             }}>
               <div style={{ position: 'absolute', top: -10, left: '50%', marginLeft: -22, width: 44, height: 16, background: 'rgba(237,190,92,0.7)' }} />
-              <Photo src={S.photo} alt="Tam Mai" style={{ width: 92, height: 92, borderRadius: '46px 46px 6px 6px' }} />
+              <Photo src={S.photo} alt="Tam Mai" tint={C.sand} style={{ width: 92, height: 92, borderRadius: '46px 46px 6px 6px' }} />
             </div>
 
-            <div className="after-doors" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, maxWidth: 680, color: C.ink }}>
-              <span style={{ fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.matcha }}>{S.label}</span>
-              <h1 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(72px, 12vw, 152px)', lineHeight: 0.88, letterSpacing: '-0.02em' }}>{S.title}</h1>
-              <p style={{ margin: '6px 0 0', fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(21px, 2.6vw, 28px)', lineHeight: 1.35 }}>{S.tagline}</p>
+            <div className="hero-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(14px, 2.4vw, 22px)', maxWidth: 720, color: C.ink, position: 'relative' }}>
+              <h1 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(44px, 10vw, 128px)', lineHeight: 0.95, whiteSpace: 'nowrap', letterSpacing: '-0.02em' }}>{S.hello}</h1>
+              <p style={{ margin: 0, fontFamily: F.body, fontSize: 'clamp(22px, 3vw, 34px)', lineHeight: 1.3, maxWidth: 640, textWrap: 'balance' }}>{S.headline}</p>
+              <p style={{ margin: '4px 0 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 10, rowGap: 2, fontFamily: F.label, fontSize: 'clamp(12px, 1.4vw, 14px)', fontWeight: 600, letterSpacing: '0.04em', color: C.muted, lineHeight: 1.8 }}>
+                {S.roles.map((r, i) => <React.Fragment key={r}>{i > 0 && <span aria-hidden="true" style={{ color: C.red }}>·</span>}<span style={{ whiteSpace: 'nowrap' }}>{r}</span>{i < S.roles.length - 1 && <span className="sr-only">, </span>}</React.Fragment>)}
+              </p>
             </div>
           </div>
-          <Door side="left" />
-          <Door side="right" />
+        </div>
+
+        <a href="#note" className="scroll-cue" style={{
+          marginTop: 30, display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 6, minHeight: 44, padding: '4px 12px',
+          color: C.inkSoft, textDecoration: 'none', fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase',
+        }}>
+          {S.scrollCue}
+          <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 2v17M3 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </a>
+
+        <div style={{ marginTop: 'clamp(48px, 8vw, 80px)', width: '100%' }}>
+          <KeepsakesNote />
         </div>
 
         <Counter />
