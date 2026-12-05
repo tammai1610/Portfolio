@@ -7,7 +7,7 @@ import { SectionLabel, BigTitle, Reveal, ArrowLink, Photo, QuiescentCover, Scall
 const STYLE = [
   { magnet: C.red, shape: '50%', tilt: '-1.5deg' },
   { magnet: '#2B4C8C', shape: '10px', tilt: '1.8deg' },
-  { magnet: C.matcha, shape: '50% 50% 8px 8px', tilt: '-1deg' },
+  { magnet: C.sky, shape: '50% 50% 8px 8px', tilt: '-1deg' },
   { magnet: C.gold, shape: '8px 50% 50% 8px', tilt: '1.2deg' },
 ];
 
@@ -21,7 +21,7 @@ const ObservatoryPoster = () => (
         return <circle key={i} cx={x} cy={y} r={lit ? 3.5 : 2} fill={lit ? C.gold : C.inkSoft} />;
       })}
     </svg>
-    <span style={{ position: 'relative', fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.sage }}>BLS · O*NET · IPUMS</span>
+    <span style={{ position: 'relative', fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.sky }}>BLS · O*NET · IPUMS</span>
     <span style={{ position: 'relative', fontFamily: F.display, fontSize: 30, lineHeight: 0.95 }}>AI Displacement<br /><em style={{ color: C.gold }}>Observatory</em></span>
   </div>
 );
@@ -39,7 +39,7 @@ const FinPulsePoster = () => (
 const ShopPoster = () => (
   <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.glass, color: C.ink, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 18 }}>
     <div className="awning" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 34, borderBottom: `2px solid ${C.ink}` }} />
-    <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.matcha }}>A LITTLE SOUVENIR SHOP</span>
+    <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.inkSoft }}>A LITTLE SOUVENIR SHOP</span>
     <span style={{ fontFamily: F.display, fontSize: 46, lineHeight: 1 }}>Tam's</span>
   </div>
 );
@@ -84,7 +84,7 @@ const Magnet = ({ p, i, onOpen }) => {
 
 const Field = ({ title, children }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-    <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.matcha }}>{title}</span>
+    <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.inkSoft }}>{title}</span>
     {children}
   </div>
 );

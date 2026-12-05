@@ -23,25 +23,33 @@ export const SHOPFRONT = {
   name: 'Tam Mai',
   signTop: 'OPEN',
   signBottom: 'to work',
-  label: 'A little souvenir shop',
-  title: "Tam's",
-  tagline: 'A data person who cares about product, people, and the memories they make.',
+  hello: "Hi, I'm Tam.",
+  headline: 'I help teams ship the right product, on time, backed by data.',
+  roles: ['AI & Business Analytics @ USF', 'TPM Intern @ Micron', 'Product Analyst @ USF Honors College'],
+  scrollCue: 'Scroll to read my note',
   cta: 'Step inside',
   photo: '/photos/profile-photo.jpg',
-  noteLabel: 'A note from the owner',
-  note: "Hi, I'm Tam, and welcome to my little souvenir shop! My journey started in Vietnam and brought me to Florida, learning, making memories, and enjoying the process along the way. Everything here is a small souvenir of my work. I hope you enjoy it, and come back to visit again.",
   member: {
     school: 'University of South Florida',
     degree: 'B.S. in AI & Business Analytics',
     date: 'May 2027',
     gpa: '3.84 GPA',
   },
-  tags: [
-    { title: 'DATA ANALYSIS', body: 'SQL · Python (Pandas, NumPy, Polars) · R · Excel (Power Query) · VBA' },
-    { title: 'BI & VISUALIZATION', body: 'Tableau · Power BI · DAX · dbt' },
-    { title: 'AI TOOLS', body: 'Claude · Microsoft Copilot Studio · Atlassian Rovo' },
-    { title: 'PLANNING & COLLABORATION', body: 'ProChain Fusion · Microsoft Project · Jira · Confluence · Stakeholder Interviews · Competitive Analysis' },
-    { title: 'DATA PLATFORMS', body: 'Databricks · Snowflake · Spark · HDFS · AWS · Docker · GitHub' },
+  skills: [
+    { title: 'Product & Program', items: ['Stakeholder interviews', 'Competitive analysis', 'Jira', 'Confluence', 'Microsoft Project', 'ProChain Fusion'] },
+    { title: 'Data & BI', items: ['SQL', 'Python', 'R', 'Excel', 'VBA', 'Tableau', 'Power BI', 'DAX', 'dbt'] },
+    { title: 'Tools', items: ['Claude', 'Copilot Studio', 'Atlassian Rovo', 'Databricks', 'Snowflake', 'Spark', 'AWS', 'Docker', 'GitHub'] },
+  ],
+};
+
+/* The keepsakes note under the hero. **word** = highlighter. */
+export const KEEPSAKES = {
+  label: 'A note from the owner',
+  paragraphs: [
+    'Welcome to my keepsakes!',
+    'My story started in **Vietnam** and carried me to **Florida**. Looking back, my years in the US have been a blast. They helped me **grow**, both as a person and as a professional.',
+    "I love building **products**, and the **people** I build them with. My work lives where three things meet. **Program management** keeps the team moving. **Product management** decides what's worth building. **Data** tells us if it worked.",
+    'Everything here is a small **souvenir** from that journey. Take a look around, and come back to visit again.',
   ],
 };
 
@@ -58,7 +66,7 @@ export const FEATURED = {
     {
       id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Pre-launch · MVP Dec 6',
       title: 'Building a reading app from zero to one',
-      dek: 'Three months as the Technical Product Manager on Quiescent, a pre-launch reading app built by a team of nine across design, product, engineering, and a sponsor.',
+      dek: 'As Technical Product Manager on a team of nine, I took Quiescent from idea to launch. We cut the MVP from 18 features to 6.',
       period: 'Sep 2026 – Present',
       meta: 'Technical Product Manager · Quiescent · Team of 9',
       excerpt: 'I owned product research, scoping, specs, and engineering execution. We killed our favorite idea before a single screen was designed, cut the MVP from 18 features to 6, and rebuilt how the team ships.',
@@ -374,7 +382,7 @@ export const PROJECTS = {
   projects: [
     {
       id: 'quiescent', tab: 'product', name: 'Quiescent', poster: 'quiescent',
-      line: 'Cut the MVP from 18 features to 6.', dates: 'September 2026 – Present',
+      line: 'A reading assistant that helps people track and revisit what they read.', dates: 'September 2026 – Present',
       problem: 'Readers save more than they can keep. Ideas get lost across tabs, PDFs, and notes.',
       contribution: [
         'Co-led discovery across 18 user interviews and a 5-tool competitive analysis',
@@ -388,7 +396,7 @@ export const PROJECTS = {
     },
     {
       id: 'shop', tab: 'product', name: "Tam's Souvenir Shop", poster: 'shop',
-      line: 'This portfolio, built as a shop you can walk through.', dates: 'October 2026',
+      line: 'My portfolio, designed as a little shop you can walk through.', dates: 'October 2026',
       problem: 'A resume flattens people into bullets. I wanted my work to feel like something you can pick up and keep.',
       contribution: ['Designed the concept, the rooms, and the copy', 'Built it with Claude in React'],
       tools: ['React', 'Vite', 'Vercel', 'Claude'],
@@ -397,7 +405,7 @@ export const PROJECTS = {
     },
     {
       id: 'observatory', tab: 'data', name: 'AI Displacement Observatory', poster: 'observatory',
-      line: 'Cut extract runtime 6x with async I/O.', dates: 'August 2026 – Present',
+      line: 'A data pipeline that gathers public labor data to show which jobs AI is most likely to change.', dates: 'August 2026 – Present',
       problem: 'Which jobs is AI most likely to change? The answer is spread across public labor data.',
       contribution: ['Built the extract pipeline from BLS, O*NET, and IPUMS', 'Moved slow extracts to async I/O'],
       tools: ['Python', 'DuckDB', 'dbt'],
@@ -406,7 +414,7 @@ export const PROJECTS = {
     },
     {
       id: 'finpulse', tab: 'data', name: 'FinPulse Fraud Detection Pipeline', poster: 'finpulse',
-      line: '5 fraud datasets into one 1.15M-row fact table.', dates: 'April 2026',
+      line: 'A data pipeline that combines fraud records from five sources into one table for fraud detection.', dates: 'April 2026',
       problem: 'Fraud data came from 5 sources in 5 different shapes.',
       contribution: ['Unified the datasets into one fact table', 'Engineered 26 features for detection'],
       tools: ['Python', 'Spark', 'HDFS', 'Docker'],
