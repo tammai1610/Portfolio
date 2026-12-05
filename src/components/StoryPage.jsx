@@ -188,6 +188,91 @@ const Teams = ({ b }) => {
   );
 };
 
+/* Before/after bars. Each chart has its own scale, side by side, never one shared axis */
+const Bars = ({ b }) => (
+  <Fig title={b.title} caption={b.caption}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '24px 32px' }}>
+      {b.charts.map((c) => (
+        <div key={c.label}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+            <span style={{ fontFamily: F.label, fontSize: 14, fontWeight: 700 }}>{c.label}</span>
+            {c.hint && <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, color: C.muted }}>{c.hint}</span>}
+          </div>
+          <div role="list" style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            {c.rows.map((r) => (
+              <div key={r.l} role="listitem" title={`${r.l}: ${r.txt}`} aria-label={`${r.l}: ${r.txt}`}>
+                <div style={{ fontFamily: F.label, fontSize: 12, fontWeight: 600, color: C.inkSoft }}>{r.l}</div>
+                <div style={{ marginTop: 4, display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span style={{ flex: 1, height: 22, background: C.card, borderRadius: 4, overflow: 'hidden', boxShadow: `inset 0 0 0 1px ${C.sageDim}` }}>
+                    <span style={{ display: 'block', height: '100%', width: `${(r.v / c.max) * 100}%`, background: r.hi ? C.matcha : C.sageDim, borderRadius: 4 }} />
+                  </span>
+                  <span style={{ width: 86, flexShrink: 0, whiteSpace: 'nowrap', fontFamily: F.display, fontSize: 20, lineHeight: 1, color: C.ink }}>{r.txt}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </Fig>
+);
+
+/* Two builds of the same thing, side by side */
+const Piece = ({ x }) => (
+  <span style={{
+    display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', minHeight: 40, padding: '6px 10px', borderRadius: R.sm,
+    background: x.kind === 'auto' ? C.paper : C.card, border: `1.5px ${x.kind === 'auto' ? 'dashed' : 'solid'} ${C.ink}`,
+    fontFamily: F.label, fontSize: 13, fontWeight: 600,
+  }}>{x.name}</span>
+);
+
+const Builds = ({ b }) => (
+  <Fig title={b.title} caption={b.caption}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
+      {b.builds.map((v) => (
+        <div key={v.label} style={{ background: v.hi ? '#FFF8E6' : C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ padding: '3px 10px', borderRadius: R.pill, background: v.hi ? C.gold : C.paper, border: `1.5px solid ${C.ink}`, fontFamily: F.label, fontSize: 12, fontWeight: 700 }}>{v.label}</span>
+            <span style={{ fontFamily: F.label, fontSize: 14, fontWeight: 700 }}>{v.name}</span>
+          </div>
+          {v.chain ? (
+            <div style={{ border: `1.5px solid ${C.ink}`, borderRadius: R.sm, padding: 10, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 4 }}>
+              {v.chain.map((m, i) => (
+                <React.Fragment key={m}>
+                  <span style={{ textAlign: 'center', padding: '6px 8px', borderRadius: R.xs, background: C.paper, fontFamily: F.label, fontSize: 13, fontWeight: 600 }}>{m}</span>
+                  {i < v.chain.length - 1 && <span aria-hidden="true" style={{ textAlign: 'center', fontSize: 12, lineHeight: 1, color: C.muted }}>↓</span>}
+                </React.Fragment>
+              ))}
+            </div>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
+              {v.pieces.map((x, i) => <Piece key={i} x={x} />)}
+            </div>
+          )}
+          <span style={{ fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>{v.note}</span>
+        </div>
+      ))}
+    </div>
+  </Fig>
+);
+
+/* One card per job: the job, the tool picked, and why */
+const Tools = ({ b }) => (
+  <Fig title={b.title} caption={b.caption}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: 12 }}>
+      {b.items.map((x) => (
+        <div key={x.job} style={{ background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ padding: '10px 14px', borderBottom: `1.5px solid ${C.ink}`, fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.matcha }}>{x.job}</div>
+          <div style={{ padding: '12px 14px 14px', display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
+            <span style={{ alignSelf: 'flex-start', padding: '4px 12px', borderRadius: R.pill, background: C.gold, border: `1.5px solid ${C.ink}`, fontFamily: F.label, fontSize: 13, fontWeight: 700 }}>{x.tool}</span>
+            <span style={{ fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>{x.why}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </Fig>
+);
+
 const TILT = ['-2deg', '1.5deg', '-1deg'];
 
 /* One block of the post body */
@@ -243,6 +328,12 @@ const Block = ({ b }) => {
       return <Flow b={b} />;
     case 'chips':
       return <Chips b={b} />;
+    case 'bars':
+      return <Bars b={b} />;
+    case 'builds':
+      return <Builds b={b} />;
+    case 'tools':
+      return <Tools b={b} />;
     case 'teams':
       return <Teams b={b} />;
     case 'embed':
