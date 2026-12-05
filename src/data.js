@@ -233,7 +233,7 @@ export const FEATURED = {
         { t: 'p', text: 'To measure it, I scored each draft against the finalized human-written minutes. I tracked unresolved acronyms separately, because they were the top failure.' },
         { t: 'stats', items: [{ n: '~48% → ~85%', l: 'minutes accuracy' }, { n: '~40 → ~15', l: 'unresolved acronyms per meeting' }, { n: '~1.5 hrs → ~30 min', l: 'drafting time' }] },
         { t: 'p', text: 'Two PMs pushed back, for different reasons. The first didn’t want the agent at all. Instead of selling harder, I ran a working session and asked what AI should do for him. His answer: support his workflow, not control it. I agreed. So the agent flags anything it isn’t sure of for the PM to confirm, instead of guessing.' },
-        { t: 'p', text: 'The second was already strong with AI and didn’t want the agent asking clarifying questions. The questions caught real mistakes, so I kept them, but cut them to one prompt with saved defaults.' },
+        { t: 'p', text: 'The second was already strong with AI and didn’t want the agent asking clarifying questions. But each PM wanted a different template and different sections, and my goal was one agent for everyone that each PM could still customize. So I kept the questions, but cut them to one prompt with saved defaults.' },
         { t: 'quote', text: 'The PM stays the manager of the AI.', by: 'The rule I designed around' },
         { t: 'p', text: 'I rolled it out to 18 program managers across 5 technologies. About 8 were using it every week when my internship ended.' },
         { t: 'h', text: 'Picking the right tool' },
