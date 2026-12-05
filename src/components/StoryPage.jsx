@@ -217,42 +217,63 @@ const Bars = ({ b }) => (
   </Fig>
 );
 
-/* Two builds of the same thing, side by side */
-const Piece = ({ x }) => (
-  <span style={{
-    display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', minHeight: 40, padding: '6px 10px', borderRadius: R.sm,
-    background: x.kind === 'auto' ? C.paper : C.card, border: `1.5px ${x.kind === 'auto' ? 'dashed' : 'solid'} ${C.ink}`,
-    fontFamily: F.label, fontSize: 13, fontWeight: 600,
-  }}>{x.name}</span>
+/* An automated pipeline: automations that run agents, with human gates between them */
+const Down = ({ label }) => (
+  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, padding: '6px 0' }}>
+    <svg width="14" height="26" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 1v22M2 18l5 6 5-6" fill="none" stroke={C.ink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+    {label && <span style={{ fontFamily: F.label, fontSize: 12, fontWeight: 600, color: C.muted }}>{label}</span>}
+  </div>
 );
 
-const Builds = ({ b }) => (
+const Tag = ({ children, bg = C.paper }) => (
+  <span style={{ flexShrink: 0, padding: '2px 9px', borderRadius: R.pill, background: bg, border: `1.5px solid ${C.ink}`, fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.04em', whiteSpace: 'nowrap' }}>{children}</span>
+);
+
+const Pipeline = ({ b }) => (
   <Fig title={b.title} caption={b.caption}>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: 16 }}>
-      {b.builds.map((v) => (
-        <div key={v.label} style={{ background: v.hi ? '#FFF8E6' : C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, padding: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ padding: '3px 10px', borderRadius: R.pill, background: v.hi ? C.gold : C.paper, border: `1.5px solid ${C.ink}`, fontFamily: F.label, fontSize: 12, fontWeight: 700 }}>{v.label}</span>
-            <span style={{ fontFamily: F.label, fontSize: 14, fontWeight: 700 }}>{v.name}</span>
-          </div>
-          {v.chain ? (
-            <div style={{ border: `1.5px solid ${C.ink}`, borderRadius: R.sm, padding: 10, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 4 }}>
-              {v.chain.map((m, i) => (
-                <React.Fragment key={m}>
-                  <span style={{ textAlign: 'center', padding: '6px 8px', borderRadius: R.xs, background: C.paper, fontFamily: F.label, fontSize: 13, fontWeight: 600 }}>{m}</span>
-                  {i < v.chain.length - 1 && <span aria-hidden="true" style={{ textAlign: 'center', fontSize: 12, lineHeight: 1, color: C.muted }}>↓</span>}
+    {b.before && (
+      <div style={{ marginBottom: 18, padding: '10px 14px', borderRadius: R.md, border: `1.5px dashed ${C.sageDim}`, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 10px', color: C.muted }}>
+        <Tag>{b.before.label}</Tag>
+        <span style={{ fontFamily: F.label, fontSize: 13, fontWeight: 600, textDecoration: 'line-through' }}>{b.before.steps.join(' → ')}</span>
+        <span style={{ fontFamily: F.body, fontSize: 14, fontStyle: 'italic' }}>{b.before.note}</span>
+      </div>
+    )}
+    {b.stages.map((st, i) => (
+      <React.Fragment key={st.name}>
+        {i > 0 && <Down label={st.via} />}
+        {st.agents ? (
+          <div style={{ border: `2px dashed ${C.ink}`, borderRadius: R.lg, padding: 14, background: C.card }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 10px' }}>
+              <Tag bg={C.sage}>{st.label}</Tag>
+              <span style={{ fontFamily: F.label, fontSize: 15, fontWeight: 700 }}>{st.name}</span>
+              {st.when && <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.red }}>{st.when}</span>}
+            </div>
+            <div className="pipe-agents" style={{ marginTop: 12, display: 'flex', alignItems: 'stretch', gap: 8 }}>
+              {st.agents.map((a, k) => (
+                <React.Fragment key={a.name}>
+                  {k > 0 && <span className="pipe-arrow" aria-hidden="true" style={{ display: 'flex', alignItems: 'center' }}><Chevron /></span>}
+                  <div style={{ flex: 1, minWidth: 0, background: C.paper, border: `1.5px solid ${C.ink}`, borderRadius: R.md, padding: '10px 12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <Tag bg={C.card}>{a.label}</Tag>
+                      <span style={{ fontFamily: F.label, fontSize: 14, fontWeight: 700 }}>{a.name}</span>
+                    </div>
+                    <div style={{ marginTop: 6, fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>{a.note}</div>
+                  </div>
                 </React.Fragment>
               ))}
             </div>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8 }}>
-              {v.pieces.map((x, i) => <Piece key={i} x={x} />)}
+          </div>
+        ) : (
+          <div style={{ maxWidth: 460, margin: '0 auto', background: C.gold, border: `2px solid ${C.ink}`, borderRadius: R.pill, boxShadow: `3px 3px 0 ${C.ink}`, padding: '10px 22px', textAlign: 'center' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: F.label, fontSize: 14, fontWeight: 700 }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+              {st.name}
             </div>
-          )}
-          <span style={{ fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>{v.note}</span>
-        </div>
-      ))}
-    </div>
+            {st.note && <div style={{ marginTop: 2, fontFamily: F.body, fontSize: 14, lineHeight: 1.4 }}>{st.note}</div>}
+          </div>
+        )}
+      </React.Fragment>
+    ))}
   </Fig>
 );
 
@@ -330,8 +351,8 @@ const Block = ({ b }) => {
       return <Chips b={b} />;
     case 'bars':
       return <Bars b={b} />;
-    case 'builds':
-      return <Builds b={b} />;
+    case 'pipeline':
+      return <Pipeline b={b} />;
     case 'tools':
       return <Tools b={b} />;
     case 'teams':
