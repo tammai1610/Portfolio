@@ -39,8 +39,8 @@ const FinPulsePoster = () => (
 const ShopPoster = () => (
   <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.glass, color: C.ink, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 18 }}>
     <div className="awning" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 34, borderBottom: `2px solid ${C.ink}` }} />
-    <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.inkSoft }}>A LITTLE SOUVENIR SHOP</span>
-    <span style={{ fontFamily: F.display, fontSize: 46, lineHeight: 1 }}>Tam's</span>
+    <span style={{ fontFamily: F.display, fontSize: 40, lineHeight: 1 }}><em style={{ color: C.red }}>'Mai'</em> Memoirs</span>
+    <span style={{ marginTop: 6, fontFamily: F.label, fontSize: 11, fontWeight: 500, letterSpacing: '0.14em', color: C.muted }}>a souvenir shop by Tam Mai</span>
   </div>
 );
 

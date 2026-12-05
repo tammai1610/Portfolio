@@ -58,16 +58,16 @@ export const KeepsakesNote = () => {
 
   return (
     <section id="note" aria-labelledby="note-label" style={{ width: '100%', display: 'flex', justifyContent: 'center', scrollMarginTop: 90 }}>
-      <div ref={ref} className={`keep-note${on ? ' is-on' : ''}`} style={{ position: 'relative', width: '100%', maxWidth: 640, transform: 'rotate(-0.6deg)' }}>
+      <div ref={ref} className={`keep-note${on ? ' is-on' : ''}`} style={{ position: 'relative', width: '100%', transform: 'rotate(-0.6deg)' }}>
         {/* the pin holding the note to the counter */}
         <span aria-hidden="true" style={{ position: 'absolute', top: -12, left: '50%', marginLeft: -11, width: 22, height: 22, borderRadius: '50%', background: C.red, border: `2.5px solid ${C.ink}`, zIndex: 1 }} />
         <div className="keep-paper" style={{
           border: `2px solid ${C.ink}`, borderRadius: R.md, boxShadow: `8px 8px 0 ${C.sand}`,
-          padding: 'clamp(28px, 6vw, 44px) clamp(22px, 6vw, 48px) clamp(26px, 5vw, 38px)', color: C.ink,
+          padding: 'clamp(24px, 4vw, 32px) clamp(20px, 3.4vw, 34px) clamp(22px, 3.4vw, 28px)', color: C.ink,
         }}>
-          <h2 id="note-label" style={{ margin: '0 0 18px', fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.muted }}>{K.label}</h2>
+          <h2 id="note-label" style={{ margin: '0 0 14px', fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.muted }}>{K.label}</h2>
           {timeline.map((units, pi) => (
-            <p key={pi} style={{ margin: pi ? '18px 0 0' : 0, fontFamily: F.body, fontSize: 'clamp(19px, 2.1vw, 21px)', lineHeight: 1.7 }}>
+            <p key={pi} style={{ margin: pi ? '12px 0 0' : 0, fontFamily: F.body, fontSize: 'clamp(17px, 1.5vw, 18px)', lineHeight: 1.6 }}>
               {/* what screen readers get: the paragraph as one normal sentence run */}
               <span className="sr-only">{plain(K.paragraphs[pi])}</span>
               {/* what sighted readers see: the same words, revealed one by one */}
@@ -122,21 +122,27 @@ export const KEEPSAKES_CSS = `
 }
 .is-on .kn-hl { background-size: 100% 60%; }
 
-/* hero: the whole block fades in once, nothing word by word */
-@keyframes heroIn { from { opacity: 0 } to { opacity: 1 } }
-.hero-in { animation: heroIn .4s ease-out both; }
 @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
 .scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
 .scroll-cue:hover { color: ${C.red}; }
 
-@media (max-width: 860px) { .role-dot { display: none; } .hero-roles { flex-direction: column; } }
-@media (max-width: 560px) { .polaroid { display: none !important; }  }
-@media (max-width: 680px) { .counter { grid-template-columns: 1fr !important; } }
+/* note, member card, skills: one row (45 / 25 / 30), then 1 + 2, then stacked */
+.counter-row { display: grid; gap: 32px; align-items: start; grid-template-columns: 1fr; }
+.counter-row > * { min-width: 0; }
+@media (min-width: 768px) {
+  .counter-row { grid-template-columns: 1fr 1fr; }
+  .cr-note { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .counter-row { grid-template-columns: 45fr 25fr 30fr; }
+  .cr-note { grid-column: auto; }
+}
+@media (max-width: 1100px) { .polaroid { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
   .kn-w, .kn-hl { transition: none !important; }
   .kn-w { opacity: 1; filter: none; transform: none; }
   .kn-hl { background-size: 100% 60%; }
-  .hero-in, .scroll-cue svg { animation: none; }
+  .scroll-cue svg { animation: none; }
 }
 `;
