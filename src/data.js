@@ -292,6 +292,18 @@ export const EXPERIENCE = {
   labels: { resp: 'What I did', impact: 'Impact' },
   prints: [
     {
+      id: 'quiescent', company: 'Quiescent', role: 'Technical Product Manager', dates: 'Sep 2026 – Now',
+      photo: 'quiescent',
+      resp: [
+        'Co-led discovery across 18 user interviews and a 5-tool competitive analysis, narrowing 3 personas into one segment: intentional readers',
+        'Cut MVP scope from 18 features to 6 and wrote PRDs for 19 user stories',
+        'Benchmarked 8 LLMs on cost, latency and risk for a planned AI assistant, with a daily usage cap and API key security rules',
+        'Leading the Chrome Web Store submission (Manifest V3, least-privilege permissions, privacy policy, consent flow) and a beta of 30 to 50 testers',
+      ],
+      impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Team of 9, MVP on December 6'],
+      links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Clickable prototype', href: 'https://quiescenttest.netlify.app/signin' }],
+    },
+    {
       id: 'micron', company: 'Micron Technology', role: 'Technical Program Manager Intern', dates: 'May – Aug 2026',
       photo: '/photos/micron-1.jpeg',
       resp: [
