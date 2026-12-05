@@ -84,7 +84,6 @@ const SideFrame = ({ s }) => (
         <h3 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 32, lineHeight: 1.05 }}>{s.title}</h3>
         <p style={{ margin: 0, fontFamily: F.body, fontSize: 18, lineHeight: 1.45, color: C.inkSoft }}>{s.dek}</p>
         <div style={{ borderTop: `1px solid ${C.dust}`, paddingTop: 12 }}><Byline s={s} size={32} /></div>
-        <p style={{ margin: 0, fontFamily: F.body, fontSize: 17, lineHeight: 1.6 }}>{s.excerpt}</p>
         <div style={{ marginTop: 'auto', paddingTop: 8 }}><ReadButton id={s.id} title={s.title} /></div>
       </div>
     </article>
