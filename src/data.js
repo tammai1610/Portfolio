@@ -143,7 +143,7 @@ export const FEATURED = {
     {
       id: 'gdg', kicker: 'Leadership', cover: '/photos/devfest-photo-1.jpg',
       title: '350 people, 50 volunteers, one weekend',
-      dek: 'How I led HackUSF 2026 for Google Developer Group on Campus at USF.',
+      dek: 'As Community Team Chair at GDG on Campus at USF, I co-directed HackUSF 2026. It grew to 290 hackers and became USF’s largest hackathon.',
       period: 'Jan 2025 – Apr 2026',
       meta: 'Community Team Chair, HackUSF Co-Director & DevFest Director · GDG on Campus at USF',
       excerpt: 'I co-directed HackUSF 2026, which grew to 290 hackers and became USF’s largest hackathon in just its second year. Most of that growth came from work done months earlier.',
@@ -211,7 +211,7 @@ export const FEATURED = {
     {
       id: 'micron', kicker: 'Uncertainty', cover: '/photos/micron-1.jpeg',
       title: 'Learning a new field before teaching it to an AI',
-      dek: 'My summer at Micron: a new industry, a problem nobody had solved yet, and AI tools that didn’t work the first time.',
+      dek: 'As a TPM intern at Micron, I built AI tools for 18 program managers in an industry that was new to me. Minutes accuracy went from about 48% to 85%.',
       period: 'May – Aug 2026',
       meta: 'Technical Program Manager Intern · Micron Technology · Boise, ID',
       excerpt: 'I joined a semiconductor PMO where the same acronym can mean two things. Before I could build an AI agent for 18 program managers, I had to learn how they work. Accuracy went from about 48% to about 85%.',
@@ -335,7 +335,7 @@ export const EXPERIENCE = {
       links: [{ label: 'Letter from VSP', href: '/vsp-letter.pdf' }],
     },
     {
-      id: 'honors', company: 'USF Judy Genshaft Honors College', role: 'Business Intelligence Developer', dates: 'Jun 2024 – Now',
+      id: 'honors', company: 'USF Judy Genshaft Honors College', role: 'Product Analyst', dates: 'Jun 2024 – Now',
       photo: '/photos/honors-1.jpeg',
       resp: [
         'Ran faculty discovery on Research Portal engagement and built adoption dashboards',
