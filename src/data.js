@@ -243,10 +243,21 @@ export const FEATURED = {
         { t: 'p', text: 'I rolled it out to 18 program managers across 5 technologies. About 8 were using it every week when my internship ended.' },
         { t: 'h', text: 'Picking the right tool' },
         { t: 'p', text: 'My second project started as one report on what was happening across programs. I turned it into a monthly pipeline instead. Copilot Studio couldn’t fetch enough notes at that scale, so I moved to Atlassian Rovo. My first version was one agent with 4 steps in a row: summarize, synthesize, check and publish. It was brittle in testing, and my mistake was adding features instead of fixing the design. I scrapped it and rebuilt it as 4 small agents and 2 automations, with a PM review and a director approval before anything ships.' },
-        { t: 'builds', title: 'The monthly pipeline, rebuilt', builds: [
-          { label: 'v1', name: 'One Rovo agent', chain: ['Summarize', 'Synthesize', 'Check', 'Publish'], note: 'Four steps in a row inside one agent. Brittle in testing.' },
-          { label: 'v2', name: '4 agents + 2 automations', hi: true, pieces: [{ name: 'Agent' }, { name: 'Agent' }, { name: 'Agent' }, { name: 'Agent' }, { name: 'Automation', kind: 'auto' }, { name: 'Automation', kind: 'auto' }], note: 'Small pieces, one job each, with a PM review and a director approval before anything ships.' },
-        ] },
+        { t: 'pipeline', title: 'The monthly pipeline, rebuilt',
+          before: { label: 'v1, scrapped', steps: ['Summarize', 'Synthesize', 'Check', 'Publish'], note: 'one agent, brittle in testing' },
+          stages: [
+            { label: 'Automation 1', name: 'Monthly program summaries', when: 'First Monday', agents: [
+              { label: 'Agent 1', name: 'Find active programs', note: 'Searches Confluence for programs with PDT minutes that month.' },
+              { label: 'Agent 2', name: 'Write program summaries', note: 'One Draft page per program: goals, 60-day milestones, lessons learned, risks and opportunities.' },
+            ] },
+            { name: 'PM review', note: 'Teams notification. Each PM edits their page and moves it from Draft to Approved.' },
+            { label: 'Automation 2', name: 'Cross-program newsletter', via: 'Approved pages start it', agents: [
+              { label: 'Agent 3', name: 'Collect summaries', note: 'Finds every approved page and gathers the links.' },
+              { label: 'Agent 4', name: 'Cross-program analysis', note: 'Writes the newsletter: executive summary, wins, lessons, recurring risks, opportunities and upcoming milestones.' },
+            ] },
+            { name: 'Director approves and publishes', note: 'For example by Outlook.' },
+          ],
+          caption: 'Atlassian Rovo agents and Confluence automations. First run in June 2026, across 24 programs.' },
         { t: 'p', text: 'It ran for the first time in June 2026 across 24 programs. Now “one program failed a test” can become “five programs failed the same test,” so leadership can raise it once instead of 5 PMs fighting it alone.' },
         { t: 'p', text: 'My last project didn’t need AI at all. Every month, the module PMO re-ranked priorities across 4 pipelines, 30 to 100 modules each, by dragging them one at a time in ProChain Fusion. A teammate was building a macro, but it couldn’t connect to the tool. I suggested the tool might have its own API documentation, and we found it. I had 2 to 3 days to pitch the switch to the senior director, so I came with a shortest and latest timeline and named the risks.' },
         { t: 'p', text: 'The macro updates each module with one API call. A dry run shows every match before anything changes, and if it can’t match a module, it flags it instead of guessing. It saves about 2 hours a month, and other product teams can use the same route.' },
