@@ -116,7 +116,7 @@ export const BrassLabel = ({ items, style = {} }) => (
 );
 
 /* Quiescent cover, drawn as vectors so it stays sharp at any size (the old logo file was 203px) */
-export const QuiescentMark = ({ size = 160, color = C.ink, inner = C.card }) => (
+export const QuiescentMark = ({ size = 160, color = C.ink, inner = '#E4EFDC' }) => (
   <svg viewBox="0 0 200 200" role="img" aria-label="Quiescent logo" style={{ width: size, height: size, flexShrink: 0 }}>
     <g fill={color}>
       <ellipse cx="100" cy="40" rx="13" ry="15" />
@@ -137,11 +137,11 @@ export const QuiescentMark = ({ size = 160, color = C.ink, inner = C.card }) => 
 
 export const QuiescentCover = ({ height = 240, compact = false, style = {} }) => (
   <div style={{
-    height, position: 'relative', overflow: 'hidden', background: C.sand, color: C.ink,
+    height, position: 'relative', overflow: 'hidden', background: '#CFE3C6', color: C.ink,
     display: 'flex', alignItems: 'center', justifyContent: 'center', gap: compact ? 14 : 'clamp(16px, 3vw, 36px)', flexWrap: 'wrap', padding: 16, ...style,
   }}>
     <svg aria-hidden="true" width="100%" height="100%" style={{ position: 'absolute', inset: 0, opacity: 0.35 }}>
-      <defs><pattern id="qlines" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 27.5 H28" stroke="rgba(154,107,63,0.35)" strokeWidth="1" /></pattern></defs>
+      <defs><pattern id="qlines" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 27.5 H28" stroke="#9DC09A" strokeWidth="1" /></pattern></defs>
       <rect width="100%" height="100%" fill="url(#qlines)" />
     </svg>
     <span style={{ position: 'relative', display: 'flex' }}><QuiescentMark size={typeof height === 'number' ? Math.min(compact ? 110 : 170, height * (compact ? 0.62 : 0.66)) : (compact ? 110 : 'clamp(110px, 14vw, 170px)')} /></span>
