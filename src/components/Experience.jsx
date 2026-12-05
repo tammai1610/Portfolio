@@ -1,12 +1,12 @@
 import React, { useRef, useState } from 'react';
 import { C, F, R, arch } from '../theme';
 import { EXPERIENCE as X } from '../data';
-import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink, Scallop } from './ui';
+import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink, Scallop, QuiescentCover } from './ui';
 import { LetterCards } from './Letters';
 import { note, useLinger } from '../track';
 
-const TILT = ['-2.5deg', '1.8deg', '-1.2deg', '2.4deg'];
-const DROP = [18, 34, 30, 14]; // how far each print hangs below the string, following its sag
+const TILT = ['-2.5deg', '1.8deg', '-1.2deg', '2.4deg', '-1.6deg'];
+const DROP = [16, 30, 38, 30, 14]; // how far each print hangs below the string, following its sag
 
 /* Wooden clothespin */
 const Pin = () => (
@@ -21,13 +21,15 @@ const Print = ({ p, i, open, onToggle }) => (
   <button type="button" className="print" aria-expanded={open} aria-controls="print-back"
     onClick={onToggle} aria-label={`${p.company}, ${p.role}, ${p.dates}. ${open ? 'Close' : 'Open'} details`}
     style={{
-      position: 'relative', width: 250, flexShrink: 0, marginTop: DROP[i % 4], rotate: TILT[i % 4], cursor: 'pointer', textAlign: 'left',
+      position: 'relative', width: 250, flexShrink: 0, marginTop: DROP[i % 5], rotate: TILT[i % 5], cursor: 'pointer', textAlign: 'left',
       background: C.card, color: C.ink, border: `1.5px solid ${open ? C.red : C.ink}`, borderRadius: R.md, padding: '12px 12px 16px', font: 'inherit',
       boxShadow: '0 10px 18px rgba(15,32,56,0.16)', transformOrigin: 'top center',
       outline: open ? `3px solid ${C.gold}` : 'none',
     }}>
     <Pin />
-    <Photo src={p.photo} alt="" style={{ height: 180, borderRadius: arch('113px', R.xs) }} />
+    {p.photo === 'quiescent'
+      ? <QuiescentCover height={180} compact style={{ borderRadius: arch('113px', R.xs) }} />
+      : <Photo src={p.photo} alt="" style={{ height: 180, borderRadius: arch('113px', R.xs) }} />}
     <span style={{ display: 'block', marginTop: 12, fontFamily: F.display, fontSize: 22, lineHeight: 1.1 }}>{p.company}</span>
     <span style={{ display: 'block', marginTop: 4, fontFamily: F.body, fontSize: 15, lineHeight: 1.3, color: C.inkSoft }}>{p.role}</span>
     <span style={{ display: 'block', marginTop: 6, fontFamily: F.label, fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.matcha }}>{p.dates}</span>
