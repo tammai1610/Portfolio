@@ -46,37 +46,37 @@ export const TopBar = () => {
   );
 };
 
-/* The counter under the note: member card and price tags */
+/* The counter under the note: who I am in one glance. Member card + three skill tags. */
 const Counter = () => (
-  <div style={{ marginTop: 64, width: '100%', display: 'flex', flexWrap: 'wrap', gap: 40, alignItems: 'stretch', color: C.ink }}>
-    <Reveal style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: 26 }}>
-      <div style={{ background: C.ink, color: C.paper, borderRadius: R.lg, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: `6px 6px 0 ${C.sage}` }}>
+  <Reveal style={{ marginTop: 'clamp(40px, 6vw, 56px)', width: '100%', maxWidth: 900 }}>
+    <div className="counter" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 300px) minmax(0, 1fr)', gap: 20, alignItems: 'stretch', color: C.ink }}>
+      <div style={{ background: C.ink, color: C.paper, borderRadius: R.lg, padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: 8, boxShadow: `6px 6px 0 ${C.sky}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', color: C.sage }}>MEMBER CARD</span>
-          <span style={{ width: 34, height: 26, borderRadius: 5, background: C.gold }} />
+          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', color: C.sky }}>MEMBER CARD</span>
+          <span style={{ width: 30, height: 22, borderRadius: 5, background: C.gold }} />
         </div>
-        <span style={{ fontFamily: F.display, fontSize: 28, lineHeight: 1.1 }}>{S.member.school}</span>
-        <span style={{ fontFamily: F.body, fontSize: 17, color: C.sageDim }}>{S.member.degree}</span>
-        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: `1px dashed ${C.inkSoft}`, paddingTop: 12, fontFamily: F.label, fontSize: 13, fontWeight: 500 }}>
+        <span style={{ fontFamily: F.display, fontSize: 24, lineHeight: 1.1 }}>{S.member.school}</span>
+        <span style={{ fontFamily: F.body, fontSize: 16, color: C.glass }}>{S.member.degree}</span>
+        <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', borderTop: `1px dashed ${C.inkSoft}`, paddingTop: 10, fontFamily: F.label, fontSize: 13, fontWeight: 500 }}>
           <span>{S.member.date}</span>
           <span style={{ color: C.gold, fontWeight: 700 }}>{S.member.gpa}</span>
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14 }}>
-        {S.tags.map((t, i) => (
-          <div key={t.title} style={{
-            display: 'flex', flexDirection: 'column', gap: 6, padding: '12px 14px 12px 30px',
+      <ul aria-label="Skills" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {S.skills.map((t, i) => (
+          <li key={t.title} style={{
+            flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, padding: '10px 16px 10px 32px',
             background: C.sand, border: `2px solid ${C.ink}`, borderRadius: `${R.xs}px ${R.lg}px ${R.lg}px ${R.xs}px`,
-            position: 'relative', transform: `rotate(${[-1.5, 1.2, -0.8, 1.4][i % 4]}deg)`,
+            position: 'relative', transform: `rotate(${[-0.8, 0.6, -0.5][i % 3]}deg)`,
           }}>
-            <span style={{ position: 'absolute', left: 9, top: '50%', marginTop: -6, width: 12, height: 12, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
-            <span style={{ fontFamily: F.label, fontSize: 11, letterSpacing: '0.14em', fontWeight: 700 }}>{t.title}</span>
-            <span style={{ fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>{t.body}</span>
-          </div>
+            <span aria-hidden="true" style={{ position: 'absolute', left: 10, top: '50%', marginTop: -6, width: 12, height: 12, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
+            <span style={{ fontFamily: F.label, fontSize: 11, letterSpacing: '0.14em', fontWeight: 700, textTransform: 'uppercase' }}>{t.title}</span>
+            <span style={{ fontFamily: F.body, fontSize: 16, lineHeight: 1.4, color: C.ink }}>{t.items.join(' · ')}</span>
+          </li>
         ))}
-      </div>
-    </Reveal>
-  </div>
+      </ul>
+    </div>
+  </Reveal>
 );
 
 export const Shopfront = () => {
@@ -130,11 +130,11 @@ export const Shopfront = () => {
               <Photo src={S.photo} alt="Tam Mai" tint={C.sand} style={{ width: 92, height: 92, borderRadius: '46px 46px 6px 6px' }} />
             </div>
 
-            <div className="hero-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(14px, 2.4vw, 22px)', maxWidth: 720, color: C.ink, position: 'relative' }}>
+            <div className="hero-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(14px, 2.4vw, 22px)', maxWidth: 860, color: C.ink, position: 'relative' }}>
               <h1 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(44px, 10vw, 128px)', lineHeight: 0.95, whiteSpace: 'nowrap', letterSpacing: '-0.02em' }}>{S.hello}</h1>
               <p style={{ margin: 0, fontFamily: F.body, fontSize: 'clamp(22px, 3vw, 34px)', lineHeight: 1.3, maxWidth: 640, textWrap: 'balance' }}>{S.headline}</p>
-              <p style={{ margin: '4px 0 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 10, rowGap: 2, fontFamily: F.label, fontSize: 'clamp(12px, 1.4vw, 14px)', fontWeight: 600, letterSpacing: '0.04em', color: C.muted, lineHeight: 1.8 }}>
-                {S.roles.map((r, i) => <React.Fragment key={r}>{i > 0 && <span aria-hidden="true" style={{ color: C.red }}>·</span>}<span style={{ whiteSpace: 'nowrap' }}>{r}</span>{i < S.roles.length - 1 && <span className="sr-only">, </span>}</React.Fragment>)}
+              <p className="hero-roles" style={{ margin: '4px 0 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 10, rowGap: 2, fontFamily: F.label, fontSize: 'clamp(12px, 1.4vw, 14px)', fontWeight: 600, letterSpacing: '0.04em', color: C.muted, lineHeight: 1.8 }}>
+                {S.roles.map((r, i) => <React.Fragment key={r}>{i > 0 && <span className="role-dot" aria-hidden="true" style={{ color: C.red }}>·</span>}<span style={{ whiteSpace: 'nowrap' }}>{r}</span>{i < S.roles.length - 1 && <span className="sr-only">, </span>}</React.Fragment>)}
               </p>
             </div>
           </div>

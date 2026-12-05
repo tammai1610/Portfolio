@@ -15,7 +15,7 @@ export const Byline = ({ s, light = false, size = 36 }) => (
     <Photo src={FT.avatar} alt="" style={{ width: size, height: size, borderRadius: '50%', flexShrink: 0, border: `1.5px solid ${light ? C.paper : C.ink}` }} />
     <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.3 }}>
       <span style={{ fontFamily: F.label, fontSize: 13, fontWeight: 700, color: light ? C.paper : C.ink }}>{FT.author}</span>
-      <span style={{ fontFamily: F.label, fontSize: 12, fontWeight: 500, color: light ? C.sageDim : C.muted }}>
+      <span style={{ fontFamily: F.label, fontSize: 12, fontWeight: 500, color: light ? C.glass : C.muted }}>
         {s.period} · {readTime(s)} {FT.readSuffix}
       </span>
     </div>
@@ -63,8 +63,7 @@ const Spotlight = ({ s }) => (
         <Kicker s={s} />
         <h3 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(36px, 5vw, 60px)', lineHeight: 1, letterSpacing: '-0.015em' }}>{s.title}</h3>
         <p style={{ margin: 0, fontFamily: F.body, fontSize: 'clamp(19px, 2vw, 23px)', lineHeight: 1.4, color: C.inkSoft }}>{s.dek}</p>
-        <div style={{ borderTop: `1px solid ${C.sageDim}`, borderBottom: `1px solid ${C.sageDim}`, padding: '12px 0' }}><Byline s={s} /></div>
-        <p style={{ margin: 0, fontFamily: F.body, fontSize: 19, lineHeight: 1.65 }}>{s.excerpt}</p>
+        <div style={{ borderTop: `1px solid ${C.dust}`, borderBottom: `1px solid ${C.dust}`, padding: '12px 0' }}><Byline s={s} /></div>
         <div style={{ paddingTop: 6 }}><ReadButton id={s.id} title={s.title} /></div>
       </div>
     </article>
@@ -84,7 +83,7 @@ const SideFrame = ({ s }) => (
         <Kicker s={s} />
         <h3 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 32, lineHeight: 1.05 }}>{s.title}</h3>
         <p style={{ margin: 0, fontFamily: F.body, fontSize: 18, lineHeight: 1.45, color: C.inkSoft }}>{s.dek}</p>
-        <div style={{ borderTop: `1px solid ${C.sageDim}`, paddingTop: 12 }}><Byline s={s} size={32} /></div>
+        <div style={{ borderTop: `1px solid ${C.dust}`, paddingTop: 12 }}><Byline s={s} size={32} /></div>
         <p style={{ margin: 0, fontFamily: F.body, fontSize: 17, lineHeight: 1.6 }}>{s.excerpt}</p>
         <div style={{ marginTop: 'auto', paddingTop: 8 }}><ReadButton id={s.id} title={s.title} /></div>
       </div>

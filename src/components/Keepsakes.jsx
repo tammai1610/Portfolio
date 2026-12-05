@@ -3,7 +3,7 @@ import { C, F, R } from '../theme';
 import { KEEPSAKES as K } from '../data';
 
 /* Pacing for the read-aloud reveal (ms) */
-const STEP = 70;       // between words
+const STEP = 50;       // between words
 const SENTENCE = 300;  // extra pause after . ! ?
 const PARAGRAPH = 500; // extra pause between paragraphs
 const MARK_LAG = 180;  // the marker starts once its word has mostly faded in
@@ -129,7 +129,9 @@ export const KEEPSAKES_CSS = `
 .scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
 .scroll-cue:hover { color: ${C.red}; }
 
-@media (max-width: 560px) { .polaroid { display: none !important; } }
+@media (max-width: 860px) { .role-dot { display: none; } .hero-roles { flex-direction: column; } }
+@media (max-width: 560px) { .polaroid { display: none !important; }  }
+@media (max-width: 680px) { .counter { grid-template-columns: 1fr !important; } }
 
 @media (prefers-reduced-motion: reduce) {
   .kn-w, .kn-hl { transition: none !important; }
