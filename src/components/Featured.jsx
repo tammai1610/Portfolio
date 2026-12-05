@@ -6,7 +6,7 @@ import { useLinger } from '../track';
 
 /* Rough read time from the post body, like a newsletter would show */
 export const readTime = (s) => {
-  const words = s.body.reduce((n, b) => n + [b.text, ...(b.items || []).map((x) => (typeof x === 'string' ? x : `${x.n || ''} ${x.l || x.caption || ''}`))].join(' ').split(/\s+/).filter(Boolean).length, 0);
+  const words = s.body.reduce((n, b) => n + [b.text, ...[...(b.items || b.steps || b.kids || []), b.top, b.mid].filter(Boolean).map((x) => (typeof x === 'string' ? x : [x.n, x.l, x.caption, x.title, x.note].filter(Boolean).join(' ')))].join(' ').split(/\s+/).filter(Boolean).length, 0);
   return Math.max(1, Math.round(words / 220));
 };
 
@@ -24,7 +24,7 @@ export const Byline = ({ s, light = false, size = 36 }) => (
 
 export const Kicker = ({ s }) => (
   <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.red }}>
-    {s.kicker}<span style={{ color: C.muted, fontWeight: 600 }}> · {FT.publication}</span>
+    {s.kicker}
   </span>
 );
 

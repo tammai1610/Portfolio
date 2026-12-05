@@ -234,7 +234,7 @@ section[id] { scroll-margin-top: 60px; }
   .nav-links .nav-text { display: none; }
   .polaroid { position: relative !important; right: auto !important; bottom: auto !important; margin-top: 28px; order: 2; }
 }
-@media (max-width: 640px) { .hide-sm { display: none; } }
+@media (max-width: 640px) { .hide-sm { display: none; } .org-bar { display: none; } .org-kids { grid-template-columns: 1fr !important; gap: 0 !important; } }
 @media (max-width: 480px) { .dish { width: 146px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

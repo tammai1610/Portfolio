@@ -49,6 +49,114 @@ const LivePreview = ({ b }) => {
   );
 };
 
+
+/* ---------- Diagrams ---------- */
+const Fig = ({ title, caption, children }) => (
+  <figure style={{ margin: '36px 0' }}>
+    <div style={{ background: C.paper, border: `2px solid ${C.ink}`, borderRadius: R.lg, boxShadow: `6px 6px 0 ${C.matcha}`, padding: 'clamp(18px, 3vw, 28px)' }}>
+      {title && <div style={{ marginBottom: 18, fontFamily: F.label, fontSize: 12, fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.matcha }}>{title}</div>}
+      {children}
+    </div>
+    {caption && <figcaption style={{ marginTop: 12, fontFamily: F.body, fontStyle: 'italic', fontSize: 16, color: C.muted, textAlign: 'center' }}>{caption}</figcaption>}
+  </figure>
+);
+
+const Num = ({ n, on }) => (
+  <span aria-hidden="true" style={{
+    flexShrink: 0, width: 32, height: 32, borderRadius: '50%', background: on ? C.gold : C.card, border: `2px solid ${C.ink}`,
+    display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.label, fontSize: 13, fontWeight: 700, position: 'relative', zIndex: 1,
+  }}>{n}</span>
+);
+
+/* A process with notes: numbered stops on a rail */
+const Flow = ({ b }) => (
+  <Fig title={b.title} caption={b.caption}>
+    <ol style={{ margin: 0, padding: 0, listStyle: 'none', position: 'relative' }}>
+      <span aria-hidden="true" style={{ position: 'absolute', left: 15, top: 16, bottom: 16, width: 2, background: C.ink, opacity: 0.25 }} />
+      {b.steps.map((x, i) => (
+        <li key={x.title} style={{ display: 'flex', gap: 16, alignItems: 'flex-start', paddingBottom: i === b.steps.length - 1 ? 0 : 18 }}>
+          <Num n={i + 1} on={i === b.steps.length - 1} />
+          <div style={{ flex: 1, minWidth: 0, background: C.card, border: `1.5px solid ${C.ink}`, borderRadius: R.md, padding: '10px 16px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '2px 10px' }}>
+              <span style={{ fontFamily: F.label, fontSize: 15, fontWeight: 700 }}>{x.title}</span>
+              {x.when && <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.red }}>{x.when}</span>}
+            </div>
+            {x.note && <div style={{ marginTop: 4, fontFamily: F.body, fontSize: 16, lineHeight: 1.5, color: C.inkSoft }}>{x.note}</div>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Fig>
+);
+
+const Chevron = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ flexShrink: 0, color: C.ink, opacity: 0.6 }}>
+    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+/* A short sequence: pills joined by arrows, wrapping on small screens */
+const Chips = ({ b }) => (
+  <Fig title={b.title} caption={b.caption}>
+    <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 8px' }}>
+      {b.steps.map((x, i) => (
+        <li key={x} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8, padding: '7px 14px 7px 8px', borderRadius: R.pill,
+            background: b.hi === i ? C.gold : C.card, border: `2px solid ${C.ink}`, fontFamily: F.label, fontSize: 14, fontWeight: 600, whiteSpace: 'nowrap',
+          }}>
+            <span aria-hidden="true" style={{ width: 22, height: 22, borderRadius: '50%', background: C.matcha, color: C.card, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700 }}>{i + 1}</span>
+            {x}
+          </span>
+          {(i < b.steps.length - 1 || b.loop) && <Chevron />}
+        </li>
+      ))}
+      {b.loop && (
+        <li style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '7px 14px', borderRadius: R.pill, border: `2px dashed ${C.ink}`, fontFamily: F.label, fontSize: 14, fontWeight: 600, color: C.inkSoft }}>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          {b.loop}
+        </li>
+      )}
+    </ol>
+  </Fig>
+);
+
+const Node = ({ x, hi, full }) => (
+  <div style={{
+    background: hi ? C.gold : C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, padding: '12px 16px', textAlign: 'center',
+    boxShadow: hi ? `4px 4px 0 ${C.ink}` : 'none', position: 'relative', zIndex: 1, height: full ? '100%' : undefined,
+  }}>
+    <div style={{ fontFamily: F.label, fontSize: 15, fontWeight: 700 }}>{x.title}</div>
+    {x.note && <div style={{ marginTop: 4, fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>{x.note}</div>}
+  </div>
+);
+
+const Stem = ({ h = 22 }) => <span aria-hidden="true" style={{ display: 'block', width: 2, height: h, margin: '0 auto', background: C.ink }} />;
+
+/* A small org chart: one top node, the team in the middle, partners below */
+const Org = ({ b }) => {
+  const n = b.kids.length;
+  return (
+    <Fig title={b.title} caption={b.caption}>
+      <div style={{ maxWidth: 360, margin: '0 auto' }}><Node x={b.top} /></div>
+      <Stem />
+      <div style={{ maxWidth: 420, margin: '0 auto' }}><Node x={b.mid} hi /></div>
+      <Stem />
+      <div style={{ position: 'relative' }}>
+        <span className="org-bar" aria-hidden="true" style={{ position: 'absolute', top: 0, left: `calc(100% / ${2 * n})`, right: `calc(100% / ${2 * n})`, height: 2, background: C.ink }} />
+        <div className="org-kids" style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)`, gap: 12 }}>
+          {b.kids.map((k) => (
+            <div key={k.title} style={{ display: 'flex', flexDirection: 'column' }}>
+              <Stem h={18} />
+              <div style={{ flex: 1 }}><Node x={k} full /></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Fig>
+  );
+};
+
 const TILT = ['-2deg', '1.5deg', '-1deg'];
 
 /* One block of the post body */
@@ -100,6 +208,12 @@ const Block = ({ b }) => {
           ))}
         </div>
       );
+    case 'flow':
+      return <Flow b={b} />;
+    case 'chips':
+      return <Chips b={b} />;
+    case 'org':
+      return <Org b={b} />;
     case 'embed':
       return <LivePreview b={b} />;
     default:
