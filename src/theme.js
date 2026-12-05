@@ -1,4 +1,4 @@
-/* Design tokens for the souvenir shop. Change a color here and it changes everywhere. */
+/* Design tokens for 'Mai' Memoirs, the souvenir shop. Change a color here and it changes everywhere. */
 export const C = {
   paper:   '#EEF0EE',
   card:    '#F7F8F6',

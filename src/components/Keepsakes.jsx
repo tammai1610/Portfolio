@@ -58,7 +58,7 @@ export const KeepsakesNote = () => {
 
   return (
     <section id="note" aria-labelledby="note-label" style={{ width: '100%', display: 'flex', justifyContent: 'center', scrollMarginTop: 90 }}>
-      <div ref={ref} className={`keep-note${on ? ' is-on' : ''}`} style={{ position: 'relative', width: '100%', maxWidth: 640, transform: 'rotate(-0.6deg)' }}>
+      <div ref={ref} className={`keep-note${on ? ' is-on' : ''}`} style={{ position: 'relative', width: '100%', transform: 'rotate(-0.6deg)' }}>
         {/* the pin holding the note to the counter */}
         <span aria-hidden="true" style={{ position: 'absolute', top: -12, left: '50%', marginLeft: -11, width: 22, height: 22, borderRadius: '50%', background: C.red, border: `2.5px solid ${C.ink}`, zIndex: 1 }} />
         <div className="keep-paper" style={{
@@ -122,21 +122,27 @@ export const KEEPSAKES_CSS = `
 }
 .is-on .kn-hl { background-size: 100% 60%; }
 
-/* hero: the whole block fades in once, nothing word by word */
-@keyframes heroIn { from { opacity: 0 } to { opacity: 1 } }
-.hero-in { animation: heroIn .4s ease-out both; }
 @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(6px) } }
 .scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
 .scroll-cue:hover { color: ${C.red}; }
 
-@media (max-width: 860px) { .role-dot { display: none; } .hero-roles { flex-direction: column; } }
-@media (max-width: 560px) { .polaroid { display: none !important; }  }
-@media (max-width: 680px) { .counter { grid-template-columns: 1fr !important; } }
+/* note, member card, skills: one row (45 / 25 / 30), then 1 + 2, then stacked */
+.counter-row { display: grid; gap: 32px; align-items: start; grid-template-columns: 1fr; }
+.counter-row > * { min-width: 0; }
+@media (min-width: 768px) {
+  .counter-row { grid-template-columns: 1fr 1fr; }
+  .cr-note { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .counter-row { grid-template-columns: 45fr 25fr 30fr; }
+  .cr-note { grid-column: auto; }
+}
+@media (max-width: 1100px) { .polaroid { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
   .kn-w, .kn-hl { transition: none !important; }
   .kn-w { opacity: 1; filter: none; transform: none; }
   .kn-hl { background-size: 100% 60%; }
-  .hero-in, .scroll-cue svg { animation: none; }
+  .scroll-cue svg { animation: none; }
 }
 `;

@@ -18,15 +18,17 @@ export const NAV = [
   ['hi', 'Say hi'],
 ];
 
-/* ---------- Hero: shop window + the counter (owner's note, member card, price tags) ---------- */
+/* ---------- Hero: 'Mai' Memoirs shop window + the counter (note, member card, skill tags) ---------- */
 export const SHOPFRONT = {
-  name: 'Tam Mai',
+  // the shop's name is a pun: 'Mai' Memoirs = "My Memoirs" (Mai is Tam's last name). Keep the quotes.
+  brand: { pun: 'My', mai: "'Mai'", rest: 'Memoirs', full: "'Mai' Memoirs" },
+  tagline: 'a souvenir shop by Tam Mai',
+  footer: "'Mai' Memoirs · a souvenir shop by Tam Mai",
   signTop: 'OPEN',
   signBottom: 'to work',
-  label: 'A little souvenir shop',
-  title: 'Souvenirs by Tam',
-  hello: "Hi, I'm Tam.",
-  headline: 'I help teams ship the right product, on time, backed by data.',
+  doorSign: "COME IN, WE'RE OPEN",
+  // **text** gets the amber marker
+  headline: 'I help teams ship the **right product**, **on time**, backed by **data**.',
   roles: ['AI & Business Analytics @ USF', 'TPM Intern @ Micron', 'Product Analyst @ USF Honors College'],
   scrollCue: 'Scroll to read my note',
   cta: 'Step inside',
@@ -48,10 +50,10 @@ export const SHOPFRONT = {
 export const KEEPSAKES = {
   label: 'A note from the owner',
   paragraphs: [
-    'Welcome to my keepsakes!',
+    "Hi, I'm Tam. Welcome to my keepsakes!",
     'My story started in **Vietnam** and carried me to **Florida**. Looking back, my years in the US have been a blast. They helped me **grow**, both as a person and as a professional.',
     "I love building **products**, and the **people** I build them with. My work lives where three things meet. **Program management** keeps the team moving. **Product management** decides what's worth building. **Data** tells us if it worked.",
-    'Everything here is a small **souvenir** from that journey. Take a look around, and come back to visit again.',
+    'Take a look around, and come back to visit again.',
   ],
 };
 
@@ -68,7 +70,7 @@ export const FEATURED = {
     {
       id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Pre-launch · MVP Dec 6',
       title: 'Building a reading app from zero to one',
-      dek: 'As Technical Product Manager on a team of nine, I took Quiescent from idea to launch. We cut the MVP from 18 features to 6.',
+      dek: 'Three months as the Technical Product Manager on Quiescent, a pre-launch reading app built by a team of nine across design, product, engineering, and a sponsor.',
       period: 'Sep 2026 – Present',
       meta: 'Technical Product Manager · Quiescent · Team of 9',
       excerpt: 'I owned product research, scoping, specs, and engineering execution. We killed our favorite idea before a single screen was designed, cut the MVP from 18 features to 6, and rebuilt how the team ships.',
@@ -145,7 +147,7 @@ export const FEATURED = {
     {
       id: 'gdg', kicker: 'Leadership', cover: '/photos/devfest-photo-1.jpg',
       title: '350 people, 50 volunteers, one weekend',
-      dek: 'As Community Team Chair at GDG on Campus at USF, I co-directed HackUSF 2026. It grew to 290 hackers and became USF’s largest hackathon.',
+      dek: 'How I led HackUSF 2026 for Google Developer Group on Campus at USF.',
       period: 'Jan 2025 – Apr 2026',
       meta: 'Community Team Chair, HackUSF Co-Director & DevFest Director · GDG on Campus at USF',
       excerpt: 'I co-directed HackUSF 2026, which grew to 290 hackers and became USF’s largest hackathon in just its second year. Most of that growth came from work done months earlier.',
@@ -213,7 +215,7 @@ export const FEATURED = {
     {
       id: 'micron', kicker: 'Uncertainty', cover: '/photos/micron-1.jpeg',
       title: 'Learning a new field before teaching it to an AI',
-      dek: 'As a TPM intern at Micron, I built AI tools for 18 program managers in an industry that was new to me. Minutes accuracy went from about 48% to 85%.',
+      dek: 'My summer at Micron: a new industry, a problem nobody had solved yet, and AI tools that didn’t work the first time.',
       period: 'May – Aug 2026',
       meta: 'Technical Program Manager Intern · Micron Technology · Boise, ID',
       excerpt: 'I joined a semiconductor PMO where the same acronym can mean two things. Before I could build an AI agent for 18 program managers, I had to learn how they work. Accuracy went from about 48% to about 85%.',
@@ -397,7 +399,7 @@ export const PROJECTS = {
       links: [{ label: 'Full story', href: '#/story/quiescent', internal: true }, { label: 'Clickable prototype', href: 'https://quiescenttest.netlify.app/signin' }, { label: 'GitHub', href: 'https://github.com/quiescent-app/quiescent' }],
     },
     {
-      id: 'shop', tab: 'product', name: "Tam's Souvenir Shop", poster: 'shop',
+      id: 'shop', tab: 'product', name: "'Mai' Memoirs", poster: 'shop',
       line: 'My portfolio, designed as a little shop you can walk through.', dates: 'October 2026',
       problem: 'A resume flattens people into bullets. I wanted my work to feel like something you can pick up and keep.',
       contribution: ['Designed the concept, the rooms, and the copy', 'Built it with Claude in React'],
@@ -481,7 +483,7 @@ export const SAYHI = {
   label: 'Say hi',
   title: ['Want to make', 'a memory together?'],
   body: "I'm looking for opportunities to learn, contribute, and build thoughtful products with good people. If that sounds like your team, I'd love to hear from you.",
-  shop: "TAM'S SOUVENIR SHOP",
+  shop: "'MAI' MEMOIRS",
   shopSub: 'Tampa, FL · Open to work',
   picked: 'YOU PICKED UP',
   empty: 'Just window shopping so far.',

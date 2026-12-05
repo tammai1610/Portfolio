@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { C, F, R, arch } from '../theme';
 import { NAV, LINKS, SHOPFRONT as S } from '../data';
 import { ArrowLink, PillButton, Photo, Reveal } from './ui';
@@ -30,7 +30,7 @@ export const TopBar = () => {
               }} />
             ))}
           </span>
-          <span style={{ fontFamily: F.display, fontSize: 22 }}>{S.name}</span>
+          <span style={{ fontFamily: F.display, fontSize: 22, whiteSpace: 'nowrap' }}><em style={{ color: C.red }}>{S.brand.mai}</em> {S.brand.rest}</span>
         </a>
         <nav aria-label="Shop shelves" className="nav-links" style={{
           display: 'flex', alignItems: 'center', gap: 22, marginLeft: 'auto',
@@ -65,10 +65,13 @@ const Door = ({ side }) => {
   );
 };
 
-/* The counter under the note: who I am in one glance. Member card + three skill tags. */
+/* The counter: the note, the member card and the skill tags in one row.
+   Desktop: 45 / 25 / 30. Tablet: note on top, card and tags side by side. Phone: stacked. */
 const Counter = () => (
-  <Reveal style={{ marginTop: 'clamp(40px, 6vw, 56px)', width: '100%', maxWidth: 900 }}>
-    <div className="counter" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 300px) minmax(0, 1fr)', gap: 20, alignItems: 'stretch', color: C.ink }}>
+  <div className="counter-row" style={{ marginTop: 'clamp(48px, 8vw, 80px)', width: '100%', color: C.ink }}>
+    <div className="cr-note"><KeepsakesNote /></div>
+
+    <Reveal className="cr-card">
       <div style={{ background: C.ink, color: C.paper, borderRadius: R.lg, padding: '18px 20px', display: 'flex', flexDirection: 'column', gap: 8, boxShadow: `6px 6px 0 ${C.sky}` }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.22em', color: C.sky }}>MEMBER CARD</span>
@@ -76,15 +79,23 @@ const Counter = () => (
         </div>
         <span style={{ fontFamily: F.display, fontSize: 24, lineHeight: 1.1 }}>{S.member.school}</span>
         <span style={{ fontFamily: F.body, fontSize: 16, color: C.glass }}>{S.member.degree}</span>
-        <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'space-between', borderTop: `1px dashed ${C.inkSoft}`, paddingTop: 10, fontFamily: F.label, fontSize: 13, fontWeight: 500 }}>
+        <div style={{ marginTop: 8, display: 'flex', justifyContent: 'space-between', borderTop: `1px dashed ${C.inkSoft}`, paddingTop: 10, fontFamily: F.label, fontSize: 13, fontWeight: 500 }}>
           <span>{S.member.date}</span>
           <span style={{ color: C.gold, fontWeight: 700 }}>{S.member.gpa}</span>
         </div>
       </div>
+    </Reveal>
+
+    <Reveal className="cr-skills" delay={120}>
+      <ul aria-label="Roles" style={{ margin: '0 0 18px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4, fontFamily: F.label, fontSize: 13, fontWeight: 600, letterSpacing: '0.02em', lineHeight: 1.5, color: C.inkSoft }}>
+        {S.roles.map((r) => (
+          <li key={r} style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}><span aria-hidden="true" style={{ color: C.red }}>·</span>{r}</li>
+        ))}
+      </ul>
       <ul aria-label="Skills" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {S.skills.map((t, i) => (
           <li key={t.title} style={{
-            flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, padding: '10px 16px 10px 32px',
+            display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 16px 10px 32px',
             background: C.sand, border: `2px solid ${C.ink}`, borderRadius: `${R.xs}px ${R.lg}px ${R.lg}px ${R.xs}px`,
             position: 'relative', transform: `rotate(${[-0.8, 0.6, -0.5][i % 3]}deg)`,
           }}>
@@ -94,14 +105,80 @@ const Counter = () => (
           </li>
         ))}
       </ul>
-    </div>
-  </Reveal>
+    </Reveal>
+  </div>
+);
+
+/* ---------- The opening: doors swing onto the hero, "My" flips into 'Mai', tagline, headline, markers ----------
+   Plays once per browser session. Click, scroll or a key skips to the end. Reduced motion shows the end. */
+const SEEN = 'mm-doors-seen';
+const T = { flip: 1400, flipMid: 225, end: 3300 }; // ms; the rest of the timing lives in HERO_CSS
+
+const readSeen = () => { try { return sessionStorage.getItem(SEEN) === '1'; } catch { return false; } };
+const markSeen = () => { try { sessionStorage.setItem(SEEN, '1'); } catch { /* private mode: replay next time */ } };
+const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+const useOpening = () => {
+  const [play] = useState(() => !readSeen() && !reduced());
+  const [done, setDone] = useState(!play);
+  const [word, setWord] = useState(play ? 'my' : 'mai'); // what the flip slot shows
+  const [flipping, setFlipping] = useState(false);
+  const timers = useRef([]);
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+
+  const finish = useCallback(() => { clear(); setFlipping(false); setWord('mai'); setDone(true); markSeen(); }, []);
+
+  useEffect(() => {
+    if (!play) return undefined;
+    later(() => setFlipping(true), T.flip);
+    later(() => setWord('mai'), T.flip + T.flipMid);
+    later(() => setFlipping(false), T.flip + 2 * T.flipMid);
+    later(finish, T.end);
+    const skip = () => finish();
+    const opts = { once: true, passive: true };
+    ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'].forEach((e) => window.addEventListener(e, skip, opts));
+    return () => { clear(); ['pointerdown', 'keydown', 'wheel', 'touchmove', 'scroll'].forEach((e) => window.removeEventListener(e, skip, opts)); };
+  }, [play, finish]);
+
+  /* hover replays the pun: 'Mai' flips to My, then back */
+  const replay = () => {
+    if (!done || flipping || reduced()) return;
+    clear();
+    setFlipping(true);
+    later(() => setWord('my'), T.flipMid);
+    later(() => setFlipping(false), 2 * T.flipMid);
+    later(() => setFlipping(true), 2 * T.flipMid + 500);
+    later(() => setWord('mai'), 3 * T.flipMid + 500);
+    later(() => setFlipping(false), 4 * T.flipMid + 500);
+  };
+
+  return { stage: done ? 'final' : 'play', word, flipping, replay };
+};
+
+/* "My" and 'Mai' share one slot, so "Memoirs" never moves */
+const Title = ({ word, flipping, onHover }) => (
+  <h1 onMouseEnter={onHover} style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(46px, 10.5vw, 132px)', lineHeight: 1, letterSpacing: '-0.015em', whiteSpace: 'nowrap', cursor: 'default' }}>
+    <span className="sr-only">{S.brand.full}</span>
+    <span aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.24em' }}>
+      <span className={`flip-slot${flipping ? ' is-flipping' : ''}`}>
+        <span style={{ visibility: word === 'my' ? 'visible' : 'hidden', color: C.ink }}>{S.brand.pun}</span>
+        <em style={{ visibility: word === 'mai' ? 'visible' : 'hidden', color: C.red }}>{S.brand.mai}</em>
+      </span>
+      <span style={{ color: C.ink }}>{S.brand.rest}</span>
+    </span>
+  </h1>
+);
+
+const Marked = ({ text }) => (
+  <>{text.split(/\*\*(.+?)\*\*/).map((x, i) => (i % 2 ? <span key={i} className={`hm hm-${(i - 1) / 2}`}>{x}</span> : x))}</>
 );
 
 export const Shopfront = () => {
   const scallops = [C.red, C.card, C.sky, C.card];
+  const { stage, word, flipping, replay } = useOpening();
   return (
-    <header id="top">
+    <header id="top" className={`hero hero-${stage}`}>
       <div className="awning" style={{ height: 64, borderBottom: `3px solid ${C.ink}` }} />
       <div style={{ display: 'flex', justifyContent: 'center', marginTop: -2, overflow: 'hidden' }}>
         {[...Array(18)].map((_, i) => (
@@ -112,9 +189,9 @@ export const Shopfront = () => {
         ))}
       </div>
 
-      <div style={{ maxWidth: 1040, margin: '0 auto', padding: '24px 24px 64px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <div style={{ maxWidth: 1240, margin: '0 auto', padding: '24px 24px 64px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         {/* hanging sign */}
-        <a className="sign" href={LINKS.resume} target="_blank" rel="noreferrer" 
+        <a className="sign" href={LINKS.resume} target="_blank" rel="noreferrer"
           aria-label="Open to work: open my resume"
           style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: 18, textDecoration: 'none', cursor: 'pointer' }}>
           <svg width="120" height="34" viewBox="0 0 120 34" aria-hidden="true">
@@ -130,18 +207,18 @@ export const Shopfront = () => {
           </div>
         </a>
 
-        {/* shop window */}
-        <div style={{ position: 'relative', width: '100%', perspective: 1800 }}>
+        {/* shop window: the doors open onto it */}
+        <div style={{ position: 'relative', width: '100%', maxWidth: 1040, perspective: 1800 }}>
           <div style={{
             border: `4px solid ${C.ink}`, borderRadius: arch('160px'), background: C.glass,
-            padding: 'clamp(64px, 9vw, 80px) clamp(16px, 4vw, 28px) clamp(48px, 7vw, 64px)', display: 'flex', flexDirection: 'column', alignItems: 'center',
+            padding: 'clamp(84px, 11vw, 120px) clamp(16px, 4vw, 28px) clamp(72px, 9vw, 104px)', display: 'flex', flexDirection: 'column', alignItems: 'center',
             textAlign: 'center', boxShadow: `10px 10px 0 ${C.ink}`, position: 'relative', overflow: 'hidden',
           }}>
             <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: 3, marginLeft: -1.5, background: 'rgba(15,32,56,0.08)' }} />
 
             {/* polaroid taped to the glass */}
-            <div className="after-doors polaroid" style={{
-              position: 'absolute', right: '5%', top: 96, transform: 'rotate(6deg)',
+            <div className="polaroid hero-tag" style={{
+              position: 'absolute', left: '7%', bottom: 40, transform: 'rotate(-6deg)',
               background: C.card, padding: '8px 8px 22px', border: `1.5px solid ${C.ink}`, borderRadius: R.sm,
               boxShadow: '0 6px 14px rgba(15,32,56,0.18)',
             }}>
@@ -149,17 +226,17 @@ export const Shopfront = () => {
               <Photo src={S.photo} alt="Tam Mai" tint={C.sand} style={{ width: 92, height: 92, borderRadius: '46px 46px 6px 6px' }} />
             </div>
 
-            <div className="after-doors" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(14px, 2.4vw, 22px)', maxWidth: 860, color: C.ink, position: 'relative' }}>
-              <span style={{ fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.24em', textTransform: 'uppercase', color: C.matcha }}>{S.label}</span>
-              <h1 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(46px, 9vw, 120px)', lineHeight: 0.95, letterSpacing: '-0.02em', textWrap: 'balance' }}>{S.title.split(' by ')[0]}<br />by {S.title.split(' by ')[1]}</h1>
-              <p style={{ margin: 0, fontFamily: F.body, fontSize: 'clamp(21px, 2.6vw, 30px)', lineHeight: 1.35, maxWidth: 680, textWrap: 'balance' }}>{S.hello} {S.headline}</p>
-              <p className="hero-roles" style={{ margin: '4px 0 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', columnGap: 10, rowGap: 2, fontFamily: F.label, fontSize: 'clamp(12px, 1.4vw, 14px)', fontWeight: 600, letterSpacing: '0.04em', color: C.muted, lineHeight: 1.8 }}>
-                {S.roles.map((r, i) => <React.Fragment key={r}>{i > 0 && <span className="role-dot" aria-hidden="true" style={{ color: C.red }}>·</span>}<span style={{ whiteSpace: 'nowrap' }}>{r}</span>{i < S.roles.length - 1 && <span className="sr-only">, </span>}</React.Fragment>)}
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: 860, color: C.ink, position: 'relative' }}>
+              <Title word={word} flipping={flipping} onHover={replay} />
+              <p className="hero-tag" style={{ margin: '14px 0 0', fontFamily: F.label, fontSize: 13, fontWeight: 500, letterSpacing: '0.14em', color: C.muted }}>{S.tagline}</p>
+              <p className="hero-head" style={{ margin: 'clamp(22px, 3vw, 30px) 0 0', fontFamily: F.body, fontSize: 'clamp(21px, 2.6vw, 30px)', lineHeight: 1.4, maxWidth: 640, textWrap: 'balance' }}>
+                <Marked text={S.headline} />
               </p>
             </div>
           </div>
           <Door side="left" />
           <Door side="right" />
+          <span className="door-sign" aria-hidden="true">{S.doorSign}</span>
         </div>
 
         <a href="#note" className="scroll-cue" style={{
@@ -170,10 +247,6 @@ export const Shopfront = () => {
           <svg width="18" height="22" viewBox="0 0 18 22" aria-hidden="true"><path d="M9 2v17M3 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </a>
 
-        <div style={{ marginTop: 'clamp(48px, 8vw, 80px)', width: '100%' }}>
-          <KeepsakesNote />
-        </div>
-
         <Counter />
 
         <div style={{ marginTop: 56, color: C.ink }}>
@@ -183,3 +256,60 @@ export const Shopfront = () => {
     </header>
   );
 };
+
+/* Footer: the shop's name, once more on the way out */
+export const ShopFooter = () => (
+  <footer>
+    <p style={{ margin: 0, padding: '22px 24px', textAlign: 'center', fontFamily: F.label, fontSize: 13, fontWeight: 500, letterSpacing: '0.06em', color: C.muted }}>
+      <em style={{ fontFamily: F.display, fontSize: 17, letterSpacing: 0, color: C.red }}>{S.brand.mai}</em>
+      <span style={{ fontFamily: F.display, fontSize: 17, letterSpacing: 0, color: C.ink }}> {S.brand.rest}</span> · {S.tagline}
+    </p>
+    <div className="awning" style={{ height: 18 }} />
+  </footer>
+);
+
+/* Timing for the opening (the JS side is in useOpening) */
+export const HERO_CSS = `
+.door-l, .door-r { transition: none; }
+.hero-play .door-l { transform-origin: left center;  animation: doorL .9s cubic-bezier(.65,0,.35,1) .5s both; }
+.hero-play .door-r { transform-origin: right center; animation: doorR .9s cubic-bezier(.65,0,.35,1) .5s both; }
+.hero-final .door-l { transform-origin: left center;  transform: rotateY(-112deg); }
+.hero-final .door-r { transform-origin: right center; transform: rotateY(112deg); }
+
+.door-sign {
+  position: absolute; left: 50%; top: 46%; z-index: 3; transform: translate(-50%, -50%) rotate(-3deg); pointer-events: none;
+  padding: 8px 14px; background: ${C.card}; border: 2px solid ${C.ink}; border-radius: ${R.sm}px; box-shadow: 3px 3px 0 ${C.ink};
+  font-family: ${F.label}; font-size: 12px; font-weight: 700; letter-spacing: .14em; color: ${C.ink}; white-space: nowrap;
+}
+.hero-play .door-sign { animation: fadeOut .35s ease-in .45s both; }
+.hero-final .door-sign { display: none; }
+
+@keyframes fadeOut { from { opacity: 1 } to { opacity: 0 } }
+@keyframes fadeIn  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+@keyframes swipe   { from { background-size: 0% 58% } to { background-size: 100% 58% } }
+@keyframes flipX   { 0% { transform: rotateX(0) } 50% { transform: rotateX(90deg) } 100% { transform: rotateX(0) } }
+
+.flip-slot { display: inline-grid; justify-items: end; perspective: 600px; }
+.flip-slot > * { grid-area: 1 / 1; }
+.flip-slot.is-flipping { animation: flipX .45s ease-in-out both; transform-origin: 50% 60%; }
+
+.hero-play .hero-tag  { animation: fadeIn .6s ease-out 1.7s both; }
+.hero-play .hero-head { animation: fadeUp .4s ease-out 2s both; }
+
+.hm {
+  background-image: linear-gradient(rgba(237,190,92,.55), rgba(237,190,92,.55));
+  background-repeat: no-repeat; background-position: 0 92%; background-size: 100% 58%;
+  border-radius: 4px; padding: 0 2px; margin: 0 -2px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.hero-play .hm   { animation: swipe .3s ease-out both; }
+.hero-play .hm-0 { animation-delay: 2.4s; }
+.hero-play .hm-1 { animation-delay: 2.7s; }
+.hero-play .hm-2 { animation-delay: 3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .door-l, .door-r, .door-sign { display: none !important; }
+  .hero-tag, .hero-head, .hm, .flip-slot { animation: none !important; }
+}
+`;
