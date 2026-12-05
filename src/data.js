@@ -23,6 +23,8 @@ export const SHOPFRONT = {
   name: 'Tam Mai',
   signTop: 'OPEN',
   signBottom: 'to work',
+  label: 'A little souvenir shop',
+  title: 'Souvenirs by Tam',
   hello: "Hi, I'm Tam.",
   headline: 'I help teams ship the right product, on time, backed by data.',
   roles: ['AI & Business Analytics @ USF', 'TPM Intern @ Micron', 'Product Analyst @ USF Honors College'],
