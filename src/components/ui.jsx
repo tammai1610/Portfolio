@@ -234,7 +234,7 @@ section[id] { scroll-margin-top: 60px; }
   .nav-links .nav-text { display: none; }
   .polaroid { position: relative !important; right: auto !important; bottom: auto !important; margin-top: 28px; order: 2; }
 }
-@media (max-width: 640px) { .hide-sm { display: none; } .org-bar { display: none; } .org-kids { grid-template-columns: 1fr !important; gap: 0 !important; } }
+@media (max-width: 640px) { .hide-sm { display: none; } .org-bar, .org-stem { display: none !important; } .org-kids { margin-top: 0; } .org-kids { grid-template-columns: repeat(2, 1fr) !important; } .org-kids > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .dish { width: 146px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

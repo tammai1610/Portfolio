@@ -5,10 +5,10 @@ import { SectionLabel, BigTitle, Reveal, Photo, BrassLabel, Arrow, QuiescentCove
 import { useLinger } from '../track';
 
 /* Rough read time from the post body, like a newsletter would show */
-export const readTime = (s) => {
-  const words = s.body.reduce((n, b) => n + [b.text, ...[...(b.items || b.steps || b.kids || []), b.top, b.mid].filter(Boolean).map((x) => (typeof x === 'string' ? x : [x.n, x.l, x.caption, x.title, x.note].filter(Boolean).join(' ')))].join(' ').split(/\s+/).filter(Boolean).length, 0);
-  return Math.max(1, Math.round(words / 220));
-};
+const words = (v) => (typeof v === 'string' ? v.split(/\s+/).filter(Boolean).length
+  : Array.isArray(v) ? v.reduce((n, x) => n + words(x), 0)
+    : v && typeof v === 'object' ? Object.entries(v).reduce((n, [k, x]) => n + (['t', 'src', 'href', 'label'].includes(k) ? 0 : words(x)), 0) : 0);
+export const readTime = (s) => Math.max(1, Math.round(words(s.body) / 220));
 
 export const Byline = ({ s, light = false, size = 36 }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

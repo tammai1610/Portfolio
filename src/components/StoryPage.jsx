@@ -82,6 +82,15 @@ const Flow = ({ b }) => (
               {x.when && <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: C.red }}>{x.when}</span>}
             </div>
             {x.note && <div style={{ marginTop: 4, fontFamily: F.body, fontSize: 16, lineHeight: 1.5, color: C.inkSoft }}>{x.note}</div>}
+            {x.items && (
+              <ul style={{ margin: '10px 0 2px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {x.items.map((it) => (
+                  <li key={it.title} style={{ background: C.paper, borderRadius: R.sm, padding: '8px 12px', fontFamily: F.body, fontSize: 15, lineHeight: 1.45, color: C.inkSoft }}>
+                    <strong style={{ fontFamily: F.label, fontSize: 13, color: C.ink }}>{it.title}</strong>{it.note && <> · {it.note}</>}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </li>
       ))}
@@ -131,28 +140,50 @@ const Node = ({ x, hi, full }) => (
   </div>
 );
 
-const Stem = ({ h = 22 }) => <span aria-hidden="true" style={{ display: 'block', width: 2, height: h, margin: '0 auto', background: C.ink }} />;
+const Stem = ({ h = 22, className }) => <span aria-hidden="true" className={className} style={{ display: 'block', width: 2, height: h, margin: '0 auto', background: C.ink }} />;
 
-/* A small org chart: one top node, the team in the middle, partners below */
-const Org = ({ b }) => {
-  const n = b.kids.length;
+/* Peer teams under one board, how one team coordinates the rest, and what everyone shares on event day */
+const Teams = ({ b }) => {
+  const n = b.peers.length;
   return (
     <Fig title={b.title} caption={b.caption}>
-      <div style={{ maxWidth: 360, margin: '0 auto' }}><Node x={b.top} /></div>
-      <Stem />
-      <div style={{ maxWidth: 420, margin: '0 auto' }}><Node x={b.mid} hi /></div>
+      <div style={{ maxWidth: 320, margin: '0 auto' }}><Node x={b.top} /></div>
       <Stem />
       <div style={{ position: 'relative' }}>
         <span className="org-bar" aria-hidden="true" style={{ position: 'absolute', top: 0, left: `calc(100% / ${2 * n})`, right: `calc(100% / ${2 * n})`, height: 2, background: C.ink }} />
-        <div className="org-kids" style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)`, gap: 12 }}>
-          {b.kids.map((k) => (
+        <div className="org-kids" style={{ display: 'grid', gridTemplateColumns: `repeat(${n}, 1fr)`, gap: 8 }}>
+          {b.peers.map((k) => (
             <div key={k.title} style={{ display: 'flex', flexDirection: 'column' }}>
-              <Stem h={18} />
-              <div style={{ flex: 1 }}><Node x={k} full /></div>
+              <Stem h={16} className="org-stem" />
+              <div style={{ flex: 1 }}>
+                <div style={{
+                  height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '10px 6px',
+                  background: k.hi ? C.gold : C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, boxShadow: k.hi ? `3px 3px 0 ${C.ink}` : 'none',
+                  fontFamily: F.label, fontSize: 13, fontWeight: 700, lineHeight: 1.25,
+                }}>{k.title}</div>
+              </div>
             </div>
           ))}
         </div>
       </div>
+      <div style={{ marginTop: 22, background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.md, padding: '14px 16px' }}>
+        <div style={{ fontFamily: F.label, fontSize: 13, fontWeight: 700 }}>{b.collab.title}</div>
+        <ul style={{ margin: '10px 0 0', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          {b.collab.items.map((x) => (
+            <li key={x.team} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 10px', fontFamily: F.body, fontSize: 16, lineHeight: 1.45 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontFamily: F.label, fontSize: 12, fontWeight: 700 }}>
+                <span style={{ padding: '3px 9px', borderRadius: R.pill, background: C.gold, border: `1.5px solid ${C.ink}` }}>Community</span>
+                <svg width="22" height="12" viewBox="0 0 22 12" aria-label="works with"><path d="M1 6h20M5 2 1 6l4 4M17 2l4 4-4 4" fill="none" stroke={C.ink} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <span style={{ padding: '3px 9px', borderRadius: R.pill, background: C.paper, border: `1.5px solid ${C.ink}` }}>{x.team}</span>
+              </span>
+              <span style={{ color: C.inkSoft }}>{x.note}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {b.band && (
+        <div style={{ marginTop: 12, padding: '10px 16px', borderRadius: R.pill, background: C.matcha, color: C.card, textAlign: 'center', fontFamily: F.label, fontSize: 13, fontWeight: 700, letterSpacing: '0.04em' }}>{b.band}</div>
+      )}
     </Fig>
   );
 };
@@ -212,8 +243,8 @@ const Block = ({ b }) => {
       return <Flow b={b} />;
     case 'chips':
       return <Chips b={b} />;
-    case 'org':
-      return <Org b={b} />;
+    case 'teams':
+      return <Teams b={b} />;
     case 'embed':
       return <LivePreview b={b} />;
     default:
