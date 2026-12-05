@@ -157,7 +157,7 @@ export const FEATURED = {
         { t: 'teams', title: 'How the teams worked together', top: { title: 'Executive board' },
           peers: [{ title: 'Community', hi: true }, { title: 'Marketing' }, { title: 'Finance' }, { title: 'Tech' }, { title: 'Professional Development' }],
           collab: { title: 'For big events, the Community Team coordinates and hands out tasks', items: [
-            { team: 'Marketing', note: 'Promotion for the event' },
+            { team: 'Marketing', note: 'Promotion on social media, in classrooms, on campus screens and posters, and through professors’ Canvas emails. We get them judge and sponsor details early so every post is planned on time.' },
             { team: 'Finance', note: 'Sponsor payments and contracts' },
             { team: 'Tech', note: 'Building the HackUSF website together' },
             { team: 'Professional Development', note: 'Support with sponsor outreach' },
