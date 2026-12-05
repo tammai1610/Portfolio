@@ -191,7 +191,7 @@ const Teams = ({ b }) => {
 /* Before/after bars. Each chart has its own scale, side by side, never one shared axis */
 const Bars = ({ b }) => (
   <Fig title={b.title} caption={b.caption}>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '24px 32px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '24px 28px' }}>
       {b.charts.map((c) => (
         <div key={c.label}>
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
