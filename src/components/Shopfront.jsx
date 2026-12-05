@@ -87,11 +87,6 @@ const Counter = () => (
     </Reveal>
 
     <Reveal className="cr-skills" delay={120}>
-      <ul aria-label="Roles" style={{ margin: '0 0 18px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 4, fontFamily: F.label, fontSize: 13, fontWeight: 600, letterSpacing: '0.02em', lineHeight: 1.5, color: C.inkSoft }}>
-        {S.roles.map((r) => (
-          <li key={r} style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}><span aria-hidden="true" style={{ color: C.red }}>·</span>{r}</li>
-        ))}
-      </ul>
       <ul aria-label="Skills" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {S.skills.map((t, i) => (
           <li key={t.title} style={{

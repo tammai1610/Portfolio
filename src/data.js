@@ -29,7 +29,6 @@ export const SHOPFRONT = {
   doorSign: "COME IN, WE'RE OPEN",
   // **text** gets the amber marker
   headline: 'I help teams ship the **right product**, **on time**, backed by **data**.',
-  roles: ['AI & Business Analytics @ USF', 'TPM Intern @ Micron', 'Product Analyst @ USF Honors College'],
   scrollCue: 'Scroll to read my note',
   cta: 'Step inside',
   photo: '/photos/profile-photo.jpg',

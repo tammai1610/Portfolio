@@ -63,11 +63,11 @@ export const KeepsakesNote = () => {
         <span aria-hidden="true" style={{ position: 'absolute', top: -12, left: '50%', marginLeft: -11, width: 22, height: 22, borderRadius: '50%', background: C.red, border: `2.5px solid ${C.ink}`, zIndex: 1 }} />
         <div className="keep-paper" style={{
           border: `2px solid ${C.ink}`, borderRadius: R.md, boxShadow: `8px 8px 0 ${C.sand}`,
-          padding: 'clamp(28px, 6vw, 44px) clamp(22px, 6vw, 48px) clamp(26px, 5vw, 38px)', color: C.ink,
+          padding: 'clamp(24px, 4vw, 32px) clamp(20px, 3.4vw, 34px) clamp(22px, 3.4vw, 28px)', color: C.ink,
         }}>
-          <h2 id="note-label" style={{ margin: '0 0 18px', fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.muted }}>{K.label}</h2>
+          <h2 id="note-label" style={{ margin: '0 0 14px', fontFamily: F.label, fontSize: 11, fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.muted }}>{K.label}</h2>
           {timeline.map((units, pi) => (
-            <p key={pi} style={{ margin: pi ? '18px 0 0' : 0, fontFamily: F.body, fontSize: 'clamp(19px, 2.1vw, 21px)', lineHeight: 1.7 }}>
+            <p key={pi} style={{ margin: pi ? '12px 0 0' : 0, fontFamily: F.body, fontSize: 'clamp(17px, 1.5vw, 18px)', lineHeight: 1.6 }}>
               {/* what screen readers get: the paragraph as one normal sentence run */}
               <span className="sr-only">{plain(K.paragraphs[pi])}</span>
               {/* what sighted readers see: the same words, revealed one by one */}
