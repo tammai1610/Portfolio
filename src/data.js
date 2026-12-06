@@ -447,10 +447,10 @@ export const ABOUT = {
     { id: 'camera', label: 'Camera', photo: 'quicksnap' },
   ],
   rollEnd: 'The whole roll',
-  books: 'On the nightstand',
+  books: 'Read, sip, reflect.',
   bookHint: 'Open a book for my note.',
   lab: { label: 'Visit the lab' },
-  darkroom: { label: 'Step into the darkroom' },
+  darkroom: { label: 'See all of Life, on film' },
 };
 
 /* ---------- The lab (#/lab): full shelf and kitchen ---------- */

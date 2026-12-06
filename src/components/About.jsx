@@ -20,7 +20,6 @@ export const About = () => {
 
         <div className="about-links" style={{ marginTop: 56, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '8px 40px', textAlign: 'center' }}>
           <ArrowLink href="#/darkroom" gap={18} style={{ fontSize: 12, color: C.paper }}>{A.darkroom.label}</ArrowLink>
-          <ArrowLink href="#/lab" gap={18} style={{ fontSize: 12, color: C.paper }}>{A.lab.label}</ArrowLink>
         </div>
       </FilmSection>
     </div>
