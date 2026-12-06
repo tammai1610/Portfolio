@@ -193,6 +193,9 @@ section[id] { scroll-margin-top: 60px; }
 .arrow-link:hover svg { translate: 4px 0; }
 .back-link:hover svg { translate: -4px 0; }
 .nav-links a:hover { color: ${C.matcha}; }
+.nav-text { position: relative; padding: 7px 10px; margin: 0 -10px; border-radius: 999px; transition: background-color .3s ease, color .3s ease; }
+.nav-text.is-here { background: ${C.gold}; color: ${C.ink}; box-shadow: inset 0 0 0 1.5px ${C.ink}; }
+.nav-links a.nav-text.is-here:hover { color: ${C.ink}; }
 .float-resume { transition: opacity .3s, translate .3s; }
 .pop { animation: pop .35s ease-out both; }
 

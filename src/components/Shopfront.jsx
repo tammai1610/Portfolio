@@ -18,6 +18,21 @@ export const TopBar = () => {
     return () => window.removeEventListener('scroll', h);
   }, []);
 
+  /* which room you are in: the section crossing a line 35% down the screen */
+  const [here, setHere] = useState(null);
+  useEffect(() => {
+    const h = () => {
+      const y = window.innerHeight * 0.35;
+      let cur = null;
+      NAV.forEach(([id]) => { const r = document.getElementById(id)?.getBoundingClientRect(); if (r && r.top <= y && r.bottom > y) cur = id; });
+      setHere(cur);
+    };
+    window.addEventListener('scroll', h, { passive: true });
+    window.addEventListener('resize', h);
+    h();
+    return () => { window.removeEventListener('scroll', h); window.removeEventListener('resize', h); };
+  }, []);
+
   return (
     <div style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(238,240,238,0.94)', borderBottom: '1px solid #DDE1DD' }}>
       <div style={{ maxWidth: 1240, margin: '0 auto', padding: '10px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -37,7 +52,8 @@ export const TopBar = () => {
           fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: C.ink,
         }}>
           {NAV.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="nav-text" style={{ textDecoration: 'none', padding: '12px 0' }}>{label}</a>
+            <a key={id} href={`#${id}`} className={`nav-text${here === id ? ' is-here' : ''}`} aria-current={here === id ? 'location' : undefined}
+              style={{ textDecoration: 'none' }}>{label}</a>
           ))}
           <PillButton href={LINKS.resume}>Resume</PillButton>
         </nav>
