@@ -78,13 +78,13 @@ export const PillButton = ({ href, children }) => (
 );
 
 /* Image that hides itself and shows a tinted block if the file is missing */
-export const Photo = ({ src, alt, tint = C.sageDim, style = {} }) => {
+export const Photo = ({ src, alt, tint = C.sageDim, style = {}, pos = 'center' }) => {
   const [broken, setBroken] = useState(false);
   return (
     <div style={{ background: tint, overflow: 'hidden', ...style }}>
       {!broken && (
         <img src={src} alt={alt} loading="lazy" onError={() => setBroken(true)}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, display: 'block' }} />
       )}
     </div>
   );
