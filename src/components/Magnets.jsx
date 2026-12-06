@@ -36,14 +36,6 @@ const FinPulsePoster = () => (
   </div>
 );
 
-const MindfulPoster = () => (
-  <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.matcha, color: C.paper, padding: '16px 18px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-    <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.glass, alignSelf: 'center' }}>5 APPS · 2 STORES</span>
-    <span aria-hidden="true" style={{ position: 'absolute', right: 34, top: 44, fontSize: 24, letterSpacing: 4, color: C.gold }}>★★★<span style={{ color: 'rgba(255,255,255,.3)' }}>★★</span></span>
-    <span style={{ fontFamily: F.display, fontSize: 32, lineHeight: 0.95 }}>Mindful<br /><em style={{ color: C.gold }}>App Pulse</em></span>
-  </div>
-);
-
 const ShopPoster = () => (
   <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.glass, color: C.ink, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 18 }}>
     <div className="awning" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 34, borderBottom: `2px solid ${C.ink}` }} />
@@ -65,7 +57,6 @@ const Poster = ({ p }) => (
   p.poster === 'quiescent' ? <QuiescentCover height={160} compact style={{ borderRadius: arch('130px', R.sm) }} />
     : p.poster === 'shop' ? <ShopPoster />
     : p.poster === 'observatory' ? <ObservatoryPoster />
-    : p.poster === 'mindful' ? <MindfulPoster />
       : p.poster === 'finpulse' ? <FinPulsePoster />
         : <Photo src={p.image} alt="" tint={C.sand} style={{ height: 160, borderRadius: arch('130px', R.sm) }} />
 );

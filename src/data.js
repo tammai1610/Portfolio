@@ -434,20 +434,6 @@ export const PROJECTS = {
       links: [{ label: 'GitHub', href: 'https://github.com/tammai1610/ai-displacement-observatory' }],
     },
     {
-      id: 'mindful', tab: 'data', name: 'Mindful App Pulse', poster: 'mindful',
-      line: 'An ELT pipeline that turns public app store reviews into answers a product manager can act on.', dates: 'November 2026 – Present',
-      problem: 'A PM at Calm or Headspace can see the star rating move, but not why. Was it the last release, a new paywall, or an AI feature?',
-      contribution: [
-        'Building a custom Fivetran Connector SDK source for Google Play and App Store reviews across 5 apps',
-        'Designing the dbt models on Snowflake, plus a semantic view so Cortex Analyst can answer questions in plain English',
-        'Scoped 5 questions first: release impact, monetization pain, developer response time, AI features, Gen Z vs. classic apps',
-        'Reviewer names dropped at extraction; raw review text never committed',
-      ],
-      tools: ['Python', 'Fivetran Connector SDK', 'Snowflake', 'dbt Core', 'Cortex Analyst'],
-      results: ['Phase 1 of 6: connector in progress', 'Medito (no paywall) set as the control group'],
-      links: [{ label: 'GitHub', href: 'https://github.com/tammai1610/mindful-app-pulse' }],
-    },
-    {
       id: 'finpulse', tab: 'data', name: 'FinPulse Fraud Detection Pipeline', poster: 'finpulse',
       line: 'A Spark lakehouse on HDFS that turns five raw sources into one fraud feature table.', dates: 'April 2026',
       problem: 'A payments company loses an estimated $95M a year to fraud and false positives. The signal sits in 5 sources (transactions, customers, devices, merchants, fraud reports) in CSV and JSON, and only about 2% of rows are fraud.',
