@@ -209,7 +209,6 @@ export const Shopfront = () => {
             padding: 'clamp(84px, 11vw, 120px) clamp(16px, 4vw, 28px) clamp(72px, 9vw, 104px)', display: 'flex', flexDirection: 'column', alignItems: 'center',
             textAlign: 'center', boxShadow: `10px 10px 0 ${C.ink}`, position: 'relative', overflow: 'hidden',
           }}>
-            <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: 3, marginLeft: -1.5, background: 'rgba(15,32,56,0.08)' }} />
 
             {/* polaroid taped to the glass */}
             <div className="polaroid hero-tag" style={{

@@ -89,8 +89,16 @@ const mobileCols = (photos) => {
   });
 };
 
-const Roll = ({ r, onOpen }) => {
+const Prints = ({ r, onOpen }) => {
   const cols = mobileCols(r.photos);
+  return (
+    <div className="dr-grid">
+      {r.photos.map((p, k) => <Frame key={p.src} p={p} k={k} mobileCol={cols[k]} onOpen={onOpen} />)}
+    </div>
+  );
+};
+
+const Roll = ({ r, onOpen }) => {
   return (
     <section id={`dr-${r.id}`} aria-labelledby={`roll-${r.id}`} style={{ scrollMarginTop: 80, marginTop: 'clamp(96px, 12vw, 160px)' }}>
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '12px 40px' }}>
@@ -101,9 +109,7 @@ const Roll = ({ r, onOpen }) => {
           <p style={{ margin: '14px 0 0', fontFamily: F.body, fontSize: 19, lineHeight: 1.55, color: C.glass }}>{r.note}</p>
         </div>
       </header>
-      <div className="dr-grid">
-        {r.photos.map((p, k) => <Frame key={p.src} p={p} k={k} mobileCol={cols[k]} onOpen={onOpen} />)}
-      </div>
+      <Prints r={r} onOpen={onOpen} />
     </section>
   );
 };
@@ -181,6 +187,104 @@ const Lightbox = ({ at, setAt, close }) => {
 };
 
 /* A charm's peek into its roll: a fan of the first few prints, a line, and the way in */
+/* 04 · About on the home page: the darkroom, one roll at a time. The contact strip shows every frame,
+   the roll numbers switch rolls, and each roll's prints develop in again when it is picked. */
+/* a roll hung up to dry: prints clipped to a wire, scrolled or dragged sideways. Each sways a little,
+   and develops from safelight red the first time it slides into view */
+const Hung = ({ p, k, root, onOpen }) => {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return undefined;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); obs.disconnect(); } }, { root: root.current, threshold: 0.4 });
+    obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [root]);
+  const i = indexOf(p.src);
+  return (
+    <figure ref={ref} className={`dl-item${on ? ' developed' : ''}`} style={{ '--drop': `${[0, 34, 12, 46][k % 4]}px`, '--sway': `${5 + (k % 3)}s`, '--r': `${[-1.6, 1.2, -0.6, 1.8][k % 4]}deg` }}>
+      <span className="dl-pin" aria-hidden="true" />
+      <button type="button" className={`dl-print${p.film ? ' film' : ''}`} onClick={() => onOpen(i)} aria-label={`Open photo: ${p.caption}, ${p.place}`}>
+        <span className="dr-img" style={{ aspectRatio: `${p.w} / ${p.h}`, background: p.tone }}>
+          <img src={p.src} alt={`${p.caption}, ${p.place}`} loading="lazy" decoding="async" draggable="false" />
+        </span>
+      </button>
+      <figcaption className="dl-cap">
+        <span style={{ fontFamily: F.mono, fontSize: 11, color: C.red }}>№ {pad(i + 1)}</span>
+        <span style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 15, color: C.paper }}>{p.caption}</span>
+      </figcaption>
+    </figure>
+  );
+};
+
+const DryingLine = ({ r, onOpen }) => {
+  const box = useRef(null);
+  const drag = useRef(null);
+  const moved = useRef(false);
+  const nudge = (d) => box.current?.scrollBy({ left: d * box.current.clientWidth * 0.7, behavior: 'smooth' });
+  // mouse users can grab the line and pull it; touch already scrolls natively
+  const down = (e) => { if (e.pointerType !== 'mouse') return; drag.current = { x: e.clientX, left: box.current.scrollLeft }; moved.current = false; };
+  const move = (e) => {
+    if (!drag.current) return;
+    const dx = e.clientX - drag.current.x;
+    if (Math.abs(dx) > 4) moved.current = true;
+    box.current.scrollLeft = drag.current.left - dx;
+  };
+  const up = () => { drag.current = null; };
+  return (
+    <div style={{ position: 'relative', marginTop: 26 }}>
+      <div ref={box} className="dl" tabIndex={0} aria-label={`${r.title}: photos on a drying line. Scroll sideways`}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerLeave={up}
+        onClickCapture={(e) => { if (moved.current) { e.stopPropagation(); e.preventDefault(); moved.current = false; } }}>
+        {r.photos.map((p, k) => <Hung key={p.src} p={p} k={k} root={box} onOpen={onOpen} />)}
+        <a href={`#/darkroom/${r.id}`} className="dl-end">{D.open} →</a>
+      </div>
+      <div className="dl-arrows">
+        <button type="button" className="dr-lb-btn" onClick={() => nudge(-1)} aria-label="Slide the line back">←</button>
+        <button type="button" className="dr-lb-btn" onClick={() => nudge(1)} aria-label="Slide the line forward">→</button>
+      </div>
+    </div>
+  );
+};
+
+export const FilmSection = ({ label, title, children }) => {
+  const [open, setOpen] = useState(null);
+  const [roll, setRoll] = useState(ROLLS[0].id);
+  const r = ROLLS.find((x) => x.id === roll);
+  const close = useCallback(() => setOpen(null), []);
+  const pick = (id) => { setRoll(id); note(`roll-${id}`, `Roll: ${ROLLS.find((x) => x.id === id).title}`); };
+
+  return (
+    <section id="about" className="dr" style={{ position: 'relative', background: C.film, color: C.paper, padding: '110px 24px 120px' }}>
+      <div aria-hidden="true" className="dr-safelight" />
+      <div style={{ position: 'relative', maxWidth: 1320, margin: '0 auto' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px 48px' }}>
+          <div>
+            <SectionLabel n="04" light>{label}</SectionLabel>
+            <BigTitle style={{ color: C.paper }}>{title}</BigTitle>
+          </div>
+          <p style={{ margin: 0, fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dust }}>{D.hint}</p>
+        </div>
+
+        <div role="group" aria-label="Rolls" className="dr-tabs">
+          {ROLLS.map((x) => (
+            <button key={x.id} type="button" aria-pressed={x.id === roll} onClick={() => pick(x.id)} className="dr-tab">
+              <span className="dr-tab-n">{x.n}</span>
+              <span className="dr-tab-t">{x.title}</span>
+            </button>
+          ))}
+        </div>
+
+        <p style={{ margin: '22px 0 0', fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(18px, 2vw, 22px)', color: C.glass }}>{r.note}</p>
+        <DryingLine key={r.id} r={r} onOpen={setOpen} />
+
+        {children}
+      </div>
+      {open != null && <Lightbox at={open} setAt={setOpen} close={close} />}
+    </section>
+  );
+};
+
 export const RollPeek = ({ c }) => {
   const r = D.rolls.find((x) => x.id === c.roll);
   if (!r) return null;
@@ -295,6 +399,47 @@ export const DARKROOM_CSS = `
 .dr-thumb:hover img, .dr-thumb:focus-visible img { filter: none; }
 .dr-thumb span { position: absolute; left: 4px; bottom: 2px; font-family: ${F.mono}; font-size: 9px; color: #E8892B; }
 
+/* roll tabs on the home page */
+.dr-tabs { margin-top: clamp(40px, 5vw, 56px); display: flex; flex-wrap: wrap; gap: 4px clamp(18px, 3vw, 40px); border-bottom: 1px solid rgba(238,240,238,.18); }
+.dr-tab { display: inline-flex; align-items: baseline; gap: 10px; min-height: 48px; padding: 0 0 12px; border: 0; background: none; cursor: pointer;
+  color: ${C.dust}; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .25s, border-color .25s; }
+.dr-tab:hover { color: ${C.paper}; }
+.dr-tab[aria-pressed="true"] { color: ${C.paper}; border-bottom-color: ${C.red}; }
+.dr-tab-n { font-family: ${F.mono}; font-size: 12px; color: #E8892B; }
+.dr-tab-t { font-family: ${F.display}; font-size: clamp(20px, 2.2vw, 26px); }
+@media (max-width: 760px) {
+  .dr-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .dr-tab { flex-shrink: 0; }
+}
+
+.dr-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 56px; color: ${C.gold}; text-decoration: none; border-bottom: 1.5px solid currentColor;
+  font-family: ${F.label}; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
+/* the drying line */
+.dl { --h: clamp(220px, 40vh, 340px); position: relative; display: flex; align-items: flex-start; gap: clamp(28px, 3.4vw, 48px); overflow-x: auto; overscroll-behavior-x: contain;
+  padding: 18px 8px 26px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: ${C.inkSoft} transparent; cursor: grab; user-select: none;
+  background: linear-gradient(rgba(238,240,238,.55), rgba(238,240,238,.55)) 0 22px / 100% 1.5px no-repeat local; }
+.dl:active { cursor: grabbing; }
+.dl-item { flex-shrink: 0; margin: 0; margin-top: var(--drop); scroll-snap-align: center; display: flex; flex-direction: column; align-items: center;
+  transform-origin: 50% 0; rotate: var(--r); animation: dlSway var(--sway) ease-in-out infinite alternate; }
+.dl-pin { width: 12px; height: 26px; margin-top: calc(-1 * var(--drop) - 10px); border-radius: 3px; background: linear-gradient(90deg, #C9A46A, #8E6A3B); box-shadow: 0 2px 4px rgba(0,0,0,.5); z-index: 1;
+  position: relative; }
+.dl-pin::after { content: ''; display: block; height: var(--drop); width: 1px; margin: 26px auto 0; background: rgba(238,240,238,.3); }
+.dl-print { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; margin-top: -8px; transition: translate .35s; }
+.dl-print:hover, .dl-print:focus-visible { translate: 0 -6px; }
+.dl-print .dr-img { height: var(--h); width: auto; }
+.dl-print .dr-img img { height: 100%; width: auto; }
+.dl-print.film { background: #15110E; padding: 16px 9px; border-radius: 3px; position: relative; }
+.dl-print.film::before, .dl-print.film::after { content: ''; position: absolute; left: 8px; right: 8px; height: 6px;
+  background: repeating-linear-gradient(90deg, transparent 0 5px, rgba(238,240,238,.82) 5px 12px, transparent 12px 17px); }
+.dl-print.film::before { top: 5px; }
+.dl-print.film::after { bottom: 5px; }
+.dl-cap { margin-top: 10px; display: flex; gap: 8px; align-items: baseline; max-width: 100%; }
+.dl-end { flex-shrink: 0; align-self: center; display: flex; align-items: center; justify-content: center; width: 170px; height: 170px; border-radius: 50%;
+  border: 1.5px dashed rgba(237,190,92,.6); color: ${C.gold}; text-decoration: none; font-family: ${F.label}; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-align: center; padding: 18px; }
+.dl-arrows { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+@keyframes dlSway { from { rotate: calc(var(--r) - .8deg); } to { rotate: calc(var(--r) + .8deg); } }
+
 /* lightbox */
 .dr-lb { position: fixed; inset: 0; z-index: 200; background: ${C.film}; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 64px 20px 84px; touch-action: pan-y; }
@@ -343,5 +488,6 @@ export const DARKROOM_CSS = `
   .dr-img img { filter: none; opacity: 1; scale: 1; transition: none; }
   .dr-print, .dr-item, .dr-fan-print { transition: none; }
   .dr-fan-print img { animation: none; }
+  .dl-item { animation: none; }
 }
 `;

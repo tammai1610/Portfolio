@@ -6,7 +6,7 @@ import { TopBar, Shopfront, ShopFooter, HERO_CSS } from './components/Shopfront'
 import { Featured } from './components/Featured';
 import { Experience } from './components/Experience';
 import { Magnets } from './components/Magnets';
-import { About } from './components/About';
+import { About, ABOUT_CSS } from './components/About';
 import { SayHi } from './components/SayHi';
 import { StoryPage } from './components/StoryPage';
 import { Bookshelf } from './components/Bookshelf';
@@ -61,7 +61,7 @@ const Portfolio = () => {
   return (
     <div style={{ minHeight: '100vh', background: C.paper, color: C.ink, fontFamily: F.body, fontSize: 18, overflowX: 'clip' }}>
       <link rel="stylesheet" href={FONTS_URL} />
-      <style>{GLOBAL_CSS + KEEPSAKES_CSS + HERO_CSS + DARKROOM_CSS + PROTO_CSS}</style>
+      <style>{GLOBAL_CSS + KEEPSAKES_CSS + HERO_CSS + DARKROOM_CSS + PROTO_CSS + ABOUT_CSS}</style>
 
       <TopBar />
       {body}
