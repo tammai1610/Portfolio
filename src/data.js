@@ -51,7 +51,7 @@ export const KEEPSAKES = {
   paragraphs: [
     "Hi, I'm Tam. Welcome to my keepsakes!",
     'My story started in **Vietnam** and carried me to **Florida**. Looking back, my years in the US have been a blast. They helped me **grow**, both as a person and as a professional.',
-    "I love building **products**, and the **people** I build them with. My work lives where three things meet. **Program management** keeps the team moving. **Product management** decides what's worth building. **Data** tells us if it worked.",
+    "I love building **products**, and the **people** I build them with. I work across **program management**, which keeps the team moving, **product management**, which decides what's worth building, and **data**, which tells us if it worked.",
     'Take a look around, and come back to visit again.',
   ],
 };
@@ -84,7 +84,7 @@ export const FEATURED = {
           'Leading the Chrome Web Store submission and a beta of 30 to 50 external testers',
         ] },
         { t: 'h', text: 'Where it started' },
-        { t: 'p', text: 'Quiescent started with my own reading habit. I have always believed reading is one of the most effective ways to see the world through a wider lens, and to see myself through a smaller one. Yet the more I read, the less of it seemed to stay with me, because every new article quietly pushed the earlier ones out. That gap became the starting point for a product, and instead of starting with a solution, I started with readers.' },
+        { t: 'p', text: 'Quiescent started with my own reading habit. I have always believed reading is one of the most effective ways to see the world through a wider lens, and to see myself through a smaller one. Yet the more I read, the less of it seemed to stay with me, because every new article pushed the earlier ones out. That gap became the starting point for a product, and before picking a solution, I went to talk to readers.' },
         { t: 'chips', title: 'The path the product took', steps: ['Listening', 'Vision', 'Scoping', 'Pricing AI', 'Specs', 'Unblocking delivery', 'Launch'], hi: 6 },
         { t: 'h', text: 'Listening and synthesizing' },
         { t: 'p', text: 'My first job was to find out whether the problem I felt was one other readers shared.' },
@@ -100,7 +100,7 @@ export const FEATURED = {
         { t: 'p', text: 'The vision also became our filter for decisions. When a feature idea came up, the question was whether it kept the experience quiet and focused. It guided design too: a reading view with text only, no ads or clutter, and highlights and notes kept close to the content, so the product looks and feels like that study room.' },
         { t: 'h', text: 'Scoping the MVP' },
         { t: 'p', text: 'With a clear job to be done, the hardest decisions were about what not to build.' },
-        { t: 'p', text: 'The initial backlog held 18 features. I built a scoring framework that rated each one against our core loop: save, read, return. Features that did not strengthen the loop were deprioritized, bringing the MVP down to six. I then wrote PRDs for 19 user stories with acceptance criteria, and set a 95% save success rate as the key quality metric, since every downstream experience depends on that one action.' },
+        { t: 'p', text: 'The initial backlog held 18 features. I built a scoring framework that rated each one against our core loop: save, read, return. Features that did not strengthen the loop were deprioritized, bringing the MVP down to six. I then wrote PRDs for 19 user stories with acceptance criteria, and set a 95% save success rate as the main quality metric, since every downstream experience depends on that one action.' },
         { t: 'chips', title: 'The core loop every feature was scored against', steps: ['Save', 'Read', 'Return'], loop: 'Repeat' },
         { t: 'stats', items: [{ n: '18 → 6', l: 'features in the MVP' }, { n: '19', l: 'user stories in the PRDs' }, { n: '95%', l: 'save success target' }] },
         { t: 'p', text: 'Debates that once came down to opinion became shared decisions backed by a score, and the team ended up with an MVP it could actually ship.' },
@@ -110,8 +110,8 @@ export const FEATURED = {
         { t: 'p', text: 'With those numbers on the table, the team greenlit the feature with a daily usage cap and API key security guardrails, and I learned to treat every AI feature as a cost decision as much as a product one. So the team knew exactly what we were committing to, I also laid out an integration plan for testing the AI safely and at low cost before any real rollout.' },
         { t: 'h', text: 'Turning business needs into buildable specs' },
         { t: 'p', text: 'This is where my core job started in earnest: translating what the business needs into specs engineers can build, estimate, and test.' },
-        { t: 'p', text: 'My spec went to v2 after engineering surfaced feasibility constraints on the extension, and the trade-off conversation made it stronger. Writing the manual upload PRD and the extension accounts spec forced me to define edge cases up front: failed saves, signed-out sessions, and data the extension should never access. Manifest V3 and permission scopes became design inputs, not obstacles.' },
-        { t: 'p', text: 'Keeping PRDs current was its own lesson. My co-PM and I updated the PRDs after every meeting decision in Google Docs, which made it hard to see what changed and why. I proposed moving them to a GitHub wiki so every change is versioned and each person can edit their own section. That shift made me see a PRD for what it really is: a living record of decisions that deserves version control, just like code.' },
+        { t: 'p', text: 'My spec went to v2 after engineering surfaced feasibility constraints on the extension, and the trade-off conversation made it stronger. Writing the manual upload PRD and the extension accounts spec forced me to define edge cases up front: failed saves, signed-out sessions, and data the extension should never access. I treated Manifest V3 and permission scopes as design inputs from the first draft.' },
+        { t: 'p', text: 'Keeping PRDs current was its own lesson. My co-PM and I updated the PRDs after every meeting decision in Google Docs, which made it hard to see what changed and why. I proposed moving them to a GitHub wiki so every change is versioned and each person can edit their own section. Since then I treat a PRD as a record of decisions that needs version control, just like code.' },
         { t: 'h', text: 'Unblocking engineering delivery' },
         { t: 'p', text: 'As the MVP approached, the bottleneck shifted from scope to execution. One pull request had been open for three weeks, a foundational ticket was blocking most downstream work, and status lived in Slack instead of on the board. I tackled it on four fronts.' },
         { t: 'h3', text: 'Mapping the workflow' },
@@ -129,11 +129,11 @@ export const FEATURED = {
         { t: 'h', text: 'Launch readiness' },
         { t: 'p', text: 'The final stretch is about getting Quiescent into readers’ hands safely.' },
         { t: 'p', text: 'I am leading the Chrome Web Store submission, covering Manifest V3 compliance, least-privilege permissions, a privacy policy, and a consent flow. The invite for a beta cohort of 30 to 50 external testers is ready for our December 6 MVP. PDF upload is slotted for the post-launch roadmap.' },
-        { t: 'p', text: 'Our North Star is not installs. It is retention: whether readers come back to what they saved.' },
+        { t: 'p', text: 'Our North Star is retention: whether readers come back to what they saved.' },
         { t: 'embed', src: 'https://quiescenttest.netlify.app/signin', label: 'quiescenttest.netlify.app' },
         { t: 'h', text: 'What I learned' },
         { t: 'p', text: 'Three months ago, TPM was a title I was still growing into. Now I know what sits under it: building the roadmap one step at a time, making decisions with data, working across functions to hit the deadlines we agreed on, spotting blockers early and resolving them quickly, and staying close to what customers need most.' },
-        { t: 'p', text: 'None of it was easy, but none of it was out of reach. The skill I value most is adapting when things change: I killed the streak, took the spec to v2, and rebuilt how the team ships.' },
+        { t: 'p', text: 'None of it was easy. The skill I value most is adapting when things change: I killed the streak, took the spec to v2, and rebuilt how the team ships.' },
         { t: 'p', text: 'If your team is building something people should come back to, I’d love to talk: tammaingocphuong@gmail.com.' },
       ],
       links: [
@@ -284,7 +284,7 @@ export const FEATURED = {
         { t: 'photos', items: [{ src: '/photos/micron-1.jpeg', caption: 'Micron, Boise' }, { src: '/photos/micron-2.jpeg', caption: 'Summer 2026' }, { src: '/photos/micron-3.jpeg', caption: 'Good people' }, { src: '/photos/darkroom/micron-hike.jpg', caption: 'Weekend hike' }] },
         { t: 'h', text: 'What changed in me' },
         { t: 'p', text: 'AI changes fast. New tools came out almost every week, so what I built in June might not be the best answer for the team by September. That doesn’t make it useless. Each project was an experiment, so I gave it my best and wrote down what worked and what didn’t with each tool: Copilot, Copilot Studio and Rovo. The next person can start from those notes instead of from zero.' },
-        { t: 'p', text: 'The summer also pulled me toward product. In one coffee chat, a product manager told me the part he likes best is the “why” behind building a product. In PDT meetings, I watched program managers share weekly customer updates and make decisions with clear trade-offs and a backup plan. And in my own work, the part I cared about most wasn’t the build. It was sitting with 10 program managers, deciding what to build and what to cut.' },
+        { t: 'p', text: 'The summer also pulled me toward product. In one coffee chat, a product manager told me the part he likes best is the “why” behind building a product. In PDT meetings, I watched program managers share weekly customer updates and make decisions with clear trade-offs and a backup plan. And in my own work, what I cared about most was sitting with 10 program managers, deciding what to build and what to cut.' },
         { t: 'p', text: 'Three months went fast. I didn’t make the uncertainty go away, but I learned to work through it with AI: learn the users first, measure against something real, pick the smallest tool that does the job and leave good notes behind.' },
         { t: 'quote', text: 'She did a great job of balancing the technical details while keeping the broader objectives and priorities in mind. Her resourcefulness, tenacity and dedication are commendable.', by: 'Jyotika Roychowdhury, Staff Program Manager, PMO' },
       ],
@@ -432,23 +432,21 @@ export const PROJECTS = {
   ],
 };
 
-/* ---------- 04 · About: keychain rack ---------- */
+/* ---------- 04 · About: keychains on a rack, and one roll of film ----------
+   Each keychain is a real photo. Pushing one slides the roll to the photos tagged with it (tags live in Prototypes.jsx, TAGS).
+   Camera shows the whole roll. */
 export const ABOUT = {
   label: 'About',
-  title: 'The keychain rack.',
-  // kind: roll = shows prints from that darkroom roll, darkroom = the Camera's door to every roll, note = paper note
-  charms: [
-    { id: 'vietnam', label: 'Vietnam', kind: 'roll', roll: 'home',
-      text: 'Where it all started. I still carry home with me: the food, the language, and the people.' },
-    { id: 'mountain', label: 'Mountain', kind: 'roll', roll: 'mountain',
-      text: 'I hike to clear my head.' },
-    { id: 'book', label: 'Book', kind: 'note', noteTitle: 'From the reading corner',
-      text: 'The book that shaped how I work: 7 Habits of Highly Effective People. On my nightstand now: The Seven Husbands of Evelyn Hugo and Thinking, Fast and Slow.' },
-    { id: 'meditation', label: 'Meditation', kind: 'roll', roll: 'quiet',
-      text: 'A few minutes of stillness each day keeps me calm enough to listen well.' },
-    { id: 'camera', label: 'Camera', kind: 'darkroom',
-      text: 'Me, off the clock.' },
+  title: 'Little pieces of me.',
+  line: 'Pick a keychain. The roll finds it.',
+  keys: [
+    { id: 'vietnam', label: 'Vietnam', photo: 'home-bbq' },
+    { id: 'mountain', label: 'Mountain', photo: 'teton-barn' },
+    { id: 'books', label: 'Books', photo: 'home-shelf' },
+    { id: 'still', label: 'Stillness', photo: 'idaho-overlook' },
+    { id: 'camera', label: 'Camera', photo: 'quicksnap' },
   ],
+  rollEnd: 'The whole roll',
   lab: { label: 'Visit the lab' },
   darkroom: { label: 'Step into the darkroom' },
 };
@@ -460,10 +458,10 @@ export const SHELF = {
   books: [
     { title: 'Die with Zero', author: 'Bill Perkins', insight: 'Be intentional with time and energy. Optimize for meaningful experiences, not just accumulating more.' },
     { title: 'The Courage to be Disliked', author: 'Kishimi & Koga', insight: "Separate what you can control from what you can't." },
-    { title: 'Fundamentals of Data Engineering', author: 'Reis & Housley', insight: 'Understand data ecosystems holistically. Think about infrastructure strategically, not just technically.' },
+    { title: 'Fundamentals of Data Engineering', author: 'Reis & Housley', insight: 'See the whole data ecosystem, and plan infrastructure around the business as well as the tech.' },
     { title: 'My Friends', author: 'Fredrik Backman', insight: 'A thoughtful lens on relationships, belonging, and what we owe the people who shape us.' },
     { title: '7 Habits of Highly Effective People', author: 'Stephen Covey', insight: 'Shaped how I work and collaborate, and honestly, just how to be a better person.' },
-    { title: 'Supercommunicators', author: 'Charles Duhigg', insight: "The best conversations aren't about being clever. They're about matching the kind of conversation the other person is trying to have." },
+    { title: 'Supercommunicators', author: 'Charles Duhigg', insight: "The best conversations come from matching the kind of conversation the other person is trying to have." },
     { title: 'The Seven Husbands of Evelyn Hugo', author: 'Taylor Jenkins Reid', insight: 'Currently reading.', now: true },
     { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', insight: 'Currently reading.', now: true },
   ],

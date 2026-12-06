@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { C, F, R } from '../theme';
-import { DARKROOM, SHELF } from '../data';
+import { ABOUT, DARKROOM, SHELF } from '../data';
+import { note } from '../track';
 import { BackLink } from './ui';
 
 /* Three prototypes for the About redesign, at #/proto/a, #/proto/b and #/proto/c.
@@ -31,13 +32,7 @@ const P = Object.fromEntries([...DARKROOM.rolls.flatMap((r) => r.photos), ...DIS
 const BOOK_TONES = [C.sage, '#A88878', '#7B96A6', C.dust, C.matcha, '#9B7D4A', C.red, '#2B4C8C'];
 const BOOKS = SHELF.books.map((b, i) => ({ ...b, id: `book-${i}`, tone: BOOK_TONES[i % BOOK_TONES.length], tags: ['books'] }));
 
-const KEYS = [
-  { id: 'vietnam', label: 'Vietnam', photo: 'home-bbq' },
-  { id: 'mountain', label: 'Mountain', photo: 'teton-barn' },
-  { id: 'books', label: 'Books', photo: 'home-shelf' },
-  { id: 'still', label: 'Stillness', photo: 'idaho-overlook' },
-  { id: 'camera', label: 'Camera', photo: 'quicksnap' },
-];
+const KEYS = ABOUT.keys;
 
 const reduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -138,7 +133,6 @@ const BookCard = ({ b, h }) => {
         <span className="bk-face" style={{ background: b.tone }}>
           <span style={{ fontFamily: F.display, fontSize: h * 0.085, lineHeight: 1.05, color: C.card }}>{b.title}</span>
           <span style={{ fontFamily: F.label, fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(247,248,246,.8)' }}>{b.author}</span>
-          <span className="bk-stub">photo of my copy</span>
         </span>
         <span className="bk-face bk-back">
           <span style={{ fontFamily: F.hand, fontSize: Math.max(15, h * 0.065), lineHeight: 1.3, color: C.ink }}>{b.insight}</span>
@@ -202,7 +196,7 @@ const ROLL_A = ['quicksnap', 'skyline-trail', 'rainier-look', 'rainier-lichen', 
   'home-fried-rice', 'home-tiramisu', 'dish-4', 'film-shoshone', 'bogus-basin', 'canyon-falls', 'pike-flowers', 'quad-tree', 'ivy-hall',
   'chicago-loop', 'anne-frank-memorial', 'film-lodge', 'film-window', 'micron-hike'];
 
-const ProtoA = () => {
+export const KeepsakeRoll = () => {
   const [key, setKey] = useState('camera');
   const [open, setOpen] = useState(null);
   const strip = useRef(null);
@@ -216,6 +210,7 @@ const ProtoA = () => {
 
   const push = (id) => {
     setKey(id);
+    note(`key-${id}`, `${KEYS.find((k) => k.id === id).label} keychain`);
     requestAnimationFrame(() => {
       const el = strip.current?.querySelector(id === 'camera' ? '[data-i="0"]' : `[data-tags~="${id}"]`);
       if (el) strip.current.scrollTo({ left: el.offsetLeft - 24, behavior: reduced() ? 'auto' : 'smooth' });
@@ -225,8 +220,7 @@ const ProtoA = () => {
 
   return (
     <>
-      <Head which="a" title="The rack and one roll." line="Every keychain is a part of me. Push one and the roll finds it." />
-      <div style={{ marginTop: 56 }}><Rack active={key} onPush={push} /></div>
+      <div style={{ marginTop: 'clamp(48px, 7vw, 80px)' }}><Rack active={key} onPush={push} /></div>
       <div style={{ marginTop: 36, position: 'relative' }}>
         <div ref={strip} className="roll" tabIndex={0} aria-label="My roll of film. Use arrow keys or swipe">
           {items.map((it, i) => (
@@ -236,7 +230,7 @@ const ProtoA = () => {
               {it.t === 'breath' && <div style={{ opacity: lit(it) ? 1 : 0.22, transition: 'opacity .5s' }}><Breath h={h} /></div>}
             </div>
           ))}
-          <a href="#/darkroom" className="roll-end" style={{ height: h }}>The whole roll →</a>
+          <a href="#/darkroom" className="roll-end" style={{ height: h }}>{ABOUT.rollEnd} →</a>
         </div>
         <div style={{ marginTop: 14, display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
           <button type="button" className="dr-lb-btn dark" onClick={() => nudge(-1)} aria-label="Scroll roll back">←</button>
@@ -247,6 +241,13 @@ const ProtoA = () => {
     </>
   );
 };
+
+const ProtoA = () => (
+  <>
+    <Head which="a" title={ABOUT.title} line={ABOUT.line} />
+    <KeepsakeRoll />
+  </>
+);
 
 /* ---------- B. Real keychains, each opening in place ---------- */
 const FAN_B = {
