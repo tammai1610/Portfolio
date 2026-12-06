@@ -73,11 +73,10 @@ const Back = ({ p, onClose }) => (
       <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 20 }}>
         {p.photos.map((ph, k) => (
           <figure key={ph.src} style={{
-            margin: 0, width: 'min(190px, 42vw)', background: C.paper, padding: '8px 8px 10px', border: `1.5px solid ${C.ink}`, borderRadius: R.md,
+            margin: 0, width: 'min(190px, 42vw)', background: C.paper, padding: 8, border: `1.5px solid ${C.ink}`, borderRadius: R.md,
             rotate: TILT[(k + 1) % 5], boxShadow: '0 8px 16px rgba(15,32,56,0.14)',
           }}>
             <Photo src={ph.src} alt={ph.caption} style={{ height: 'min(150px, 34vw)', borderRadius: R.sm }} />
-            <figcaption style={{ marginTop: 6, fontFamily: F.hand, fontSize: 16, textAlign: 'center' }}>{ph.caption}</figcaption>
           </figure>
         ))}
       </div>
