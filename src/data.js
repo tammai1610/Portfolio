@@ -219,11 +219,11 @@ export const FEATURED = {
       title: 'Learning a new field before teaching it to an AI',
       dek: 'My summer at Micron: a new industry, a problem nobody had solved yet, and AI tools that didn’t work the first time.',
       period: 'May – Aug 2026',
-      meta: 'Technical Program Manager Intern · Micron Technology · Boise, ID',
+      meta: 'Technical Product Manager Intern · Micron Technology · Boise, ID',
       excerpt: 'I joined a semiconductor PMO where the same acronym can mean two things. Before I could build an AI agent for 18 program managers, I had to learn how they work. Accuracy went from about 48% to about 85%.',
       skills: ['AI product judgment', 'User research', 'Copilot Studio', 'Atlassian Rovo', 'ProChain Fusion API', 'Stakeholder management'],
       body: [
-        { t: 'p', text: 'In summer 2026 I was a Technical Program Manager Intern in the PMO at Micron in Boise. Almost everything was new to me: the industry, the problem and the AI tools. This is how I worked through it.' },
+        { t: 'p', text: 'In summer 2026 I was a Technical Product Manager Intern in the PMO at Micron in Boise. Almost everything was new to me: the industry, the problem and the AI tools. This is how I worked through it.' },
         { t: 'flow', title: 'My summer at Micron', steps: [
           { title: 'Learn the field', when: 'First weeks', note: 'PDT meetings, coffee chats and 10 interviews with program managers.' },
           { title: 'Ship v1', when: 'Midpoint', note: 'It worked, but accuracy was about 48%.' },
@@ -318,7 +318,7 @@ export const EXPERIENCE = {
       links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Clickable prototype', href: 'https://quiescenttest.netlify.app/signin' }],
     },
     {
-      id: 'micron', company: 'Micron Technology', role: 'Technical Program Manager Intern', dates: 'May – Aug 2026',
+      id: 'micron', company: 'Micron Technology', role: 'Technical Product Manager Intern', dates: 'May – Aug 2026',
       photo: '/photos/micron-1.jpeg',
       photos: [{ src: '/photos/micron-2.jpeg', caption: 'Summer 2026' }, { src: '/photos/micron-3.jpeg', caption: 'Good people' }, { src: '/photos/darkroom/micron-hike.jpg', caption: 'Weekend hike' }],
       resp: [
@@ -332,7 +332,7 @@ export const EXPERIENCE = {
     },
     {
       id: 'vsp', company: 'VSP Vision', role: 'Business Intelligence Analyst Intern', dates: 'Jun – Aug 2025',
-      photo: '/photos/vsp-1.jpeg',
+      photo: '/photos/vsp-desk.jpg',
       resp: [
         'Pulled 17K+ financial records from ServiceNow into Excel to flag budget-to-actual variances',
         'Automated expense reconciliation across 40 cost centers and 3 finance systems (incl. Oracle, ServiceNow) with Power Query M and DAX',
