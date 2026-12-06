@@ -331,20 +331,19 @@ const Block = ({ b }) => {
           ))}
         </div>
       );
-    case 'photos':
+    case 'photos': {
+      // a row of prints at one height, each at its own shape, never cropped. Wider than the text column so they stay big
+      const sum = b.items.reduce((t, p) => t + (p.w || 4) / (p.h || 3), 0);
       return (
-        <div style={{ margin: '40px 0', display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'center' }}>
+        <div className="st-photos" style={{ '--w': `min(${Math.round(Math.min(1040, 440 * sum))}px, calc(100vw - 40px))` }}>
           {b.items.map((p, i) => (
-            <figure key={p.src} style={{
-              margin: 0, width: b.items.length > 2 ? 'min(210px, 80vw)' : 'min(300px, 80vw)', background: C.card, padding: '10px 10px 12px', border: `1.5px solid ${C.ink}`, borderRadius: R.md,
-              transform: `rotate(${TILT[i % 3]})`, boxShadow: '0 10px 22px rgba(15,32,56,0.16)',
-            }}>
-              <Photo src={p.src} alt={p.caption} style={{ height: b.items.length > 2 ? 220 : 240, borderRadius: arch(b.items.length > 2 ? '95px' : '140px', R.xs) }} />
-              <figcaption style={{ marginTop: 8, fontFamily: F.hand, fontSize: 18, textAlign: 'center' }}>{p.caption}</figcaption>
+            <figure key={p.src} style={{ flex: `${(p.w || 4) / (p.h || 3)} 1 0`, aspectRatio: `${p.w || 4} / ${p.h || 3}`, '--t': TILT[i % 3] }}>
+              <img src={p.src} alt={p.caption} loading="lazy" decoding="async" />
             </figure>
           ))}
         </div>
       );
+    }
     case 'flow':
       return <Flow b={b} />;
     case 'chips':
@@ -396,7 +395,7 @@ export const StoryPage = ({ id }) => {
       </div>
 
       <div style={{ maxWidth: 900, margin: '32px auto 40px', border: `3px solid ${C.ink}`, borderRadius: arch('min(240px, 40vw)', R.lg), overflow: 'hidden' }}>
-        {s.cover === 'quiescent' ? <QuiescentCover height="clamp(220px, 34vw, 380px)" /> : <Photo src={s.cover} alt="" style={{ height: 'clamp(240px, 40vw, 460px)' }} />}
+        {s.cover === 'quiescent' ? <QuiescentCover height="clamp(220px, 34vw, 380px)" /> : <Photo src={s.cover} alt="" pos={s.coverPos} style={{ height: 'clamp(240px, 40vw, 460px)' }} />}
       </div>
 
       <div style={{ maxWidth: COL, margin: '0 auto' }}>
@@ -455,3 +454,16 @@ export const StoryPage = ({ id }) => {
     </article>
   );
 };
+
+export const STORY_CSS = `
+.st-photos { width: var(--w); position: relative; left: 50%; translate: -50% 0; margin: 44px 0; display: flex; gap: clamp(12px, 1.6vw, 20px); align-items: flex-start; }
+.st-photos figure { margin: 0; min-width: 0; background: ${C.card}; padding: 8px; border: 1.5px solid ${C.ink}; border-radius: ${R.sm}px; box-sizing: content-box;
+  rotate: var(--t); box-shadow: 0 10px 22px rgba(15,32,56,.16); transition: rotate .3s, translate .3s; }
+.st-photos figure:hover { rotate: 0deg; translate: 0 -4px; }
+.st-photos img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; }
+@media (max-width: 640px) {
+  .st-photos { flex-direction: column; align-items: stretch; gap: 22px; }
+  .st-photos figure { flex: none !important; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .st-photos figure { transition: none; } }
+`;

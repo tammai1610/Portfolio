@@ -38,7 +38,7 @@ const ReadButton = ({ id, title }) => (
 
 const Cover = ({ s, height }) => (s.cover === 'quiescent'
   ? <QuiescentCover height={height} />
-  : <Photo src={s.cover} alt="" style={{ height }} />);
+  : <Photo src={s.cover} alt="" pos={s.coverPos} style={{ height }} />);
 
 /* The star: one arched frame, the brightest light */
 const Spotlight = ({ s }) => (
