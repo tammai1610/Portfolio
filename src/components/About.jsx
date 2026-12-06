@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { C, F, R, arch } from '../theme';
-import { ABOUT as A } from '../data';
+import { ABOUT as A, DARKROOM } from '../data';
 import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink, Scallop } from './ui';
 import { note, useLinger } from '../track';
 
@@ -145,8 +145,34 @@ const Charm = ({ c, i, active, onPush }) => {
   );
 };
 
-/* What a charm says once it settles: a line, a photo, or a paper note */
+/* The Camera charm opens a little darkroom: a fan of prints that spreads when you reach for it */
+const DarkroomTeaser = ({ c }) => {
+  const picks = DARKROOM.teaser.picks;
+  const mid = (picks.length - 1) / 2;
+  return (
+    <a href="#/darkroom" className="dr-teaser" aria-label={`${DARKROOM.teaser.cta}: ${c.text}`}>
+      <span aria-hidden="true" className="dr-safelight" />
+      <span className="dr-fan" aria-hidden="true">
+        {picks.map((src, i) => (
+          <span key={src} className="dr-fan-print" style={{ '--o': i - mid, '--d': `${i * 140}ms`, zIndex: 10 - Math.abs(Math.round(i - mid)) }}>
+            <img src={src} alt="" />
+          </span>
+        ))}
+      </span>
+      <span className="dr-teaser-text">
+        <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.red }}>THE DARKROOM</span>
+        <span style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(24px, 3vw, 32px)', lineHeight: 1.2, color: C.paper }}>{c.text}</span>
+        <span className="dr-teaser-cta">{DARKROOM.teaser.cta}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+        </span>
+      </span>
+    </a>
+  );
+};
+
+/* What a charm says once it settles: a line, a photo, a paper note, or the darkroom */
 const Story = ({ c }) => {
+  if (c.kind === 'darkroom') return <DarkroomTeaser c={c} />;
   if (c.kind === 'photo') {
     return (
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '24px 40px' }}>

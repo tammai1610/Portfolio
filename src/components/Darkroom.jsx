@@ -33,7 +33,7 @@ const Frame = ({ p, k, mobileCol, onOpen }) => {
       '--col': `${col} / span ${span}`, '--mcol': mobileCol, '--mt': push,
     }}>
       <button type="button" className={`dr-print${p.film ? ' film' : ''}`} onClick={() => onOpen(i)}
-        aria-label={`Open photo ${i + 1} of ${ALL.length}: ${p.caption}, ${p.place}`}
+        aria-label={`Open photo: ${p.caption}, ${p.place}`}
         style={{ transform: `rotate(${p.film ? [-1.2, 0.9, -0.6, 1.1][k % 4] : 0}deg)` }}>
         <span className="dr-img" style={{ aspectRatio: `${p.w} / ${p.h}`, background: p.tone, borderRadius: p.film ? 2 : R.xs }}>
           <img src={p.src} alt={`${p.caption}, ${p.place}`} loading="lazy" decoding="async" width={p.w} height={p.h} />
@@ -66,7 +66,7 @@ const Roll = ({ r, onOpen }) => {
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '12px 40px' }}>
         <span aria-hidden="true" className="dr-num">{r.n}</span>
         <div style={{ flex: '1 1 320px', maxWidth: 620, paddingBottom: 'clamp(6px, 1.4vw, 18px)' }}>
-          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.red }}>ROLL {r.n} · {r.photos.length} FRAMES</span>
+          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.red }}>ROLL {r.n}</span>
           <h3 id={`roll-${r.id}`} style={{ margin: '8px 0 0', fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(34px, 4.6vw, 56px)', lineHeight: 1, color: C.paper }}>{r.title}</h3>
           <p style={{ margin: '14px 0 0', fontFamily: F.body, fontSize: 19, lineHeight: 1.55, color: C.glass }}>{r.note}</p>
         </div>
@@ -133,7 +133,7 @@ const Lightbox = ({ at, setAt, close }) => {
       onPointerDown={(e) => { start.current = e.clientX; }}
       onPointerUp={(e) => { if (start.current == null) return; const dx = e.clientX - start.current; start.current = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); }}>
       <div className="dr-lb-top">
-        <span style={{ fontFamily: F.mono, fontSize: 13, color: C.dust }}>{pad(at + 1)} / {pad(ALL.length)} · {p.roll}</span>
+        <span style={{ fontFamily: F.mono, fontSize: 13, color: C.dust }}>{p.roll}</span>
         <button ref={closeBtn} type="button" className="dr-lb-btn" onClick={close} aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
@@ -243,6 +243,28 @@ export const DARKROOM_CSS = `
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
 .dr-lb-btn:hover { background: ${C.gold}; color: ${C.ink}; border-color: ${C.gold}; }
 
+/* teaser on the keychain rack (About): a fan of prints that spreads on hover */
+.dr-teaser { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 56px;
+  max-width: 1040px; margin: 0 auto; padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 56px); border-radius: ${R.lg}px; border: 2px solid ${C.ink};
+  background: ${C.film}; color: ${C.paper}; text-decoration: none; box-shadow: 8px 8px 0 ${C.red}; transition: box-shadow .3s, translate .3s; }
+.dr-teaser:hover, .dr-teaser:focus-visible { translate: -2px -2px; box-shadow: 12px 12px 0 ${C.red}; }
+.dr-fan { position: relative; flex: 1 1 380px; max-width: 520px; height: clamp(200px, 26vw, 260px); }
+.dr-fan-print { --w: clamp(96px, 12vw, 150px); position: absolute; left: 50%; top: 50%; width: var(--w); aspect-ratio: 4 / 5; margin: calc(var(--w) * -0.625) 0 0 calc(var(--w) / -2);
+  padding: 6px 6px 18px; background: ${C.card}; border-radius: 4px; box-shadow: 0 14px 30px rgba(0,0,0,.5);
+  transform: translateX(calc(var(--o) * var(--w) * .32)) translateY(calc(var(--o) * var(--o) * 5px)) rotate(calc(var(--o) * 7deg));
+  transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.dr-fan-print img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px; animation: drDevelop 2.2s ease var(--d) both; }
+@media (hover: hover) {
+  .dr-teaser:hover .dr-fan-print, .dr-teaser:focus-visible .dr-fan-print {
+    transform: translateX(calc(var(--o) * var(--w) * .72)) translateY(calc(var(--o) * var(--o) * 8px - 10px)) rotate(calc(var(--o) * 4deg)); }
+}
+.dr-teaser-text { position: relative; flex: 0 1 300px; display: flex; flex-direction: column; gap: 14px; }
+.dr-teaser-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px;
+  background: ${C.gold}; color: ${C.ink}; border: 1.5px solid ${C.ink}; font-family: ${F.label}; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.dr-teaser-cta svg { transition: translate .25s; }
+.dr-teaser:hover .dr-teaser-cta svg { translate: 4px 0; }
+@keyframes drDevelop { from { filter: brightness(.15) sepia(1) saturate(3) hue-rotate(-28deg); opacity: .5; } to { filter: none; opacity: 1; } }
+
 @media (max-width: 760px) {
   .dr-grid { grid-template-columns: repeat(6, 1fr); row-gap: 48px; }
   .dr-item { grid-column: var(--mcol); margin-top: 0; }
@@ -250,6 +272,7 @@ export const DARKROOM_CSS = `
 }
 @media (prefers-reduced-motion: reduce) {
   .dr-img img { filter: none; opacity: 1; scale: 1; transition: none; }
-  .dr-print, .dr-item { transition: none; }
+  .dr-print, .dr-item, .dr-fan-print { transition: none; }
+  .dr-fan-print img { animation: none; }
 }
 `;

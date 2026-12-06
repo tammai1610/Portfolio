@@ -439,9 +439,8 @@ export const ABOUT = {
       photos: [{ src: '/photos/rainier-1.jpeg', caption: 'Mt. Rainier' }, { src: '/photos/grandteton.jpeg', caption: 'Grand Teton' }] },
     { id: 'book', label: 'Book', kind: 'note', noteTitle: 'From the reading corner',
       text: 'The book that shaped how I work: 7 Habits of Highly Effective People. On my nightstand now: The Seven Husbands of Evelyn Hugo and Thinking, Fast and Slow.' },
-    { id: 'camera', label: 'Camera', kind: 'photo',
-      text: "Sizzling, chopping, tasting. I found my peace in cooking and baking, and when I'm full, I'm ready to share the love.",
-      photos: [{ src: '/photos/dish-5.jpeg', caption: 'Tiramisu' }, { src: '/photos/dish-4.jpeg', caption: 'Chocolate chip cookies' }, { src: '/photos/dish-3.jpeg', caption: 'Grilled pork vermicelli' }] },
+    { id: 'camera', label: 'Camera', kind: 'darkroom',
+      text: 'Places I wanted to keep.' },
     { id: 'meditation', label: 'Meditation', kind: 'note', noteTitle: 'A quiet note',
       text: 'A few minutes of stillness each day. It keeps me calm enough to listen well, and that makes me better at everything else.' },
   ],
@@ -503,13 +502,18 @@ export const SAYHI = {
 export const DARKROOM = {
   label: 'The darkroom',
   title: 'The darkroom.',
-  intro: "Nineteen frames I didn't want to leave in my camera roll. Some on a disposable, most on my phone, all of them somewhere I wanted to remember.",
-  hint: 'Tap any frame to see it big.',
+  intro: 'Places I wanted to keep.',
+  hint: 'Tap a photo to open it.',
+  // the teaser that opens from the Camera charm on the keychain rack: one photo from each roll
+  teaser: {
+    cta: 'Step into the darkroom',
+    picks: ['/photos/darkroom/film-shoshone.jpg', '/photos/darkroom/rainier-look.jpg', '/photos/darkroom/idaho-dock.jpg', '/photos/darkroom/pike-flowers.jpg', '/photos/darkroom/home-tiramisu.jpg'],
+  },
   back: 'Back to the rack',
   rolls: [
     {
       id: 'disposable', n: '01', title: 'On a disposable',
-      note: 'One Fujifilm QuickSnap, 27 exposures, no screen to check. Idaho to Yellowstone to the Tetons to Montana, and I only saw these when the roll came back.',
+      note: 'Shot on a Fujifilm QuickSnap.',
       photos: [
         { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'The camera that came along', place: 'Home', at: [1, 4, 0] },
         { src: '/photos/darkroom/film-shoshone.jpg', w: 1600, h: 1081, tone: '#515148', caption: 'Shoshone Falls', place: 'Twin Falls, Idaho', film: true, at: [6, 7, 90] },
@@ -521,7 +525,7 @@ export const DARKROOM = {
     },
     {
       id: 'mountain', n: '02', title: 'The mountain',
-      note: 'Rainier, from the trail up to the last light. I kept turning around to look at it.',
+      note: 'Mt. Rainier, trail to sunset.',
       photos: [
         { src: '/photos/darkroom/skyline-trail.jpg', w: 1066, h: 1600, tone: '#626C72', caption: 'Skyline Trail', place: 'Mt. Rainier', at: [1, 4, 0] },
         { src: '/photos/darkroom/rainier-look.jpg', w: 1216, h: 1600, tone: '#4B514E', caption: 'Looking up', place: 'Paradise meadows', at: [6, 5, 120] },
@@ -531,7 +535,7 @@ export const DARKROOM = {
     },
     {
       id: 'water', n: '03', title: 'Summer water',
-      note: 'Hot days, cold water, and everyone sitting on the edge of something.',
+      note: 'Hot days, cold water.',
       photos: [
         { src: '/photos/darkroom/idaho-dock.jpg', w: 1200, h: 1600, tone: '#526277', caption: 'Dock day', place: 'Idaho', at: [1, 5, 0] },
         { src: '/photos/darkroom/canyon-falls.jpg', w: 1125, h: 1500, tone: '#666767', caption: 'Falls in the canyon', place: 'Idaho', at: [7, 3, 220] },
@@ -540,7 +544,7 @@ export const DARKROOM = {
     },
     {
       id: 'seattle', n: '04', title: 'Seattle, in between',
-      note: 'Flowers, brick, and late afternoon light through old trees.',
+      note: 'Flowers, brick, and old trees.',
       photos: [
         { src: '/photos/darkroom/pike-flowers.jpg', w: 1066, h: 1600, tone: '#655955', caption: 'Choosing flowers', place: 'Pike Place Market', at: [2, 4, 90] },
         { src: '/photos/darkroom/quad-tree.jpg', w: 1125, h: 1500, tone: '#453B25', caption: 'Golden hour under the tree', place: 'University of Washington (?)', at: [6, 3, 0] },
@@ -549,7 +553,7 @@ export const DARKROOM = {
     },
     {
       id: 'home', n: '05', title: 'Slow days at home',
-      note: 'A shelf of classics in afternoon sun, and the food that tastes like home.',
+      note: 'Books and food that taste like home.',
       photos: [
         { src: '/photos/darkroom/home-shelf.jpg', w: 1200, h: 1600, tone: '#494038', caption: 'The classics shelf', place: 'A Tampa bookstore', at: [2, 3, 0] },
         { src: '/photos/darkroom/home-meal.jpg', w: 1200, h: 1600, tone: '#7E706C', caption: 'Thịt luộc and canh chua', place: 'Home', at: [6, 4, 160] },
