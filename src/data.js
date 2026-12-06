@@ -447,6 +447,8 @@ export const ABOUT = {
     { id: 'camera', label: 'Camera', photo: 'quicksnap' },
   ],
   rollEnd: 'The whole roll',
+  books: 'On the nightstand',
+  bookHint: 'Open a book for my note.',
   lab: { label: 'Visit the lab' },
   darkroom: { label: 'Step into the darkroom' },
 };
@@ -456,14 +458,14 @@ export const SHELF = {
   label: 'The lab',
   title: 'Bookshelf.',
   books: [
-    { title: 'Die with Zero', author: 'Bill Perkins', insight: 'Be intentional with time and energy. Optimize for meaningful experiences, not just accumulating more.' },
-    { title: 'The Courage to be Disliked', author: 'Kishimi & Koga', insight: "Separate what you can control from what you can't." },
-    { title: 'Fundamentals of Data Engineering', author: 'Reis & Housley', insight: 'See the whole data ecosystem, and plan infrastructure around the business as well as the tech.' },
-    { title: 'My Friends', author: 'Fredrik Backman', insight: 'A thoughtful lens on relationships, belonging, and what we owe the people who shape us.' },
-    { title: '7 Habits of Highly Effective People', author: 'Stephen Covey', insight: 'Shaped how I work and collaborate, and honestly, just how to be a better person.' },
-    { title: 'Supercommunicators', author: 'Charles Duhigg', insight: "The best conversations come from matching the kind of conversation the other person is trying to have." },
-    { title: 'The Seven Husbands of Evelyn Hugo', author: 'Taylor Jenkins Reid', insight: 'Currently reading.', now: true },
-    { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', insight: 'Currently reading.', now: true },
+    { title: 'Die with Zero', cover: 10433791, viz: 'zero', author: 'Bill Perkins', insight: 'Be intentional with time and energy. Optimize for meaningful experiences, not just accumulating more.' },
+    { title: 'The Courage to be Disliked', cover: 15179268, viz: 'tasks', author: 'Kishimi & Koga', insight: "Separate what you can control from what you can't." },
+    { title: 'Fundamentals of Data Engineering', cover: 14831765, viz: 'lifecycle', author: 'Reis & Housley', insight: 'See the whole data ecosystem, and plan infrastructure around the business as well as the tech.' },
+    { title: 'My Friends', cover: 15255151, viz: 'friends', author: 'Fredrik Backman', insight: 'A thoughtful lens on relationships, belonging, and what we owe the people who shape us.' },
+    { title: '7 Habits of Highly Effective People', cover: 10079937, viz: 'circles', author: 'Stephen Covey', insight: 'Shaped how I work and collaborate, and honestly, just how to be a better person.' },
+    { title: 'Supercommunicators', cover: 14591638, viz: 'conversations', author: 'Charles Duhigg', insight: "The best conversations come from matching the kind of conversation the other person is trying to have." },
+    { title: 'The Seven Husbands of Evelyn Hugo', cover: 8354226, viz: 'reading', author: 'Taylor Jenkins Reid', insight: 'Currently reading.', now: true },
+    { title: 'Thinking, Fast and Slow', cover: 13290711, viz: 'systems', author: 'Daniel Kahneman', insight: 'Currently reading.', now: true },
   ],
   panelLabel: 'TAKEAWAY',
   homemade: {
@@ -509,7 +511,7 @@ export const DARKROOM = {
   title: 'The darkroom.',
   intro: 'Me, off the clock.',
   hint: 'Tap a photo to open it.',
-  back: 'Back to the rack',
+  back: 'Back to the shop',
   open: 'Open the roll',
   // the card the Camera charm opens: one print from each roll
   teaser: {

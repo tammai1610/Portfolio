@@ -30,7 +30,7 @@ const P = Object.fromEntries([...DARKROOM.rolls.flatMap((r) => r.photos), ...DIS
   .map((p) => [name(p.src), { ...p, id: name(p.src), tags: TAGS[name(p.src)] || [] }]));
 
 const BOOK_TONES = [C.sage, '#A88878', '#7B96A6', C.dust, C.matcha, '#9B7D4A', C.red, '#2B4C8C'];
-const BOOKS = SHELF.books.map((b, i) => ({ ...b, id: `book-${i}`, tone: BOOK_TONES[i % BOOK_TONES.length], tags: ['books'] }));
+export const BOOKS = SHELF.books.map((b, i) => ({ ...b, id: `book-${i}`, tone: BOOK_TONES[i % BOOK_TONES.length], tags: ['books'] }));
 
 const KEYS = ABOUT.keys;
 
@@ -128,14 +128,14 @@ const Rack = ({ active, onPush, wind, tap = {} }) => (
 );
 
 /* a book frame: a cover that flips to my one line */
-const BookCard = ({ b, h }) => {
+export const BookCard = ({ b, h }) => {
   const [flip, setFlip] = useState(false);
   return (
     <button type="button" className={`bk${flip ? ' on' : ''}`} onClick={() => setFlip((x) => !x)} aria-pressed={flip}
       aria-label={`${b.title} by ${b.author}. ${flip ? 'Show cover' : 'Read my note'}`} style={{ height: h, width: h * 0.66 }}>
       <span className="bk-in">
         <span className="bk-face" style={{ background: b.tone }}>
-          <span style={{ fontFamily: F.display, fontSize: h * 0.085, lineHeight: 1.05, color: C.card }}>{b.title}</span>
+          <span style={{ fontFamily: F.display, fontSize: Math.min(h * 0.085, (h * 0.66 - 28) / (Math.max(...b.title.split(' ').map((w) => w.length)) * 0.56)), lineHeight: 1.05, color: C.card }}>{b.title}</span>
           <span style={{ fontFamily: F.label, fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(247,248,246,.8)' }}>{b.author}</span>
         </span>
         <span className="bk-face bk-back">
