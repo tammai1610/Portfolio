@@ -10,10 +10,12 @@ import { About } from './components/About';
 import { SayHi } from './components/SayHi';
 import { StoryPage } from './components/StoryPage';
 import { Bookshelf } from './components/Bookshelf';
+import { Darkroom, DARKROOM_CSS } from './components/Darkroom';
+import { Prototypes, PROTO_CSS } from './components/Prototypes';
 import { FloatingResume } from './components/FloatingResume';
 import { MusicPlayer } from './components/MusicPlayer';
 
-/* Tiny hash router: "#/story/quiescent" and "#/lab" are pages, any other "#id" is a spot on the home page */
+/* Tiny hash router: "#/story/quiescent", "#/lab" and "#/darkroom" are pages, any other "#id" is a spot on the home page */
 const useHash = () => {
   const [hash, setHash] = useState(() => window.location.hash);
   useEffect(() => {
@@ -53,11 +55,13 @@ const Portfolio = () => {
   let body = <Home />;
   if (page === 'story') body = <main><StoryPage id={route[1]} /></main>;
   if (page === 'lab') body = <main><Bookshelf /></main>;
+  if (page === 'darkroom') body = <main><Darkroom roll={route[1]} /></main>;
+  if (page === 'proto') body = <main><Prototypes which={route[1]} /></main>;
 
   return (
     <div style={{ minHeight: '100vh', background: C.paper, color: C.ink, fontFamily: F.body, fontSize: 18, overflowX: 'clip' }}>
       <link rel="stylesheet" href={FONTS_URL} />
-      <style>{GLOBAL_CSS + KEEPSAKES_CSS + HERO_CSS}</style>
+      <style>{GLOBAL_CSS + KEEPSAKES_CSS + HERO_CSS + DARKROOM_CSS + PROTO_CSS}</style>
 
       <TopBar />
       {body}

@@ -51,7 +51,7 @@ export const KEEPSAKES = {
   paragraphs: [
     "Hi, I'm Tam. Welcome to my keepsakes!",
     'My story started in **Vietnam** and carried me to **Florida**. Looking back, my years in the US have been a blast. They helped me **grow**, both as a person and as a professional.',
-    "I love building **products**, and the **people** I build them with. My work lives where three things meet. **Program management** keeps the team moving. **Product management** decides what's worth building. **Data** tells us if it worked.",
+    "I love building **products**, and the **people** I build them with. I work across **program management**, which keeps the team moving, **product management**, which decides what's worth building, and **data**, which tells us if it worked.",
     'Take a look around, and come back to visit again.',
   ],
 };
@@ -84,7 +84,7 @@ export const FEATURED = {
           'Leading the Chrome Web Store submission and a beta of 30 to 50 external testers',
         ] },
         { t: 'h', text: 'Where it started' },
-        { t: 'p', text: 'Quiescent started with my own reading habit. I have always believed reading is one of the most effective ways to see the world through a wider lens, and to see myself through a smaller one. Yet the more I read, the less of it seemed to stay with me, because every new article quietly pushed the earlier ones out. That gap became the starting point for a product, and instead of starting with a solution, I started with readers.' },
+        { t: 'p', text: 'Quiescent started with my own reading habit. I have always believed reading is one of the most effective ways to see the world through a wider lens, and to see myself through a smaller one. Yet the more I read, the less of it seemed to stay with me, because every new article pushed the earlier ones out. That gap became the starting point for a product, and before picking a solution, I went to talk to readers.' },
         { t: 'chips', title: 'The path the product took', steps: ['Listening', 'Vision', 'Scoping', 'Pricing AI', 'Specs', 'Unblocking delivery', 'Launch'], hi: 6 },
         { t: 'h', text: 'Listening and synthesizing' },
         { t: 'p', text: 'My first job was to find out whether the problem I felt was one other readers shared.' },
@@ -100,7 +100,7 @@ export const FEATURED = {
         { t: 'p', text: 'The vision also became our filter for decisions. When a feature idea came up, the question was whether it kept the experience quiet and focused. It guided design too: a reading view with text only, no ads or clutter, and highlights and notes kept close to the content, so the product looks and feels like that study room.' },
         { t: 'h', text: 'Scoping the MVP' },
         { t: 'p', text: 'With a clear job to be done, the hardest decisions were about what not to build.' },
-        { t: 'p', text: 'The initial backlog held 18 features. I built a scoring framework that rated each one against our core loop: save, read, return. Features that did not strengthen the loop were deprioritized, bringing the MVP down to six. I then wrote PRDs for 19 user stories with acceptance criteria, and set a 95% save success rate as the key quality metric, since every downstream experience depends on that one action.' },
+        { t: 'p', text: 'The initial backlog held 18 features. I built a scoring framework that rated each one against our core loop: save, read, return. Features that did not strengthen the loop were deprioritized, bringing the MVP down to six. I then wrote PRDs for 19 user stories with acceptance criteria, and set a 95% save success rate as the main quality metric, since every downstream experience depends on that one action.' },
         { t: 'chips', title: 'The core loop every feature was scored against', steps: ['Save', 'Read', 'Return'], loop: 'Repeat' },
         { t: 'stats', items: [{ n: '18 → 6', l: 'features in the MVP' }, { n: '19', l: 'user stories in the PRDs' }, { n: '95%', l: 'save success target' }] },
         { t: 'p', text: 'Debates that once came down to opinion became shared decisions backed by a score, and the team ended up with an MVP it could actually ship.' },
@@ -110,8 +110,8 @@ export const FEATURED = {
         { t: 'p', text: 'With those numbers on the table, the team greenlit the feature with a daily usage cap and API key security guardrails, and I learned to treat every AI feature as a cost decision as much as a product one. So the team knew exactly what we were committing to, I also laid out an integration plan for testing the AI safely and at low cost before any real rollout.' },
         { t: 'h', text: 'Turning business needs into buildable specs' },
         { t: 'p', text: 'This is where my core job started in earnest: translating what the business needs into specs engineers can build, estimate, and test.' },
-        { t: 'p', text: 'My spec went to v2 after engineering surfaced feasibility constraints on the extension, and the trade-off conversation made it stronger. Writing the manual upload PRD and the extension accounts spec forced me to define edge cases up front: failed saves, signed-out sessions, and data the extension should never access. Manifest V3 and permission scopes became design inputs, not obstacles.' },
-        { t: 'p', text: 'Keeping PRDs current was its own lesson. My co-PM and I updated the PRDs after every meeting decision in Google Docs, which made it hard to see what changed and why. I proposed moving them to a GitHub wiki so every change is versioned and each person can edit their own section. That shift made me see a PRD for what it really is: a living record of decisions that deserves version control, just like code.' },
+        { t: 'p', text: 'My spec went to v2 after engineering surfaced feasibility constraints on the extension, and the trade-off conversation made it stronger. Writing the manual upload PRD and the extension accounts spec forced me to define edge cases up front: failed saves, signed-out sessions, and data the extension should never access. I treated Manifest V3 and permission scopes as design inputs from the first draft.' },
+        { t: 'p', text: 'Keeping PRDs current was its own lesson. My co-PM and I updated the PRDs after every meeting decision in Google Docs, which made it hard to see what changed and why. I proposed moving them to a GitHub wiki so every change is versioned and each person can edit their own section. Since then I treat a PRD as a record of decisions that needs version control, just like code.' },
         { t: 'h', text: 'Unblocking engineering delivery' },
         { t: 'p', text: 'As the MVP approached, the bottleneck shifted from scope to execution. One pull request had been open for three weeks, a foundational ticket was blocking most downstream work, and status lived in Slack instead of on the board. I tackled it on four fronts.' },
         { t: 'h3', text: 'Mapping the workflow' },
@@ -129,11 +129,11 @@ export const FEATURED = {
         { t: 'h', text: 'Launch readiness' },
         { t: 'p', text: 'The final stretch is about getting Quiescent into readers’ hands safely.' },
         { t: 'p', text: 'I am leading the Chrome Web Store submission, covering Manifest V3 compliance, least-privilege permissions, a privacy policy, and a consent flow. The invite for a beta cohort of 30 to 50 external testers is ready for our December 6 MVP. PDF upload is slotted for the post-launch roadmap.' },
-        { t: 'p', text: 'Our North Star is not installs. It is retention: whether readers come back to what they saved.' },
+        { t: 'p', text: 'Our North Star is retention: whether readers come back to what they saved.' },
         { t: 'embed', src: 'https://quiescenttest.netlify.app/signin', label: 'quiescenttest.netlify.app' },
         { t: 'h', text: 'What I learned' },
         { t: 'p', text: 'Three months ago, TPM was a title I was still growing into. Now I know what sits under it: building the roadmap one step at a time, making decisions with data, working across functions to hit the deadlines we agreed on, spotting blockers early and resolving them quickly, and staying close to what customers need most.' },
-        { t: 'p', text: 'None of it was easy, but none of it was out of reach. The skill I value most is adapting when things change: I killed the streak, took the spec to v2, and rebuilt how the team ships.' },
+        { t: 'p', text: 'None of it was easy. The skill I value most is adapting when things change: I killed the streak, took the spec to v2, and rebuilt how the team ships.' },
         { t: 'p', text: 'If your team is building something people should come back to, I’d love to talk: tammaingocphuong@gmail.com.' },
       ],
       links: [
@@ -144,7 +144,7 @@ export const FEATURED = {
       ],
     },
     {
-      id: 'gdg', kicker: 'Leadership', cover: '/photos/devfest-photo-1.jpg',
+      id: 'gdg', kicker: 'Leadership', cover: '/photos/darkroom/hackusf-stage.jpg',
       title: '350 people, 50 volunteers, one weekend',
       dek: 'How I led HackUSF 2026 for Google Developer Group on Campus at USF.',
       period: 'Jan 2025 – Apr 2026',
@@ -177,9 +177,10 @@ export const FEATURED = {
           caption: 'All five teams sit at the same level. Each one keeps its own work running through the event.' },
         { t: 'p', text: 'Then I stepped back. Everyone owned their own tasks. I gave feedback and jumped in when they got stuck, and I accepted that there would be mistakes.' },
         { t: 'quote', text: 'This is a safe place to make mistakes, because we joined the club to learn.', by: 'What I told the team' },
+        { t: 'photos', items: [{ src: '/photos/darkroom/gdg-meeting.jpg', caption: 'The team' }] },
         { t: 'h', text: 'DevFest as a dress rehearsal' },
         { t: 'p', text: 'I framed DevFest 2025 as practice for HackUSF. Members paired up into small teams, and each pair owned one area: volunteer shifts, marketing, finance or speakers. Finding speakers was practice for finding judges later. Two months out, another club booked the same weekend, so we moved the date and kept 6 of 7 speakers. DevFest drew 230 participants, 62% more than the year before. Those numbers went straight into our HackUSF sponsor pitch.' },
-        { t: 'photos', items: [{ src: '/photos/devfest-photo-1.jpg', caption: 'DevFest 2025' }, { src: '/photos/devfest-photo-2.jpg', caption: 'The team' }] },
+        { t: 'photos', items: [{ src: '/photos/darkroom/devfest-team.jpg', caption: 'DevFest 2025' }, { src: '/photos/darkroom/devfest-duo.jpg', caption: 'Peace signs' }, { src: '/photos/darkroom/devfest-laptop.jpg', caption: 'Running the day' }, { src: '/photos/darkroom/devfest-crew.jpg', caption: 'The crew' }] },
         { t: 'h', text: 'Finding sponsors' },
         { t: 'p', text: 'For the first 1 to 2 months, we emailed a long list of companies across the US. Fewer than 1 in 100 said yes, so we kept changing the plan. We met people at local tech events, focused on Tampa companies and past hackathon sponsors, and rewrote our emails with tailored subject lines and fewer links so they would get past spam filters.' },
         { t: 'p', text: 'Every company went through the same workflow: outreach, meeting prep, the meeting, follow-up and payment. Team members wrote a research doc for each company they met, more than a dozen in total, including Dell, Jabil and Southwest Airlines. 7 of our 8 team members had at least one meeting with a real sponsor. Not every meeting became a partnership, but each one taught them how to pitch.' },
@@ -202,7 +203,9 @@ export const FEATURED = {
         { t: 'p', text: 'Volunteers were what I most wanted to get right. We held two in-person run-throughs of the whole event, Saturday to Sunday, plus a separate session for anyone who missed them. Every role had a cheat sheet, badges were color-coded by role, and each session had a community team member leading the volunteers.' },
         { t: 'p', text: 'We trained 50 volunteers for 350 people, including 290 hackers. Year over year, hackers grew from 223 to 290, registrations from 446 to 586 and project submissions from 50 to 85. In its second year, HackUSF became USF’s largest hackathon.' },
         { t: 'stats', items: [{ n: '223 → 290', l: 'hackers' }, { n: '446 → 586', l: 'registrations' }, { n: '50 → 85', l: 'project submissions' }] },
+        { t: 'photos', items: [{ src: '/photos/darkroom/hackusf-opening.jpg', caption: 'Opening ceremony' }, { src: '/photos/darkroom/hackusf-stage.jpg', caption: 'On the mic' }, { src: '/photos/darkroom/hackusf-backdrop.jpg', caption: 'Organizers' }] },
         { t: 'p', text: 'My favorite part was the people. At the closing ceremony, we put up a slide thanking everyone who worked on HackUSF, and the whole room applauded. I was on stage when that slide came up, and I got emotional. I also remember the small things, like the cookies and treats we bought for our members.' },
+        { t: 'photos', items: [{ src: '/photos/darkroom/hackusf-thanks.jpg', caption: 'Closing ceremony' }, { src: '/photos/darkroom/hackusf-prizes.jpg', caption: 'HackUSF 2026' }] },
         { t: 'h', text: 'What I learned' },
         { t: 'p', text: 'Giving people ownership means accepting some mistakes. I would make that trade again, because by the end, my team didn’t need me in the room.' },
       ],
@@ -278,10 +281,10 @@ export const FEATURED = {
           { job: 'Module priorities', tool: 'Macro + API', why: 'Same task every month. One API call per module, with a dry run first.' },
         ] },
         { t: 'stats', items: [{ n: '18', l: 'program managers on the agent' }, { n: '24', l: 'programs in the monthly pipeline' }, { n: '~2 hrs', l: 'saved a month on scheduling' }] },
-        { t: 'photos', items: [{ src: '/photos/micron-1.jpeg', caption: 'Micron, Boise' }, { src: '/photos/micron-2.jpeg', caption: 'Summer 2026' }, { src: '/photos/micron-3.jpeg', caption: 'Good people' }] },
+        { t: 'photos', items: [{ src: '/photos/micron-1.jpeg', caption: 'Micron, Boise' }, { src: '/photos/micron-2.jpeg', caption: 'Summer 2026' }, { src: '/photos/micron-3.jpeg', caption: 'Good people' }, { src: '/photos/darkroom/micron-hike.jpg', caption: 'Weekend hike' }] },
         { t: 'h', text: 'What changed in me' },
         { t: 'p', text: 'AI changes fast. New tools came out almost every week, so what I built in June might not be the best answer for the team by September. That doesn’t make it useless. Each project was an experiment, so I gave it my best and wrote down what worked and what didn’t with each tool: Copilot, Copilot Studio and Rovo. The next person can start from those notes instead of from zero.' },
-        { t: 'p', text: 'The summer also pulled me toward product. In one coffee chat, a product manager told me the part he likes best is the “why” behind building a product. In PDT meetings, I watched program managers share weekly customer updates and make decisions with clear trade-offs and a backup plan. And in my own work, the part I cared about most wasn’t the build. It was sitting with 10 program managers, deciding what to build and what to cut.' },
+        { t: 'p', text: 'The summer also pulled me toward product. In one coffee chat, a product manager told me the part he likes best is the “why” behind building a product. In PDT meetings, I watched program managers share weekly customer updates and make decisions with clear trade-offs and a backup plan. And in my own work, what I cared about most was sitting with 10 program managers, deciding what to build and what to cut.' },
         { t: 'p', text: 'Three months went fast. I didn’t make the uncertainty go away, but I learned to work through it with AI: learn the users first, measure against something real, pick the smallest tool that does the job and leave good notes behind.' },
         { t: 'quote', text: 'She did a great job of balancing the technical details while keeping the broader objectives and priorities in mind. Her resourcefulness, tenacity and dedication are commendable.', by: 'Jyotika Roychowdhury, Staff Program Manager, PMO' },
       ],
@@ -317,6 +320,7 @@ export const EXPERIENCE = {
     {
       id: 'micron', company: 'Micron Technology', role: 'Technical Program Manager Intern', dates: 'May – Aug 2026',
       photo: '/photos/micron-1.jpeg',
+      photos: [{ src: '/photos/micron-2.jpeg', caption: 'Summer 2026' }, { src: '/photos/micron-3.jpeg', caption: 'Good people' }, { src: '/photos/darkroom/micron-hike.jpg', caption: 'Weekend hike' }],
       resp: [
         'Scoped an AI meeting-minutes agent for 18 program managers across 5 memory technologies from 10 user interviews',
         'Killed the v1 RAG agent and rebuilt on Copilot Studio with 9 context files mapping programs to PDT stage gates',
@@ -340,6 +344,7 @@ export const EXPERIENCE = {
     {
       id: 'honors', company: 'USF Judy Genshaft Honors College', role: 'Product Analyst', dates: 'Jun 2024 – Now',
       photo: '/photos/honors-1.jpeg',
+      photos: [{ src: '/photos/darkroom/honors-horns-up.jpg', caption: 'Horns up' }],
       resp: [
         'Ran faculty discovery on Research Portal engagement and built adoption dashboards',
         'Found an at-risk student outreach gap in advisor interviews and pitched a probation-tracking dashboard',
@@ -351,6 +356,7 @@ export const EXPERIENCE = {
     {
       id: 'elevance', company: 'Elevance Health', role: 'Business Information Analyst Intern', dates: 'Jun – Aug 2024',
       photo: '/photos/elevance-1.jpeg',
+      photos: [{ src: '/photos/elevance-welcome.jpg', caption: 'Day one welcome card' }],
       resp: [
         'Resolved 10 reporting tickets across 1.8M claim records with SQL stored procedures, joins, and CTEs',
         'Pushed for cross-functional syncs to replace async back-and-forth between ops and engineering',
@@ -427,25 +433,22 @@ export const PROJECTS = {
   ],
 };
 
-/* ---------- 04 · About: keychain rack ---------- */
+/* ---------- 04 · About: keychains on a rack, and one roll of film ----------
+   Each keychain is a real photo. Pushing one slides the roll to the photos tagged with it (tags live in Prototypes.jsx, TAGS).
+   Camera shows the whole roll. */
 export const ABOUT = {
   label: 'About',
-  title: 'The keychain rack.',
-  charms: [
-    { id: 'vietnam', label: 'Vietnam', kind: 'line',
-      text: 'Where it all started. I grew up in Vietnam, and I still carry home with me: the food, the language, and the people.' },
-    { id: 'mountain', label: 'Mountain', kind: 'photo',
-      text: 'I hike to clear my head. Two favorites so far:',
-      photos: [{ src: '/photos/rainier-1.jpeg', caption: 'Mt. Rainier' }, { src: '/photos/grandteton.jpeg', caption: 'Grand Teton' }] },
-    { id: 'book', label: 'Book', kind: 'note', noteTitle: 'From the reading corner',
-      text: 'The book that shaped how I work: 7 Habits of Highly Effective People. On my nightstand now: The Seven Husbands of Evelyn Hugo and Thinking, Fast and Slow.' },
-    { id: 'camera', label: 'Camera', kind: 'photo',
-      text: "Sizzling, chopping, tasting. I found my peace in cooking and baking, and when I'm full, I'm ready to share the love.",
-      photos: [{ src: '/photos/dish-5.jpeg', caption: 'Tiramisu' }, { src: '/photos/dish-4.jpeg', caption: 'Chocolate chip cookies' }, { src: '/photos/dish-3.jpeg', caption: 'Grilled pork vermicelli' }] },
-    { id: 'meditation', label: 'Meditation', kind: 'note', noteTitle: 'A quiet note',
-      text: 'A few minutes of stillness each day. It keeps me calm enough to listen well, and that makes me better at everything else.' },
+  title: 'Life, on film.',
+  keys: [
+    { id: 'vietnam', label: 'Vietnam', photo: 'vietnam-ao-dai' },
+    { id: 'mountain', label: 'Mountain', photo: 'teton-barn' },
+    { id: 'books', label: 'Books', photo: 'home-shelf' },
+    { id: 'still', label: 'Stillness', photo: 'idaho-overlook' },
+    { id: 'camera', label: 'Camera', photo: 'quicksnap' },
   ],
+  rollEnd: 'The whole roll',
   lab: { label: 'Visit the lab' },
+  darkroom: { label: 'Step into the darkroom' },
 };
 
 /* ---------- The lab (#/lab): full shelf and kitchen ---------- */
@@ -455,10 +458,10 @@ export const SHELF = {
   books: [
     { title: 'Die with Zero', author: 'Bill Perkins', insight: 'Be intentional with time and energy. Optimize for meaningful experiences, not just accumulating more.' },
     { title: 'The Courage to be Disliked', author: 'Kishimi & Koga', insight: "Separate what you can control from what you can't." },
-    { title: 'Fundamentals of Data Engineering', author: 'Reis & Housley', insight: 'Understand data ecosystems holistically. Think about infrastructure strategically, not just technically.' },
+    { title: 'Fundamentals of Data Engineering', author: 'Reis & Housley', insight: 'See the whole data ecosystem, and plan infrastructure around the business as well as the tech.' },
     { title: 'My Friends', author: 'Fredrik Backman', insight: 'A thoughtful lens on relationships, belonging, and what we owe the people who shape us.' },
     { title: '7 Habits of Highly Effective People', author: 'Stephen Covey', insight: 'Shaped how I work and collaborate, and honestly, just how to be a better person.' },
-    { title: 'Supercommunicators', author: 'Charles Duhigg', insight: "The best conversations aren't about being clever. They're about matching the kind of conversation the other person is trying to have." },
+    { title: 'Supercommunicators', author: 'Charles Duhigg', insight: "The best conversations come from matching the kind of conversation the other person is trying to have." },
     { title: 'The Seven Husbands of Evelyn Hugo', author: 'Taylor Jenkins Reid', insight: 'Currently reading.', now: true },
     { title: 'Thinking, Fast and Slow', author: 'Daniel Kahneman', insight: 'Currently reading.', now: true },
   ],
@@ -493,4 +496,81 @@ export const SAYHI = {
   contact: 'KEEP IN TOUCH',
   thanks: 'Thank you for visiting. Come back soon!',
   take: 'Take receipt',
+};
+
+/* ---------- The darkroom (#/darkroom): the photo collection ----------
+   This is Tam as a person, off the clock. Work photos live in Experience (photos:) and the featured stories.
+   Each roll is one chapter, and most charms on the keychain rack open one (charm.roll = roll id).
+   To add a photo: put it in public/photos/darkroom/ and add a line to a roll. The layout places it on its own.
+   w, h: the photo's size in pixels (only the shape matters). tone: a color shown while it loads.
+   film: true = shot on the disposable (gets the film border). Captions marked (?) are guesses: check them. */
+export const DARKROOM = {
+  label: 'The darkroom',
+  title: 'The darkroom.',
+  intro: 'Me, off the clock.',
+  hint: 'Tap a photo to open it.',
+  back: 'Back to the rack',
+  open: 'Open the roll',
+  // the card the Camera charm opens: one print from each roll
+  teaser: {
+    cta: 'Step into the darkroom',
+    picks: ['/photos/darkroom/film-shoshone.jpg', '/photos/darkroom/teton-barn.jpg', '/photos/darkroom/pike-flowers.jpg', '/photos/darkroom/home-bbq.jpg', '/photos/darkroom/idaho-overlook.jpg'],
+  },
+  rolls: [
+    {
+      id: 'film', n: '01', title: 'On a disposable', note: 'Shot on a Fujifilm QuickSnap.',
+      photos: [
+        { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'The camera that came along', place: 'Home' },
+        { src: '/photos/darkroom/film-shoshone.jpg', w: 1600, h: 1081, tone: '#515148', caption: 'Shoshone Falls', place: 'Twin Falls, Idaho', film: true },
+        { src: '/photos/darkroom/film-lodge.jpg', w: 1600, h: 1081, tone: '#324041', caption: 'Lamps in the old lodge', place: 'Yellowstone (?)', film: true },
+        { src: '/photos/darkroom/film-you-are-here.jpg', w: 1600, h: 1081, tone: '#868077', caption: 'You are here', place: 'Jenny Lake', film: true },
+        { src: '/photos/darkroom/film-jenny-lake.jpg', w: 1600, h: 1081, tone: '#898F8D', caption: 'Jenny Lake from Inspiration Point', place: 'Grand Teton', film: true },
+        { src: '/photos/darkroom/film-window.jpg', w: 1600, h: 1081, tone: '#9F928E', caption: 'Us, in the window', place: 'Missoula, Montana (?)', film: true },
+      ],
+    },
+    {
+      id: 'mountain', n: '02', title: 'Mountains', note: 'Where I go to clear my head.',
+      photos: [
+        { src: '/photos/darkroom/skyline-trail.jpg', w: 1066, h: 1600, tone: '#626C72', caption: 'Skyline Trail', place: 'Mt. Rainier' },
+        { src: '/photos/darkroom/rainier-look.jpg', w: 1216, h: 1600, tone: '#4B514E', caption: 'Looking up', place: 'Paradise meadows' },
+        { src: '/photos/darkroom/rainier-lichen.jpg', w: 1600, h: 1066, tone: '#6D6E6A', caption: 'Lichen on the rocks', place: 'Mt. Rainier' },
+        { src: '/photos/darkroom/paradise-sunset.jpg', w: 1200, h: 1600, tone: '#535658', caption: 'Last light', place: 'Mt. Rainier' },
+        { src: '/photos/darkroom/teton-barn.jpg', w: 1066, h: 1600, tone: '#807F81', caption: 'Mormon Row', place: 'Grand Teton' },
+        { src: '/photos/darkroom/cascade-canyon.jpg', w: 1600, h: 1066, tone: '#6B726F', caption: 'Cascade Canyon', place: 'Grand Teton' },
+        { src: '/photos/darkroom/micron-hike.jpg', w: 1600, h: 1201, tone: '#707375', caption: 'Weekend hike with the Micron interns', place: 'Idaho (?)' },
+        { src: '/photos/darkroom/bogus-basin.jpg', w: 1200, h: 1600, tone: '#5B7D93', caption: 'Above Boise', place: 'Bogus Basin (?)' },
+        { src: '/photos/darkroom/canyon-falls.jpg', w: 1125, h: 1500, tone: '#666767', caption: 'Falls in the canyon', place: 'Idaho' },
+      ],
+    },
+    {
+      id: 'home', n: '03', title: 'Home', note: 'Vietnam, and the food that tastes like it.',
+      photos: [
+        { src: '/photos/darkroom/vietnam-ao-dai.jpg', w: 1067, h: 1600, tone: '#958E8D', caption: 'Last day of high school, in signed áo dài', place: 'Vietnam' },
+        { src: '/photos/darkroom/home-meal.jpg', w: 1200, h: 1600, tone: '#7E706C', caption: 'Thịt luộc and canh chua', place: 'Home' },
+        { src: '/photos/darkroom/home-bbq.jpg', w: 1020, h: 1020, tone: '#826950', caption: 'Thịt nướng and nem nướng', place: 'Home' },
+        { src: '/photos/darkroom/home-fried-rice.jpg', w: 830, h: 590, tone: '#AE9A68', caption: 'Cơm chiên, by the tray', place: 'Cooking for a crowd' },
+        { src: '/photos/darkroom/home-tiramisu.jpg', w: 1125, h: 1500, tone: '#61646A', caption: 'Tiramisu on a blue placemat', place: 'Home' },
+      ],
+    },
+    {
+      id: 'city', n: '04', title: 'Cities, in between', note: 'Streets I walked on the way somewhere.',
+      photos: [
+        { src: '/photos/darkroom/pike-flowers.jpg', w: 1066, h: 1600, tone: '#655955', caption: 'Choosing flowers', place: 'Pike Place Market' },
+        { src: '/photos/darkroom/quad-tree.jpg', w: 1125, h: 1500, tone: '#453B25', caption: 'Golden hour under the tree', place: 'University of Washington (?)' },
+        { src: '/photos/darkroom/ivy-hall.jpg', w: 1200, h: 1600, tone: '#3E5368', caption: 'Ivy, turning', place: 'University of Washington (?)' },
+        { src: '/photos/darkroom/chicago-loop.jpg', w: 1125, h: 1500, tone: '#726964', caption: 'Under the L', place: 'Chicago' },
+        { src: '/photos/darkroom/anne-frank-memorial.jpg', w: 1200, h: 1600, tone: '#7D6C61', caption: 'Anne Frank Memorial', place: 'Boise, Idaho' },
+      ],
+    },
+    {
+      id: 'quiet', n: '05', title: 'Quiet', note: 'Slow days and still places.',
+      photos: [
+        { src: '/photos/darkroom/idaho-overlook.jpg', w: 1125, h: 1500, tone: '#706D6C', caption: 'Sitting with the view', place: 'Idaho' },
+        { src: '/photos/darkroom/park-bench.jpg', w: 1125, h: 1500, tone: '#62644C', caption: 'Someone else’s quiet afternoon', place: 'By the pond' },
+        { src: '/photos/darkroom/idaho-dock.jpg', w: 1200, h: 1600, tone: '#526277', caption: 'Dock day', place: 'Idaho' },
+        { src: '/photos/darkroom/kayak.jpg', w: 1600, h: 1200, tone: '#6F797B', caption: 'Thumbs up from the kayak', place: 'Florida (?)' },
+        { src: '/photos/darkroom/home-shelf.jpg', w: 1200, h: 1600, tone: '#494038', caption: 'The classics shelf', place: 'A Tampa bookstore' },
+      ],
+    },
+  ],
 };
