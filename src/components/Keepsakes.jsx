@@ -126,17 +126,12 @@ export const KEEPSAKES_CSS = `
 .scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
 .scroll-cue:hover { color: ${C.red}; }
 
-/* note, member card, skills: one row (45 / 25 / 30), then 1 + 2, then stacked */
+/* note on the left; on the right the member card, wide, with the three skill tags in a row under it */
 .counter-row { display: grid; gap: 32px; align-items: start; grid-template-columns: 1fr; }
 .counter-row > * { min-width: 0; }
-@media (min-width: 768px) {
-  .counter-row { grid-template-columns: 1fr 1fr; }
-  .cr-note { grid-column: 1 / -1; }
-}
-@media (min-width: 1024px) {
-  .counter-row { grid-template-columns: 45fr 25fr 30fr; }
-  .cr-note { grid-column: auto; }
-}
+.cr-tags { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .cr-tags { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .counter-row { grid-template-columns: 45fr 55fr; gap: 40px; } }
 @media (max-width: 1100px) { .polaroid { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
