@@ -520,7 +520,7 @@ export const DARKROOM = {
   },
   rolls: [
     {
-      id: 'film', n: '01', title: 'On a disposable', note: 'Film just makes it memorable.',
+      id: 'film', n: '01', title: 'On a disposable', note: 'Film captures the moment, so I can stay in it.',
       photos: [
         { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'Favorite duo', place: 'Home' },
         { src: '/photos/darkroom/film-shoshone.jpg', w: 1600, h: 1081, tone: '#515148', caption: 'Shoshone Falls', place: 'Twin Falls, Idaho', film: true },
