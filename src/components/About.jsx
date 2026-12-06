@@ -34,21 +34,6 @@ const ART = {
       <circle cx="67" cy="67" r="58" fill="none" stroke={C.ink} strokeWidth="2" />
     </svg>
   ) },
-  community: { drop: 34, svg: (
-    <svg width="110" height="146" viewBox="0 0 110 146" role="img" aria-label="Event badge on a lanyard" style={{ maxWidth: 100 }}>
-      <path d="M55 3 C24 3 26 34 55 42 C84 34 86 3 55 3" fill="none" stroke={C.ink} strokeWidth="10" strokeLinecap="round" />
-      <path d="M55 3 C24 3 26 34 55 42 C84 34 86 3 55 3" fill="none" stroke={C.red} strokeWidth="5" strokeLinecap="round" />
-      <rect x="47" y="36" width="16" height="16" rx="4" fill={C.brass} stroke={C.ink} strokeWidth="2.5" />
-      <rect x="6" y="48" width="98" height="94" rx="12" fill={C.card} {...S} />
-      <rect x="38" y="56" width="34" height="7" rx="3.5" fill={C.paper} stroke={C.ink} strokeWidth="2" />
-      <g strokeWidth="8" strokeLinecap="round">
-        <path d="M44 74 L30 86" stroke="#F2B21B" /><path d="M30 86 L44 98" stroke="#2E9E62" />
-        <path d="M66 74 L80 86" stroke="#4B87E8" /><path d="M80 86 L66 98" stroke="#D9473B" />
-      </g>
-      <rect x="22" y="110" width="66" height="9" rx="4.5" fill={C.ink} />
-      <rect x="32" y="126" width="46" height="6" rx="3" fill={C.dust} />
-    </svg>
-  ) },
   book: { drop: 80, svg: (
     <svg width="130" height="96" viewBox="0 0 130 96" role="img" aria-label="Open book keychain">
       <path d="M6 18 Q36 6 65 20 Q94 6 124 18 V88 Q94 78 65 90 Q36 78 6 88 Z" fill="#2B4C8C" {...S} />
@@ -213,7 +198,7 @@ const Story = ({ c }) => {
   );
 };
 
-/* phones get two racks of three so six charms keep their size */
+/* past five charms, phones get two racks so the charms keep their size */
 const useNarrow = () => {
   const q = '(max-width: 560px)';
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(q).matches);
@@ -237,7 +222,8 @@ const Bar = () => (
 export const About = () => {
   const ref = useRef(null);
   const narrow = useNarrow();
-  const rows = narrow ? [A.charms.slice(0, 3), A.charms.slice(3)] : [A.charms];
+  const half = Math.ceil(A.charms.length / 2);
+  const rows = narrow && A.charms.length > 5 ? [A.charms.slice(0, half), A.charms.slice(half)] : [A.charms];
   const [active, setActive] = useState(null);
   const [shown, setShown] = useState(null);
   const timer = useRef(0);

@@ -180,7 +180,7 @@ export const FEATURED = {
         { t: 'photos', items: [{ src: '/photos/darkroom/gdg-meeting.jpg', caption: 'The team' }] },
         { t: 'h', text: 'DevFest as a dress rehearsal' },
         { t: 'p', text: 'I framed DevFest 2025 as practice for HackUSF. Members paired up into small teams, and each pair owned one area: volunteer shifts, marketing, finance or speakers. Finding speakers was practice for finding judges later. Two months out, another club booked the same weekend, so we moved the date and kept 6 of 7 speakers. DevFest drew 230 participants, 62% more than the year before. Those numbers went straight into our HackUSF sponsor pitch.' },
-        { t: 'photos', items: [{ src: '/photos/darkroom/devfest-team.jpg', caption: 'DevFest 2025' }, { src: '/photos/darkroom/devfest-duo.jpg', caption: 'Peace signs' }, { src: '/photos/darkroom/devfest-laptop.jpg', caption: 'Running the day' }] },
+        { t: 'photos', items: [{ src: '/photos/darkroom/devfest-team.jpg', caption: 'DevFest 2025' }, { src: '/photos/darkroom/devfest-duo.jpg', caption: 'Peace signs' }, { src: '/photos/darkroom/devfest-laptop.jpg', caption: 'Running the day' }, { src: '/photos/darkroom/devfest-crew.jpg', caption: 'The crew' }] },
         { t: 'h', text: 'Finding sponsors' },
         { t: 'p', text: 'For the first 1 to 2 months, we emailed a long list of companies across the US. Fewer than 1 in 100 said yes, so we kept changing the plan. We met people at local tech events, focused on Tampa companies and past hackathon sponsors, and rewrote our emails with tailored subject lines and fewer links so they would get past spam filters.' },
         { t: 'p', text: 'Every company went through the same workflow: outreach, meeting prep, the meeting, follow-up and payment. Team members wrote a research doc for each company they met, more than a dozen in total, including Dell, Jabil and Southwest Airlines. 7 of our 8 team members had at least one meeting with a real sponsor. Not every meeting became a partnership, but each one taught them how to pitch.' },
@@ -320,6 +320,7 @@ export const EXPERIENCE = {
     {
       id: 'micron', company: 'Micron Technology', role: 'Technical Program Manager Intern', dates: 'May – Aug 2026',
       photo: '/photos/micron-1.jpeg',
+      photos: [{ src: '/photos/micron-2.jpeg', caption: 'Summer 2026' }, { src: '/photos/micron-3.jpeg', caption: 'Good people' }, { src: '/photos/darkroom/micron-hike.jpg', caption: 'Weekend hike' }],
       resp: [
         'Scoped an AI meeting-minutes agent for 18 program managers across 5 memory technologies from 10 user interviews',
         'Killed the v1 RAG agent and rebuilt on Copilot Studio with 9 context files mapping programs to PDT stage gates',
@@ -343,6 +344,7 @@ export const EXPERIENCE = {
     {
       id: 'honors', company: 'USF Judy Genshaft Honors College', role: 'Product Analyst', dates: 'Jun 2024 – Now',
       photo: '/photos/honors-1.jpeg',
+      photos: [{ src: '/photos/darkroom/honors-horns-up.jpg', caption: 'Horns up' }],
       resp: [
         'Ran faculty discovery on Research Portal engagement and built adoption dashboards',
         'Found an at-risk student outreach gap in advisor interviews and pitched a probation-tracking dashboard',
@@ -440,14 +442,12 @@ export const ABOUT = {
       text: 'Where it all started. I still carry home with me: the food, the language, and the people.' },
     { id: 'mountain', label: 'Mountain', kind: 'roll', roll: 'mountain',
       text: 'I hike to clear my head.' },
-    { id: 'community', label: 'Community', kind: 'roll', roll: 'community',
-      text: 'GDG at USF. DevFest, HackUSF, and the people who made them happen.' },
     { id: 'book', label: 'Book', kind: 'note', noteTitle: 'From the reading corner',
       text: 'The book that shaped how I work: 7 Habits of Highly Effective People. On my nightstand now: The Seven Husbands of Evelyn Hugo and Thinking, Fast and Slow.' },
     { id: 'meditation', label: 'Meditation', kind: 'roll', roll: 'quiet',
       text: 'A few minutes of stillness each day keeps me calm enough to listen well.' },
     { id: 'camera', label: 'Camera', kind: 'darkroom',
-      text: 'Places and people I wanted to keep.' },
+      text: 'Me, off the clock.' },
   ],
   lab: { label: 'Visit the lab' },
   darkroom: { label: 'Step into the darkroom' },
@@ -501,6 +501,7 @@ export const SAYHI = {
 };
 
 /* ---------- The darkroom (#/darkroom): the photo collection ----------
+   This is Tam as a person, off the clock. Work photos live in Experience (photos:) and the featured stories.
    Each roll is one chapter, and most charms on the keychain rack open one (charm.roll = roll id).
    To add a photo: put it in public/photos/darkroom/ and add a line to a roll. The layout places it on its own.
    w, h: the photo's size in pixels (only the shape matters). tone: a color shown while it loads.
@@ -508,14 +509,14 @@ export const SAYHI = {
 export const DARKROOM = {
   label: 'The darkroom',
   title: 'The darkroom.',
-  intro: 'Places and people I wanted to keep.',
+  intro: 'Me, off the clock.',
   hint: 'Tap a photo to open it.',
   back: 'Back to the rack',
   open: 'Open the roll',
   // the card the Camera charm opens: one print from each roll
   teaser: {
     cta: 'Step into the darkroom',
-    picks: ['/photos/darkroom/film-shoshone.jpg', '/photos/darkroom/teton-barn.jpg', '/photos/darkroom/devfest-duo.jpg', '/photos/darkroom/home-bbq.jpg', '/photos/darkroom/idaho-overlook.jpg'],
+    picks: ['/photos/darkroom/film-shoshone.jpg', '/photos/darkroom/teton-barn.jpg', '/photos/darkroom/pike-flowers.jpg', '/photos/darkroom/home-bbq.jpg', '/photos/darkroom/idaho-overlook.jpg'],
   },
   rolls: [
     {
@@ -544,23 +545,7 @@ export const DARKROOM = {
       ],
     },
     {
-      id: 'community', n: '03', title: 'Community', note: 'GDG at USF, and the people around it.',
-      photos: [
-        { src: '/photos/darkroom/hackusf-thanks.jpg', w: 1200, h: 1600, tone: '#45577D', caption: 'We made it', place: 'HackUSF 2026' },
-        { src: '/photos/darkroom/hackusf-stage.jpg', w: 1600, h: 1066, tone: '#75716B', caption: 'On the mic', place: 'HackUSF 2026' },
-        { src: '/photos/darkroom/hackusf-opening.jpg', w: 1600, h: 1066, tone: '#5F574F', caption: 'Opening ceremony', place: 'HackUSF 2026' },
-        { src: '/photos/darkroom/hackusf-backdrop.jpg', w: 1600, h: 1200, tone: '#938E86', caption: 'Organizers, badges on', place: 'HackUSF 2026' },
-        { src: '/photos/darkroom/hackusf-prizes.jpg', w: 1600, h: 1066, tone: '#786D5B', caption: 'Closing ceremony', place: 'HackUSF 2026' },
-        { src: '/photos/darkroom/devfest-duo.jpg', w: 1600, h: 1066, tone: '#7C6F64', caption: 'Peace signs', place: 'DevFest Tampa 2025' },
-        { src: '/photos/darkroom/devfest-laptop.jpg', w: 1200, h: 1600, tone: '#917D6D', caption: 'Running the day', place: 'DevFest Tampa 2025' },
-        { src: '/photos/darkroom/devfest-team.jpg', w: 1600, h: 1067, tone: '#7B7367', caption: 'The DevFest team', place: 'DevFest Tampa 2025' },
-        { src: '/photos/darkroom/devfest-crew.jpg', w: 1600, h: 900, tone: '#66615B', caption: 'The crew', place: 'DevFest Tampa 2025' },
-        { src: '/photos/darkroom/gdg-meeting.jpg', w: 1600, h: 950, tone: '#75685B', caption: 'The GDG team', place: 'USF' },
-        { src: '/photos/darkroom/honors-horns-up.jpg', w: 1600, h: 1200, tone: '#948883', caption: 'Horns up', place: 'USF Honors College' },
-      ],
-    },
-    {
-      id: 'home', n: '04', title: 'Home, on a plate', note: 'The food that tastes like Vietnam.',
+      id: 'home', n: '03', title: 'Home, on a plate', note: 'The food that tastes like Vietnam.',
       photos: [
         { src: '/photos/darkroom/home-meal.jpg', w: 1200, h: 1600, tone: '#7E706C', caption: 'Thịt luộc and canh chua', place: 'Home' },
         { src: '/photos/darkroom/home-bbq.jpg', w: 1020, h: 1020, tone: '#826950', caption: 'Thịt nướng and nem nướng', place: 'Home' },
@@ -569,7 +554,7 @@ export const DARKROOM = {
       ],
     },
     {
-      id: 'city', n: '05', title: 'Cities, in between', note: 'Streets I walked on the way somewhere.',
+      id: 'city', n: '04', title: 'Cities, in between', note: 'Streets I walked on the way somewhere.',
       photos: [
         { src: '/photos/darkroom/pike-flowers.jpg', w: 1066, h: 1600, tone: '#655955', caption: 'Choosing flowers', place: 'Pike Place Market' },
         { src: '/photos/darkroom/quad-tree.jpg', w: 1125, h: 1500, tone: '#453B25', caption: 'Golden hour under the tree', place: 'University of Washington (?)' },
@@ -579,7 +564,7 @@ export const DARKROOM = {
       ],
     },
     {
-      id: 'quiet', n: '06', title: 'Quiet', note: 'Slow days and still places.',
+      id: 'quiet', n: '05', title: 'Quiet', note: 'Slow days and still places.',
       photos: [
         { src: '/photos/darkroom/idaho-overlook.jpg', w: 1125, h: 1500, tone: '#706D6C', caption: 'Sitting with the view', place: 'Idaho' },
         { src: '/photos/darkroom/park-bench.jpg', w: 1125, h: 1500, tone: '#62644C', caption: 'Someone else’s quiet afternoon', place: 'By the pond' },
