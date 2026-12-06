@@ -459,7 +459,7 @@ export const SHELF = {
   title: 'Bookshelf.',
   books: [
     { title: 'Die with Zero', cover: 10433791, viz: 'zero', author: 'Bill Perkins', insight: 'Be intentional with time and energy. Optimize for meaningful experiences, not just accumulating more.' },
-    { title: 'The Courage to be Disliked', cover: 15179268, viz: 'tasks', author: 'Kishimi & Koga', insight: "Separate what you can control from what you can't." },
+    { title: 'The Courage to be Disliked', isbn: '9781501197277', viz: 'tasks', author: 'Kishimi & Koga', insight: "Separate what you can control from what you can't." },
     { title: 'Fundamentals of Data Engineering', cover: 14831765, viz: 'lifecycle', author: 'Reis & Housley', insight: 'See the whole data ecosystem, and plan infrastructure around the business as well as the tech.' },
     { title: 'My Friends', cover: 15255151, viz: 'friends', author: 'Fredrik Backman', insight: 'A thoughtful lens on relationships, belonging, and what we owe the people who shape us.' },
     { title: '7 Habits of Highly Effective People', cover: 10079937, viz: 'circles', author: 'Stephen Covey', insight: 'Shaped how I work and collaborate, and honestly, just how to be a better person.' },
