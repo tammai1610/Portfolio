@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { C, F, R, arch } from '../theme';
+import { C, F, R } from '../theme';
 import { ABOUT as A, DARKROOM } from '../data';
-import { SectionLabel, BigTitle, Reveal, Photo, ArrowLink, Scallop } from './ui';
+import { RollPeek } from './Darkroom';
+import { SectionLabel, BigTitle, Reveal, ArrowLink, Scallop } from './ui';
 import { note, useLinger } from '../track';
 
 const S = { stroke: C.ink, strokeWidth: 3, strokeLinejoin: 'round' };
@@ -31,6 +32,21 @@ const ART = {
         <path d="M30 134 Q60 112 80 120 T120 106" stroke={C.gold} strokeWidth="2.5" strokeDasharray="5 5" fill="none" />
       </g>
       <circle cx="67" cy="67" r="58" fill="none" stroke={C.ink} strokeWidth="2" />
+    </svg>
+  ) },
+  community: { drop: 34, svg: (
+    <svg width="110" height="146" viewBox="0 0 110 146" role="img" aria-label="Event badge on a lanyard" style={{ maxWidth: 100 }}>
+      <path d="M55 3 C24 3 26 34 55 42 C84 34 86 3 55 3" fill="none" stroke={C.ink} strokeWidth="10" strokeLinecap="round" />
+      <path d="M55 3 C24 3 26 34 55 42 C84 34 86 3 55 3" fill="none" stroke={C.red} strokeWidth="5" strokeLinecap="round" />
+      <rect x="47" y="36" width="16" height="16" rx="4" fill={C.brass} stroke={C.ink} strokeWidth="2.5" />
+      <rect x="6" y="48" width="98" height="94" rx="12" fill={C.card} {...S} />
+      <rect x="38" y="56" width="34" height="7" rx="3.5" fill={C.paper} stroke={C.ink} strokeWidth="2" />
+      <g strokeWidth="8" strokeLinecap="round">
+        <path d="M44 74 L30 86" stroke="#F2B21B" /><path d="M30 86 L44 98" stroke="#2E9E62" />
+        <path d="M66 74 L80 86" stroke="#4B87E8" /><path d="M80 86 L66 98" stroke="#D9473B" />
+      </g>
+      <rect x="22" y="110" width="66" height="9" rx="4.5" fill={C.ink} />
+      <rect x="32" y="126" width="46" height="6" rx="3" fill={C.dust} />
     </svg>
   ) },
   book: { drop: 80, svg: (
@@ -170,27 +186,10 @@ const DarkroomTeaser = ({ c }) => {
   );
 };
 
-/* What a charm says once it settles: a line, a photo, a paper note, or the darkroom */
+/* What a charm says once it settles: prints from its roll, a paper note, or the Camera's darkroom */
 const Story = ({ c }) => {
   if (c.kind === 'darkroom') return <DarkroomTeaser c={c} />;
-  if (c.kind === 'photo') {
-    return (
-      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '24px 40px' }}>
-        <p style={{ flex: '1 1 260px', margin: 0, fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(20px, 2.4vw, 26px)', lineHeight: 1.45 }}>{c.text}</p>
-        <div style={{ flex: '1 1 360px', display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center' }}>
-          {c.photos.map((p, k) => (
-            <figure key={p.src} style={{
-              margin: 0, width: 'min(190px, 40vw)', background: C.card, padding: '8px 8px 12px', border: `1.5px solid ${C.ink}`, borderRadius: R.md,
-              transform: `rotate(${['-3deg', '2.5deg', '-1.5deg'][k % 3]})`, boxShadow: '0 8px 18px rgba(15,32,56,0.16)',
-            }}>
-              <Photo src={p.src} alt={p.caption} style={{ height: 'min(180px, 38vw)', borderRadius: arch('90px', R.xs) }} />
-              <figcaption style={{ marginTop: 8, fontFamily: F.hand, fontSize: 16, lineHeight: 1.2, textAlign: 'center' }}>{p.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    );
-  }
+  if (c.kind === 'roll') return <RollPeek c={c} />;
   if (c.kind === 'note') {
     return (
       <div style={{ display: 'flex', justifyContent: 'center' }}>
@@ -214,8 +213,31 @@ const Story = ({ c }) => {
   );
 };
 
+/* phones get two racks of three so six charms keep their size */
+const useNarrow = () => {
+  const q = '(max-width: 560px)';
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(q).matches);
+  useEffect(() => {
+    const m = window.matchMedia?.(q);
+    if (!m) return undefined;
+    const h = () => setNarrow(m.matches);
+    m.addEventListener('change', h);
+    return () => m.removeEventListener('change', h);
+  }, []);
+  return narrow;
+};
+
+const Bar = () => (
+  <div style={{ position: 'relative', height: 22, borderRadius: R.pill, border: `2.5px solid ${C.ink}`, background: `linear-gradient(180deg, #B8844F, ${C.oak} 60%, ${C.oakDark})`, boxShadow: `0 4px 0 ${C.ink}` }}>
+    <span aria-hidden="true" style={{ position: 'absolute', left: 14, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
+    <span aria-hidden="true" style={{ position: 'absolute', right: 14, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
+  </div>
+);
+
 export const About = () => {
   const ref = useRef(null);
+  const narrow = useNarrow();
+  const rows = narrow ? [A.charms.slice(0, 3), A.charms.slice(3)] : [A.charms];
   const [active, setActive] = useState(null);
   const [shown, setShown] = useState(null);
   const timer = useRef(0);
@@ -241,16 +263,18 @@ export const About = () => {
         <BigTitle>{A.title}</BigTitle>
       </Reveal>
 
-      {/* the oak rack */}
-      <div style={{ marginTop: 'clamp(72px, 9vw, 110px)' }}>
-        <div style={{ position: 'relative', height: 22, borderRadius: R.pill, border: `2.5px solid ${C.ink}`, background: `linear-gradient(180deg, #B8844F, ${C.oak} 60%, ${C.oakDark})`, boxShadow: `0 4px 0 ${C.ink}` }}>
-          <span aria-hidden="true" style={{ position: 'absolute', left: 14, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
-          <span aria-hidden="true" style={{ position: 'absolute', right: 14, top: 5, width: 8, height: 8, borderRadius: '50%', background: C.brass, border: `1.5px solid ${C.ink}` }} />
+      {/* the oak rack (two on phones) */}
+      {rows.map((row, r) => (
+        <div key={r} style={{ marginTop: r ? 40 : 'clamp(72px, 9vw, 110px)' }}>
+          <Bar />
+          <div style={{ display: 'flex', justifyContent: 'space-around', gap: 'clamp(4px, 1.5vw, 20px)', padding: '0 clamp(0px, 2vw, 24px)' }}>
+            {row.map((c) => {
+              const i = A.charms.indexOf(c);
+              return <Charm key={c.id} c={c} i={i} active={active === c.id} onPush={() => push(c)} />;
+            })}
+          </div>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-around', gap: 'clamp(4px, 1.5vw, 20px)', padding: '0 clamp(0px, 2vw, 24px)' }}>
-          {A.charms.map((c, i) => <Charm key={c.id} c={c} i={i} active={active === c.id} onPush={() => push(c)} />)}
-        </div>
-      </div>
+      ))}
 
       <div id="charm-story" aria-live="polite" style={{ marginTop: 56 }}>
         {story && <div key={story.id} className="pop"><Story c={story} /></div>}

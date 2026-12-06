@@ -7,7 +7,37 @@ import { note } from '../track';
 /* The darkroom (#/darkroom): every photo, grouped in rolls, laid out loose like prints on a table.
    Photos "develop" in when they scroll into view. Click any frame for the lightbox (arrows, Esc, swipe). */
 
-const ALL = D.rolls.flatMap((r) => r.photos.map((p) => ({ ...p, roll: r.title })));
+/* Lay a roll out like prints on a table, with no hand placement: rows of up to three prints on a 12-column grid.
+   Wide prints take 6 columns, tall ones 4, square ones 5. A print alone in its row gets 2 more. Leftover room
+   becomes a gap between prints and a shift to the right or middle, and prints drop by different amounts. */
+const span = (p) => { const r = p.w / p.h; return r > 1.15 ? 6 : r < 0.87 ? 4 : 5; };
+const DROPS = [0, 110, 40, 150];
+const layout = (photos) => {
+  const rows = [];
+  let row = [];
+  photos.forEach((p) => {
+    const s = span(p);
+    if (row.length === 3 || row.reduce((a, x) => a + x.s, 0) + s > 12) { rows.push(row); row = []; }
+    row.push({ p, s });
+  });
+  if (row.length) rows.push(row);
+  let k = 0;
+  return rows.flatMap((r, ri) => {
+    if (r.length === 1) r[0].s += 2;
+    let free = 12 - r.reduce((a, x) => a + x.s, 0);
+    const gap = r.length > 1 && free >= r.length - 1 ? 1 : 0;
+    free -= gap * (r.length - 1);
+    let col = 1 + [0, free, Math.floor(free / 2)][ri % 3];
+    return r.map((x) => {
+      const at = [col, x.s, r.length > 1 ? DROPS[(k++ + ri) % DROPS.length] : 0];
+      col += x.s + gap;
+      return { ...x.p, at };
+    });
+  });
+};
+
+const ROLLS = D.rolls.map((r) => ({ ...r, photos: layout(r.photos) }));
+const ALL = ROLLS.flatMap((r) => r.photos.map((p) => ({ ...p, roll: r.title })));
 const indexOf = (src) => ALL.findIndex((p) => p.src === src);
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -62,7 +92,7 @@ const mobileCols = (photos) => {
 const Roll = ({ r, onOpen }) => {
   const cols = mobileCols(r.photos);
   return (
-    <section aria-labelledby={`roll-${r.id}`} style={{ marginTop: 'clamp(96px, 12vw, 160px)' }}>
+    <section id={`dr-${r.id}`} aria-labelledby={`roll-${r.id}`} style={{ scrollMarginTop: 80, marginTop: 'clamp(96px, 12vw, 160px)' }}>
       <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '12px 40px' }}>
         <span aria-hidden="true" className="dr-num">{r.n}</span>
         <div style={{ flex: '1 1 320px', maxWidth: 620, paddingBottom: 'clamp(6px, 1.4vw, 18px)' }}>
@@ -150,9 +180,43 @@ const Lightbox = ({ at, setAt, close }) => {
   );
 };
 
-export const Darkroom = () => {
+/* A charm's peek into its roll: a fan of the first few prints, a line, and the way in */
+export const RollPeek = ({ c }) => {
+  const r = D.rolls.find((x) => x.id === c.roll);
+  if (!r) return null;
+  const picks = (r.peek || r.photos.slice(0, 4).map((p) => p.src));
+  const mid = (picks.length - 1) / 2;
+  const href = `#/darkroom/${r.id}`;
+  return (
+    <div className="dr-peek">
+      <a href={href} tabIndex={-1} aria-hidden="true" className="dr-fan light">
+        {picks.map((src, i) => (
+          <span key={src} className="dr-fan-print" style={{ '--o': i - mid, '--d': `${i * 140}ms`, zIndex: 10 - Math.abs(Math.round(i - mid)) }}>
+            <img src={src} alt="" />
+          </span>
+        ))}
+      </a>
+      <div style={{ flex: '0 1 340px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.red, textTransform: 'uppercase' }}>Roll {r.n} · {r.title}</span>
+        <p style={{ margin: 0, fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(22px, 2.6vw, 28px)', lineHeight: 1.35 }}>{c.text}</p>
+        <a href={href} className="arrow-link" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', gap: 14, minHeight: 44, borderBottom: '1.5px solid currentColor', textDecoration: 'none', color: C.ink, fontFamily: F.label, fontSize: 12, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+          {D.open}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+        </a>
+      </div>
+    </div>
+  );
+};
+
+export const Darkroom = ({ roll }) => {
   const [open, setOpen] = useState(null);
   useEffect(() => { note('darkroom', 'Visited the darkroom'); }, []);
+  // "#/darkroom/mountain" lands on that roll (after the router's jump to the top)
+  useEffect(() => {
+    if (!roll) return undefined;
+    const t = setTimeout(() => document.getElementById(`dr-${roll}`)?.scrollIntoView({ block: 'start' }), 80);
+    return () => clearTimeout(t);
+  }, [roll]);
   const close = useCallback(() => setOpen(null), []);
 
   return (
@@ -173,7 +237,7 @@ export const Darkroom = () => {
 
         <ContactStrip onOpen={setOpen} />
 
-        {D.rolls.map((r) => <Roll key={r.id} r={r} onOpen={setOpen} />)}
+        {ROLLS.map((r) => <Roll key={r.id} r={r} onOpen={setOpen} />)}
 
         <p style={{ marginTop: 140, textAlign: 'center', fontFamily: F.hand, fontSize: 24, color: C.dust }}>More rolls in the drying rack.</p>
       </div>
@@ -254,7 +318,12 @@ export const DARKROOM_CSS = `
   transform: translateX(calc(var(--o) * var(--w) * .32)) translateY(calc(var(--o) * var(--o) * 5px)) rotate(calc(var(--o) * 7deg));
   transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .dr-fan-print img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 2px; animation: drDevelop 2.2s ease var(--d) both; }
+/* the peek a charm opens: same fan, on the light rack */
+.dr-peek { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 56px; max-width: 1000px; margin: 0 auto; }
+.dr-fan.light { display: block; cursor: pointer; }
+.dr-fan.light .dr-fan-print { border: 1.5px solid ${C.ink}; box-shadow: 0 10px 22px rgba(15,32,56,.2); }
 @media (hover: hover) {
+  .dr-peek:hover .dr-fan-print,
   .dr-teaser:hover .dr-fan-print, .dr-teaser:focus-visible .dr-fan-print {
     transform: translateX(calc(var(--o) * var(--w) * .72)) translateY(calc(var(--o) * var(--o) * 8px - 10px)) rotate(calc(var(--o) * 4deg)); }
 }

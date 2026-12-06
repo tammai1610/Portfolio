@@ -54,7 +54,7 @@ const Portfolio = () => {
   let body = <Home />;
   if (page === 'story') body = <main><StoryPage id={route[1]} /></main>;
   if (page === 'lab') body = <main><Bookshelf /></main>;
-  if (page === 'darkroom') body = <main><Darkroom /></main>;
+  if (page === 'darkroom') body = <main><Darkroom roll={route[1]} /></main>;
 
   return (
     <div style={{ minHeight: '100vh', background: C.paper, color: C.ink, fontFamily: F.body, fontSize: 18, overflowX: 'clip' }}>
