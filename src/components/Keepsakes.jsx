@@ -3,10 +3,10 @@ import { C, F, R } from '../theme';
 import { KEEPSAKES as K } from '../data';
 
 /* Pacing for the read-aloud reveal (ms) */
-const STEP = 50;       // between words
-const SENTENCE = 300;  // extra pause after . ! ?
-const PARAGRAPH = 500; // extra pause between paragraphs
-const MARK_LAG = 180;  // the marker starts once its word has mostly faded in
+const STEP = 26;       // between words
+const SENTENCE = 140;  // extra pause after . ! ?
+const PARAGRAPH = 220; // extra pause between paragraphs
+const MARK_LAG = 120;  // the marker starts once its word has mostly faded in
 
 /* "**word**" marks a highlight. A unit is what animates as one piece:
    a plain word, a highlight (even if it is several words), and any punctuation stuck to it. */
@@ -107,7 +107,7 @@ export const KEEPSAKES_CSS = `
 /* each word: faint, soft, a few px low until it is read */
 .kn-w {
   display: inline-block; opacity: .15; filter: blur(2px); transform: translateY(4px);
-  transition: opacity .38s ease, filter .38s ease, transform .38s ease;
+  transition: opacity .3s ease, filter .3s ease, transform .3s ease;
   transition-delay: var(--d, 0ms);
 }
 .is-on .kn-w { opacity: 1; filter: blur(0); transform: none; }
@@ -117,7 +117,7 @@ export const KEEPSAKES_CSS = `
   font-weight: 700; border-radius: 5px; padding: 0 3px; margin: 0 -3px;
   background-image: linear-gradient(rgba(237,190,92,.4), rgba(237,190,92,.4));
   background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 60%;
-  transition: background-size .4s ease-out; transition-delay: var(--hd, 0ms);
+  transition: background-size .3s ease-out; transition-delay: var(--hd, 0ms);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .is-on .kn-hl { background-size: 100% 60%; }
@@ -126,17 +126,12 @@ export const KEEPSAKES_CSS = `
 .scroll-cue svg { animation: bob 1.8s ease-in-out infinite; }
 .scroll-cue:hover { color: ${C.red}; }
 
-/* note, member card, skills: one row (45 / 25 / 30), then 1 + 2, then stacked */
+/* note on the left; on the right the member card, wide, with the three skill tags in a row under it */
 .counter-row { display: grid; gap: 32px; align-items: start; grid-template-columns: 1fr; }
 .counter-row > * { min-width: 0; }
-@media (min-width: 768px) {
-  .counter-row { grid-template-columns: 1fr 1fr; }
-  .cr-note { grid-column: 1 / -1; }
-}
-@media (min-width: 1024px) {
-  .counter-row { grid-template-columns: 45fr 25fr 30fr; }
-  .cr-note { grid-column: auto; }
-}
+.cr-tags { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .cr-tags { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .counter-row { grid-template-columns: 45fr 55fr; gap: 40px; } }
 @media (max-width: 1100px) { .polaroid { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
