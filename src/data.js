@@ -439,7 +439,6 @@ export const PROJECTS = {
 export const ABOUT = {
   label: 'About',
   title: 'Life, on film.',
-  line: 'Pick a keychain. The roll finds it.',
   keys: [
     { id: 'vietnam', label: 'Vietnam', photo: 'vietnam-ao-dai' },
     { id: 'mountain', label: 'Mountain', photo: 'teton-barn' },

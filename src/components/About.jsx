@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { C, F } from '../theme';
+import { C } from '../theme';
 import { ABOUT as A } from '../data';
 import { KeepsakeRoll } from './Prototypes';
 import { SectionLabel, BigTitle, Reveal, ArrowLink, Scallop } from './ui';
@@ -17,7 +17,6 @@ export const About = () => {
         <Reveal>
           <SectionLabel n="04">{A.label}</SectionLabel>
           <BigTitle>{A.title}</BigTitle>
-          <p style={{ margin: '14px 0 0', fontFamily: F.body, fontStyle: 'italic', fontSize: 'clamp(17px, 2vw, 20px)', color: C.inkSoft }}>{A.line}</p>
         </Reveal>
 
         <KeepsakeRoll />

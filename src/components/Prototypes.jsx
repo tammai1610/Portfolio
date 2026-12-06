@@ -94,13 +94,17 @@ const Lightbox = ({ list, at, setAt, close }) => {
 };
 
 /* a keychain made from a real photo: clear acrylic arch, brass ring, swings when pushed */
-const PhotoCharm = ({ k, active, onPush, i }) => {
+// wind: a token that swings every keychain in a wave. tap: a token that shows a pretend tap on this one
+const PhotoCharm = ({ k, active, onPush, i, wind = 0, tap = 0 }) => {
   const [n, setN] = useState(0);
   const p = P[k.photo];
+  const moved = n + wind + tap;
   return (
     <button type="button" className="pc" aria-pressed={active} onClick={() => { setN((x) => x + 1); onPush(); }}
       aria-label={`${k.label} keychain`}>
-      <span key={n} className={n && !reduced() ? 'pc-swing' : ''} style={{ '--dir': i % 2 ? -1 : 1 }}>
+      {tap > 0 && <span key={`t${tap}`} className="pc-tap" aria-hidden="true" />}
+      <span key={`${n}-${wind}-${tap}`} className={moved && !reduced() ? 'pc-swing' : ''}
+        style={{ '--dir': i % 2 ? -1 : 1, animationDelay: wind && !n && !tap ? `${i * 140}ms` : '0ms' }}>
         <svg width="28" height="40" viewBox="0 0 28 40" aria-hidden="true" style={{ display: 'block', margin: '0 auto' }}>
           <circle cx="14" cy="9" r="7.5" fill="none" stroke={C.brass} strokeWidth="3" />
           <path d="M14 17 V40" stroke={C.brass} strokeWidth="2.5" />
@@ -114,11 +118,11 @@ const PhotoCharm = ({ k, active, onPush, i }) => {
   );
 };
 
-const Rack = ({ active, onPush }) => (
+const Rack = ({ active, onPush, wind, tap = {} }) => (
   <div>
     <div style={{ height: 20, borderRadius: R.pill, border: `2.5px solid ${C.ink}`, background: `linear-gradient(180deg, #B8844F, ${C.oak} 60%, ${C.oakDark})`, boxShadow: `0 4px 0 ${C.ink}` }} />
     <div style={{ display: 'flex', justifyContent: 'space-around', gap: 6, marginTop: -4 }}>
-      {KEYS.map((k, i) => <PhotoCharm key={k.id} k={k} i={i} active={active === k.id} onPush={() => onPush(k.id)} />)}
+      {KEYS.map((k, i) => <PhotoCharm key={k.id} k={k} i={i} active={active === k.id} onPush={() => onPush(k.id)} wind={wind} tap={tap[k.id] || 0} />)}
     </div>
   </div>
 );
@@ -208,19 +212,43 @@ export const KeepsakeRoll = () => {
   const lit = (it) => key === 'camera' || it.tags.includes(key);
   const photos = items.filter((it) => it.t === 'photo' && lit(it)).map((it) => it.p);
 
-  const push = (id) => {
+  const show = (id) => {
     setKey(id);
-    note(`key-${id}`, `${KEYS.find((k) => k.id === id).label} keychain`);
     requestAnimationFrame(() => {
       const el = strip.current?.querySelector(id === 'camera' ? '[data-i="0"]' : `[data-tags~="${id}"]`);
       if (el) strip.current.scrollTo({ left: el.offsetLeft - 24, behavior: reduced() ? 'auto' : 'smooth' });
     });
   };
+  const push = (id) => {
+    demo.current.forEach(clearTimeout); // a real tap ends the demo
+    show(id);
+    note(`key-${id}`, `${KEYS.find((k) => k.id === id).label} keychain`);
+  };
+
+  // the first time the rack comes into view, it shows how it works instead of saying it:
+  // a breeze swings every keychain, then a pretend tap on Vietnam slides the roll there, then Camera brings it back
+  const rack = useRef(null);
+  const demo = useRef([]);
+  const [wind, setWind] = useState(0);
+  const [tap, setTap] = useState({});
+  useEffect(() => {
+    if (reduced() || !rack.current) return undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const at = (ms, f) => demo.current.push(setTimeout(f, ms));
+      at(200, () => setWind(1));
+      at(1700, () => { setTap({ vietnam: 1 }); show('vietnam'); });
+      at(4200, () => { setTap({ vietnam: 1, camera: 1 }); show('camera'); });
+    }, { threshold: 0.6 });
+    io.observe(rack.current);
+    return () => { io.disconnect(); demo.current.forEach(clearTimeout); };
+  }, []);
   const nudge = (d) => strip.current?.scrollBy({ left: d * strip.current.clientWidth * 0.8, behavior: reduced() ? 'auto' : 'smooth' });
 
   return (
     <>
-      <div style={{ marginTop: 'clamp(48px, 7vw, 80px)' }}><Rack active={key} onPush={push} /></div>
+      <div ref={rack} style={{ marginTop: 'clamp(48px, 7vw, 80px)' }}><Rack active={key} onPush={push} wind={wind} tap={tap} /></div>
       <div style={{ marginTop: 36, position: 'relative' }}>
         <div ref={strip} className="roll" tabIndex={0} aria-label="My roll of film. Use arrow keys or swipe">
           {items.map((it, i) => (
@@ -244,7 +272,7 @@ export const KeepsakeRoll = () => {
 
 const ProtoA = () => (
   <>
-    <Head which="a" title={ABOUT.title} line={ABOUT.line} />
+    <Head which="a" title={ABOUT.title} line="" />
     <KeepsakeRoll />
   </>
 );
@@ -388,7 +416,11 @@ export const PROTO_CSS = `
 .pc-label { margin-top: 12px; padding: 0 8px; border-radius: 999px; font-family: ${F.body}; font-style: italic; font-size: clamp(14px, 2.2vw, 20px); transition: background .3s; }
 .pc:hover .pc-acrylic { translate: 0 -3px; }
 @keyframes pcSwing { 0% { rotate: 0deg } 15% { rotate: calc(var(--dir) * 26deg) } 35% { rotate: calc(var(--dir) * -16deg) } 55% { rotate: calc(var(--dir) * 9deg) } 75% { rotate: calc(var(--dir) * -4deg) } 100% { rotate: 0deg } }
-.pc-swing { animation: pcSwing 1.6s ease-out; }
+.pc-swing { animation: pcSwing 1.6s ease-out both; }
+.pc { position: relative; }
+.pc-tap { position: absolute; left: 50%; top: 58%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; pointer-events: none; z-index: 2;
+  background: rgba(237,190,92,.55); border: 2px solid ${C.gold}; animation: pcTap 1s ease-out both; }
+@keyframes pcTap { 0% { scale: .3; opacity: 0 } 20% { scale: .8; opacity: 1 } 45% { scale: .6; opacity: 1 } 100% { scale: 2.2; opacity: 0 } }
 
 .roll { display: flex; gap: 10px; align-items: center; overflow-x: auto; scroll-snap-type: x proximity; padding: 26px 14px; background: #15110E; border-radius: 6px; position: relative;
   scrollbar-width: thin; scrollbar-color: ${C.inkSoft} transparent; }
@@ -438,7 +470,8 @@ export const PROTO_CSS = `
   .daystrip { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pc-swing, .br-dot { animation: none; }
+  .pc-swing, .br-dot, .pc-tap { animation: none; }
+  .pc-tap { display: none; }
   .bk-in, .day { transition: none; }
 }
 `;
