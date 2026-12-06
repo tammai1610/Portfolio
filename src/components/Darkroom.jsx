@@ -343,7 +343,6 @@ export const Darkroom = ({ roll }) => {
 
         {ROLLS.map((r) => <Roll key={r.id} r={r} onOpen={setOpen} />)}
 
-        <p style={{ marginTop: 140, textAlign: 'center', fontFamily: F.hand, fontSize: 24, color: C.dust }}>More rolls in the drying rack.</p>
       </div>
       {open != null && <Lightbox at={open} setAt={setOpen} close={close} />}
     </section>
