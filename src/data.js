@@ -350,7 +350,7 @@ export const EXPERIENCE = {
         'Found an at-risk student outreach gap in advisor interviews and pitched a probation-tracking dashboard',
         'Own 12 dashboards and wrote SQL validation (CTEs, window functions) before production',
       ],
-      impact: ['Registered users 1,200 → 5,300 (~4x)', 'Probation dashboard used by 9 advisors weekly', '5 discrepancies caught, advisor onboarding cut ~2 weeks'],
+      impact: ['Registered users 1,200 → 5,300 (~4x)', 'Helped unlock $10K in grants', 'Probation dashboard used by 9 advisors weekly', '5 discrepancies caught, advisor onboarding cut ~2 weeks'],
       links: [],
     },
     {
