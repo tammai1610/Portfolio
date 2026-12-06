@@ -21,14 +21,14 @@ const ObservatoryPoster = () => (
         return <circle key={i} cx={x} cy={y} r={lit ? 3.5 : 2} fill={lit ? C.gold : C.inkSoft} />;
       })}
     </svg>
-    <span style={{ position: 'relative', fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.sky }}>BLS · O*NET · IPUMS</span>
+    <span style={{ position: 'relative', fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', color: C.sky, paddingLeft: 14 }}>BLS · O*NET · IPUMS</span>
     <span style={{ position: 'relative', fontFamily: F.display, fontSize: 30, lineHeight: 0.95 }}>AI Displacement<br /><em style={{ color: C.gold }}>Observatory</em></span>
   </div>
 );
 
 const FinPulsePoster = () => (
   <div style={{ height: 160, borderRadius: arch('130px', R.sm), background: C.gold, color: C.ink, padding: '16px 18px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-    <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em' }}>1.15M ROWS · 26 FEATURES</span>
+    <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.2em', alignSelf: 'center' }}>1.15M ROWS · 26 FEATURES</span>
     <svg viewBox="0 0 300 50" width="100%" height="50" aria-hidden="true" style={{ position: 'absolute', left: 0, top: 54 }}>
       <path d="M0 30 H90 L104 30 L114 8 L126 46 L136 18 L146 30 H200 L210 22 L220 30 H300" fill="none" stroke={C.red} strokeWidth="3" strokeLinejoin="round" />
     </svg>
@@ -120,6 +120,13 @@ const Detail = ({ p, onClose }) => {
         <Field title={P.fields.contribution}>
           <ul style={{ margin: 0, paddingLeft: 20, fontFamily: F.body, fontSize: 18, lineHeight: 1.5 }}>{p.contribution.map((x) => <li key={x}>{x}</li>)}</ul>
         </Field>
+        {p.artifacts?.length > 0 && (
+          <Field title={P.fields.artifacts}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {p.artifacts.map((x) => <span key={x} style={{ fontFamily: F.body, fontSize: 16, padding: '6px 12px', borderRadius: R.sm, border: `1.5px dashed ${C.ink}`, background: C.glass }}>{x}</span>)}
+            </div>
+          </Field>
+        )}
         <Field title={P.fields.tools}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {p.tools.map((x) => <span key={x} style={{ fontFamily: F.label, fontSize: 12, fontWeight: 600, padding: '5px 11px', borderRadius: 999, border: `1.5px solid ${C.ink}`, background: C.paper }}>{x}</span>)}

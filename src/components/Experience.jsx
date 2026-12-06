@@ -19,7 +19,7 @@ const Pin = () => (
 
 const Print = ({ p, i, open, onToggle }) => (
   <button type="button" className="print" aria-expanded={open} aria-controls="print-back"
-    onClick={onToggle} aria-label={`${p.company}, ${p.role}, ${p.dates}. ${open ? 'Close' : 'Open'} details`}
+    onClick={onToggle} aria-label={`${p.role}, ${p.company}, ${p.dates}. ${open ? 'Close' : 'Open'} details`}
     style={{
       position: 'relative', width: 250, flexShrink: 0, marginTop: DROP[i % 5], rotate: TILT[i % 5], cursor: 'pointer', textAlign: 'left',
       background: C.card, color: C.ink, border: `1.5px solid ${open ? C.red : C.ink}`, borderRadius: R.md, padding: '12px 12px 16px', font: 'inherit',
@@ -30,8 +30,8 @@ const Print = ({ p, i, open, onToggle }) => (
     {p.photo === 'quiescent'
       ? <QuiescentCover height={180} compact style={{ borderRadius: arch('113px', R.xs) }} />
       : <Photo src={p.photo} alt="" style={{ height: 180, borderRadius: arch('113px', R.xs) }} />}
-    <span style={{ display: 'block', marginTop: 12, fontFamily: F.display, fontSize: 22, lineHeight: 1.1 }}>{p.company}</span>
-    <span style={{ display: 'block', marginTop: 4, fontFamily: F.body, fontSize: 15, lineHeight: 1.3, color: C.inkSoft }}>{p.role}</span>
+    <span style={{ display: 'block', marginTop: 12, fontFamily: F.display, fontSize: 22, lineHeight: 1.1 }}>{p.role}</span>
+    <span style={{ display: 'block', marginTop: 5, fontFamily: F.label, fontSize: 13, fontWeight: 600, lineHeight: 1.3, color: C.inkSoft }}>{p.company}</span>
     <span style={{ display: 'block', marginTop: 6, fontFamily: F.label, fontSize: 10, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.matcha }}>{p.dates}</span>
   </button>
 );
@@ -55,9 +55,11 @@ const Back = ({ p, onClose }) => (
     marginTop: 40, background: C.card, border: `2px solid ${C.ink}`, borderRadius: R.lg, boxShadow: `8px 8px 0 ${C.matcha}`,
     padding: 'clamp(22px, 3.5vw, 34px)', color: C.ink, position: 'relative',
   }}>
-    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '6px 18px', paddingRight: 48 }}>
-      <h3 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(30px, 4vw, 42px)', lineHeight: 1 }}>{p.company}</h3>
-      <span style={{ fontFamily: F.body, fontSize: 18, color: C.inkSoft }}>{p.role} · {p.dates}</span>
+    <div style={{ paddingRight: 48 }}>
+      <h3 style={{ margin: 0, fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(30px, 4vw, 42px)', lineHeight: 1.05 }}>{p.role}</h3>
+      <span style={{ display: 'block', marginTop: 8, fontFamily: F.label, fontSize: 13, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.inkSoft }}>
+        {p.company} <span style={{ color: C.matcha }}>· {p.dates}</span>
+      </span>
     </div>
     <button type="button" onClick={onClose} aria-label="Close details" style={{
       position: 'absolute', top: 14, right: 14, width: 44, height: 44, borderRadius: '50%', border: `2px solid ${C.ink}`,
