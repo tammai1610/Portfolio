@@ -1,11 +1,11 @@
 /* Every word on the site lives here. Edit copy in this file only; layout files never need touching for copy changes.
-   Facts come from resume.pdf (the PM resume, November 2026). Quiescent is pre-launch: no launch or usage numbers,
+   Facts come from Tam_Mai_PM_Resume.pdf (the PM resume, December 2026). Quiescent is pre-launch: no launch or usage numbers,
    discovery was co-led, and the AI assistant is planned, not live. */
 
 export const LINKS = {
   email:    'mailto:tammaingocphuong@gmail.com',
   emailText: 'tammaingocphuong@gmail.com',
-  resume:   '/resume.pdf',
+  resume:   '/Tam_Mai_PM_Resume.pdf',
   linkedin: 'https://www.linkedin.com/in/tammaingoc/',
   github:   'https://github.com/tammai1610',
 };
