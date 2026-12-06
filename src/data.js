@@ -437,7 +437,7 @@ export const PROJECTS = {
    Camera shows the whole roll. */
 export const ABOUT = {
   label: 'About',
-  title: 'Little pieces of me.',
+  title: 'Life, on film.',
   line: 'Pick a keychain. The roll finds it.',
   keys: [
     { id: 'vietnam', label: 'Vietnam', photo: 'home-bbq' },
