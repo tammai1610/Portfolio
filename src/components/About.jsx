@@ -14,12 +14,12 @@ export const About = () => {
   return (
     <div ref={ref}>
       <FilmSection label={A.label} title={A.title}>
-        <div style={{ marginTop: 'clamp(72px, 9vw, 110px)' }}>
-          <Nightstand title={A.books} hint={A.bookHint} />
+        <div style={{ marginTop: 36, display: 'flex', justifyContent: 'center' }}>
+          <ArrowLink href="#/darkroom" gap={18} style={{ fontSize: 12, color: C.paper }}>{A.darkroom.label}</ArrowLink>
         </div>
 
-        <div className="about-links" style={{ marginTop: 56, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '8px 40px', textAlign: 'center' }}>
-          <ArrowLink href="#/darkroom" gap={18} style={{ fontSize: 12, color: C.paper }}>{A.darkroom.label}</ArrowLink>
+        <div style={{ marginTop: 'clamp(72px, 9vw, 110px)' }}>
+          <Nightstand title={A.books} hint={A.bookHint} />
         </div>
       </FilmSection>
     </div>

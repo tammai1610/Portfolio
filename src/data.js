@@ -508,7 +508,7 @@ export const SAYHI = {
    film: true = shot on the disposable (gets the film border). Captions marked (?) are guesses: check them. */
 export const DARKROOM = {
   label: 'The darkroom',
-  title: 'The darkroom.',
+  title: 'Life, on film.',
   intro: 'Me, off the clock.',
   hint: 'Tap a photo to open it.',
   back: 'Back to the shop',
@@ -520,9 +520,9 @@ export const DARKROOM = {
   },
   rolls: [
     {
-      id: 'film', n: '01', title: 'On a disposable', note: 'Shot on a Fujifilm QuickSnap.',
+      id: 'film', n: '01', title: 'On a disposable', note: 'Moments, captured.',
       photos: [
-        { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'The camera that came along', place: 'Home' },
+        { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'Favorite duo', place: 'Home' },
         { src: '/photos/darkroom/film-shoshone.jpg', w: 1600, h: 1081, tone: '#515148', caption: 'Shoshone Falls', place: 'Twin Falls, Idaho', film: true },
         { src: '/photos/darkroom/film-lodge.jpg', w: 1600, h: 1081, tone: '#324041', caption: 'Lamps in the old lodge', place: 'Yellowstone', film: true },
         { src: '/photos/darkroom/film-you-are-here.jpg', w: 1600, h: 1081, tone: '#868077', caption: 'You are here', place: 'Jenny Lake', film: true },
@@ -553,7 +553,7 @@ export const DARKROOM = {
         { src: '/photos/darkroom/home-meal.jpg', w: 1200, h: 1600, tone: '#7E706C', caption: 'Thịt luộc and canh chua', place: 'Home' },
         { src: '/photos/darkroom/home-bbq.jpg', w: 1020, h: 1020, tone: '#826950', caption: 'Thịt nướng and nem nướng', place: 'Home' },
         { src: '/photos/darkroom/home-fried-rice.jpg', w: 830, h: 590, tone: '#AE9A68', caption: 'Cơm chiên, by the tray', place: 'Asian Christmas potluck' },
-        { src: '/photos/darkroom/home-tiramisu.jpg', w: 1125, h: 1500, tone: '#61646A', caption: 'Tiramisu on a blue placemat', place: 'Home' },
+        { src: '/photos/darkroom/home-tiramisu.jpg', w: 1125, h: 1500, tone: '#61646A', caption: 'Tiramisu, served perfect with green tea', place: 'Home' },
         { src: '/photos/darkroom/home-thit-kho.jpg', w: 1600, h: 1515, tone: '#A8865C', caption: 'Thịt kho trứng', place: 'Home' },
         { src: '/photos/darkroom/home-table.jpg', w: 1600, h: 1200, tone: '#A89185', caption: 'A warm home meal', place: 'Home' },
         { src: '/photos/darkroom/home-bun.jpg', w: 1020, h: 1020, tone: '#96846A', caption: 'Bún thịt nướng', place: 'Home' },
@@ -564,19 +564,19 @@ export const DARKROOM = {
     {
       id: 'city', n: '04', title: 'Cities, in between', note: 'Streets I walked on the way somewhere.',
       photos: [
-        { src: '/photos/darkroom/pike-flowers.jpg', w: 1066, h: 1600, tone: '#655955', caption: 'Choosing flowers', place: 'Pike Place Market' },
+        { src: '/photos/darkroom/pike-flowers.jpg', w: 1066, h: 1600, tone: '#655955', caption: 'Flowers, for a flower lover', place: 'Pike Place Market' },
         { src: '/photos/darkroom/quad-tree.jpg', w: 1125, h: 1500, tone: '#453B25', caption: 'Golden hour under the tree', place: 'University of Washington' },
         { src: '/photos/darkroom/ivy-hall.jpg', w: 1200, h: 1600, tone: '#3E5368', caption: 'Ivy, turning', place: 'University of Washington' },
-        { src: '/photos/darkroom/chicago-loop.jpg', w: 1125, h: 1500, tone: '#726964', caption: 'Under the L', place: 'Chicago' },
-        { src: '/photos/darkroom/anne-frank-memorial.jpg', w: 1200, h: 1600, tone: '#7D6C61', caption: 'Anne Frank Memorial', place: 'Boise, Idaho' },
+        { src: '/photos/darkroom/chicago-loop.jpg', w: 1125, h: 1500, tone: '#726964', caption: 'And when I’m back in', place: 'Chicago' },
+        { src: '/photos/darkroom/anne-frank-memorial.jpg', w: 1200, h: 1600, tone: '#7D6C61', caption: 'My daily walk along the Boise River', place: 'Anne Frank Memorial, Boise' },
       ],
     },
     {
       id: 'quiet', n: '05', title: 'Quiet', note: 'Slow days and still places.',
       photos: [
         { src: '/photos/darkroom/idaho-overlook.jpg', w: 1125, h: 1500, tone: '#706D6C', caption: 'Sitting with the view', place: 'Idaho' },
-        { src: '/photos/darkroom/park-bench.jpg', w: 1125, h: 1500, tone: '#62644C', caption: 'Someone else’s quiet afternoon', place: 'McKinney, Texas' },
-        { src: '/photos/darkroom/idaho-dock.jpg', w: 1200, h: 1600, tone: '#526277', caption: 'The swimming dock', place: 'Near Twin Falls, Idaho' },
+        { src: '/photos/darkroom/park-bench.jpg', w: 1125, h: 1500, tone: '#62644C', caption: 'Peace', place: 'McKinney, Texas' },
+        { src: '/photos/darkroom/idaho-dock.jpg', w: 1200, h: 1600, tone: '#526277', caption: 'Cool water on a hot day', place: 'Near Twin Falls, Idaho' },
         { src: '/photos/darkroom/kayak.jpg', w: 1600, h: 1200, tone: '#6F797B', caption: 'Kayaking', place: 'Rock Springs, Florida' },
         { src: '/photos/darkroom/home-shelf.jpg', w: 1200, h: 1600, tone: '#494038', caption: 'A streak of sunlight', place: 'Moji Bookstore, Tampa' },
       ],
