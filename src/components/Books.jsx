@@ -7,10 +7,11 @@ import { note } from '../track';
    and each opens a note card with a small drawing of the book's idea. */
 
 const TONES = [C.sage, '#A88878', '#7B96A6', C.dust, C.matcha, '#9B7D4A', C.red, '#2B4C8C'];
-const coverUrl = (id) => `https://covers.openlibrary.org/b/id/${id}-M.jpg`;
+// by cover id, or by ISBN for the exact edition; default=false makes a missing cover fail so the typeset one shows
+const coverUrl = (b) => (b.isbn ? `https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false` : `https://covers.openlibrary.org/b/id/${b.cover}-M.jpg`);
 
 const Cover = ({ b, i, h }) => {
-  const [failed, setFailed] = useState(!b.cover);
+  const [failed, setFailed] = useState(!b.cover && !b.isbn);
   const w = Math.round(h * 0.66);
   if (failed) {
     const long = Math.max(...b.title.split(' ').map((x) => x.length));
@@ -21,7 +22,7 @@ const Cover = ({ b, i, h }) => {
       </span>
     );
   }
-  return <img src={coverUrl(b.cover)} alt="" width={w} height={h} loading="lazy" decoding="async" onError={() => setFailed(true)}
+  return <img src={coverUrl(b)} alt="" width={w} height={h} loading="lazy" decoding="async" onError={() => setFailed(true)}
     style={{ width: w, height: h, objectFit: 'cover', display: 'block', background: TONES[i % TONES.length] }} />;
 };
 
