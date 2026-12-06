@@ -351,7 +351,7 @@ export const EXPERIENCE = {
         'Own 12 dashboards and wrote SQL validation (CTEs, window functions) before production',
       ],
       impact: ['Registered users 1,200 → 5,300 (~4x)', 'Helped unlock $10K in grants', 'Probation dashboard used by 9 advisors weekly', '5 discrepancies caught, advisor onboarding cut ~2 weeks'],
-      links: [{ label: 'Advisor training deck', href: 'https://claude.ai/artifact/4FxTc5KgppJYwko8UEiZTa' }],
+      links: [],
     },
     {
       id: 'elevance', company: 'Elevance Health', role: 'Business Information Analyst Intern', dates: 'Jun – Aug 2024',
