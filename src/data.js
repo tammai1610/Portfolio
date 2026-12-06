@@ -524,7 +524,7 @@ export const DARKROOM = {
       photos: [
         { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'Favorite duo', place: 'Home' },
         { src: '/photos/darkroom/film-shoshone.jpg', w: 1600, h: 1081, tone: '#515148', caption: 'Shoshone Falls', place: 'Twin Falls, Idaho', film: true },
-        { src: '/photos/darkroom/film-lodge.jpg', w: 1600, h: 1081, tone: '#324041', caption: 'Lamps in the old lodge', place: 'Yellowstone', film: true },
+        { src: '/photos/darkroom/film-lodge.jpg', w: 1600, h: 1081, tone: '#324041', caption: 'Seeking memories', place: 'Yellowstone', film: true },
         { src: '/photos/darkroom/film-you-are-here.jpg', w: 1600, h: 1081, tone: '#868077', caption: 'You are here', place: 'Jenny Lake', film: true },
         { src: '/photos/darkroom/film-jenny-lake.jpg', w: 1600, h: 1081, tone: '#898F8D', caption: 'Jenny Lake from Inspiration Point', place: 'Grand Teton', film: true },
         { src: '/photos/darkroom/film-window.jpg', w: 1600, h: 1081, tone: '#9F928E', caption: 'Us in the window, waiting on bison burgers', place: 'Yellowstone', film: true },
