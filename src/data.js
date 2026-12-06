@@ -1,11 +1,11 @@
 /* Every word on the site lives here. Edit copy in this file only; layout files never need touching for copy changes.
-   Facts come from resume.pdf (the PM resume, November 2026). Quiescent is pre-launch: no launch or usage numbers,
+   Facts come from Tam_Mai_PM_Resume.pdf (the PM resume, December 2026). Quiescent is pre-launch: no launch or usage numbers,
    discovery was co-led, and the AI assistant is planned, not live. */
 
 export const LINKS = {
   email:    'mailto:tammaingocphuong@gmail.com',
   emailText: 'tammaingocphuong@gmail.com',
-  resume:   '/resume.pdf',
+  resume:   '/Tam_Mai_PM_Resume.pdf',
   linkedin: 'https://www.linkedin.com/in/tammaingoc/',
   github:   'https://github.com/tammai1610',
 };
@@ -350,7 +350,7 @@ export const EXPERIENCE = {
         'Found an at-risk student outreach gap in advisor interviews and pitched a probation-tracking dashboard',
         'Own 12 dashboards and wrote SQL validation (CTEs, window functions) before production',
       ],
-      impact: ['Registered users 1,200 → 5,300 (~4x)', 'Helped unlock $10K in grants', 'Probation dashboard used by 9 advisors weekly', '5 discrepancies caught, advisor onboarding cut ~2 weeks'],
+      impact: ['Registered users 1,200 → 5,300 (~4x)', 'Probation dashboard used by 9 advisors weekly', '5 discrepancies caught, advisor onboarding cut ~2 weeks'],
       links: [],
     },
     {
