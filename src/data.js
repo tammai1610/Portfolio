@@ -356,6 +356,7 @@ export const EXPERIENCE = {
     {
       id: 'elevance', company: 'Elevance Health', role: 'Business Information Analyst Intern', dates: 'Jun – Aug 2024',
       photo: '/photos/elevance-1.jpeg',
+      photos: [{ src: '/photos/elevance-welcome.jpg', caption: 'Day one welcome card' }],
       resp: [
         'Resolved 10 reporting tickets across 1.8M claim records with SQL stored procedures, joins, and CTEs',
         'Pushed for cross-functional syncs to replace async back-and-forth between ops and engineering',
@@ -440,7 +441,7 @@ export const ABOUT = {
   title: 'Life, on film.',
   line: 'Pick a keychain. The roll finds it.',
   keys: [
-    { id: 'vietnam', label: 'Vietnam', photo: 'home-bbq' },
+    { id: 'vietnam', label: 'Vietnam', photo: 'vietnam-ao-dai' },
     { id: 'mountain', label: 'Mountain', photo: 'teton-barn' },
     { id: 'books', label: 'Books', photo: 'home-shelf' },
     { id: 'still', label: 'Stillness', photo: 'idaho-overlook' },
@@ -543,8 +544,9 @@ export const DARKROOM = {
       ],
     },
     {
-      id: 'home', n: '03', title: 'Home, on a plate', note: 'The food that tastes like Vietnam.',
+      id: 'home', n: '03', title: 'Home', note: 'Vietnam, and the food that tastes like it.',
       photos: [
+        { src: '/photos/darkroom/vietnam-ao-dai.jpg', w: 1067, h: 1600, tone: '#958E8D', caption: 'Last day of high school, in signed áo dài', place: 'Vietnam' },
         { src: '/photos/darkroom/home-meal.jpg', w: 1200, h: 1600, tone: '#7E706C', caption: 'Thịt luộc and canh chua', place: 'Home' },
         { src: '/photos/darkroom/home-bbq.jpg', w: 1020, h: 1020, tone: '#826950', caption: 'Thịt nướng and nem nướng', place: 'Home' },
         { src: '/photos/darkroom/home-fried-rice.jpg', w: 830, h: 590, tone: '#AE9A68', caption: 'Cơm chiên, by the tray', place: 'Cooking for a crowd' },
@@ -567,6 +569,7 @@ export const DARKROOM = {
         { src: '/photos/darkroom/idaho-overlook.jpg', w: 1125, h: 1500, tone: '#706D6C', caption: 'Sitting with the view', place: 'Idaho' },
         { src: '/photos/darkroom/park-bench.jpg', w: 1125, h: 1500, tone: '#62644C', caption: 'Someone else’s quiet afternoon', place: 'By the pond' },
         { src: '/photos/darkroom/idaho-dock.jpg', w: 1200, h: 1600, tone: '#526277', caption: 'Dock day', place: 'Idaho' },
+        { src: '/photos/darkroom/kayak.jpg', w: 1600, h: 1200, tone: '#6F797B', caption: 'Thumbs up from the kayak', place: 'Florida (?)' },
         { src: '/photos/darkroom/home-shelf.jpg', w: 1200, h: 1600, tone: '#494038', caption: 'The classics shelf', place: 'A Tampa bookstore' },
       ],
     },

@@ -19,7 +19,7 @@ const DISHES = [
 ];
 // a photo can carry several tags: a hike can be Mountain and Stillness, cooking can be Vietnam and Stillness
 const TAGS = {
-  'home-meal': ['vietnam', 'still'], 'home-bbq': ['vietnam'], 'home-fried-rice': ['vietnam'], 'home-tiramisu': ['vietnam'],
+  'vietnam-ao-dai': ['vietnam'], 'kayak': ['still'], 'home-meal': ['vietnam', 'still'], 'home-bbq': ['vietnam'], 'home-fried-rice': ['vietnam'], 'home-tiramisu': ['vietnam'],
   'dish-1': ['vietnam', 'still'], 'dish-2': ['vietnam'], 'dish-3': ['vietnam'], 'dish-4': ['vietnam'], 'dish-5': ['vietnam'],
   'skyline-trail': ['mountain'], 'rainier-look': ['mountain', 'still'], 'rainier-lichen': ['mountain'], 'paradise-sunset': ['mountain', 'still'],
   'teton-barn': ['mountain'], 'cascade-canyon': ['mountain', 'still'], 'micron-hike': ['mountain'], 'bogus-basin': ['mountain'], 'canyon-falls': ['mountain'],
@@ -192,7 +192,7 @@ const Head = ({ which, title, line }) => (
 
 /* ---------- A. The rack and one roll ---------- */
 const ROLL_A = ['quicksnap', 'skyline-trail', 'rainier-look', 'rainier-lichen', 'paradise-sunset', 'teton-barn', 'cascade-canyon', 'film-jenny-lake',
-  'film-you-are-here', 'idaho-overlook', '#breath', 'park-bench', 'idaho-dock', 'home-shelf', '#books', 'home-meal', 'home-bbq', 'dish-1', 'dish-5',
+  'film-you-are-here', 'idaho-overlook', '#breath', 'park-bench', 'idaho-dock', 'kayak', 'home-shelf', '#books', 'vietnam-ao-dai', 'home-meal', 'home-bbq', 'dish-1', 'dish-5',
   'home-fried-rice', 'home-tiramisu', 'dish-4', 'film-shoshone', 'bogus-basin', 'canyon-falls', 'pike-flowers', 'quad-tree', 'ivy-hall',
   'chicago-loop', 'anne-frank-memorial', 'film-lodge', 'film-window', 'micron-hike'];
 
