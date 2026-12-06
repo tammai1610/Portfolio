@@ -230,8 +230,9 @@ export const About = () => {
         {story && <div key={story.id} className="pop"><Story c={story} /></div>}
       </div>
 
-      <div style={{ marginTop: 56, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '8px 20px', textAlign: 'center' }}>
+      <div style={{ marginTop: 56, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '8px 40px', textAlign: 'center' }}>
         <ArrowLink href="#/lab" gap={18} style={{ fontSize: 12 }}>{A.lab.label}</ArrowLink>
+        <ArrowLink href="#/darkroom" gap={18} style={{ fontSize: 12 }}>{A.darkroom.label}</ArrowLink>
       </div>
       </div>
     </section>

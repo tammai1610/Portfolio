@@ -1,0 +1,255 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { C, F, R } from '../theme';
+import { DARKROOM as D } from '../data';
+import { SectionLabel, BigTitle, BackLink } from './ui';
+import { note } from '../track';
+
+/* The darkroom (#/darkroom): every photo, grouped in rolls, laid out loose like prints on a table.
+   Photos "develop" in when they scroll into view. Click any frame for the lightbox (arrows, Esc, swipe). */
+
+const ALL = D.rolls.flatMap((r) => r.photos.map((p) => ({ ...p, roll: r.title })));
+const indexOf = (src) => ALL.findIndex((p) => p.src === src);
+const pad = (n) => String(n).padStart(2, '0');
+
+/* fade a frame from safelight-red to full color the first time it is seen */
+const useDeveloped = () => {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return undefined;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); obs.disconnect(); } }, { threshold: 0.25 });
+    obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+  return [ref, on];
+};
+
+const Frame = ({ p, k, mobileCol, onOpen }) => {
+  const [ref, developed] = useDeveloped();
+  const [col, span, push] = p.at;
+  const i = indexOf(p.src);
+  return (
+    <figure ref={ref} className={`dr-item${developed ? ' developed' : ''}`} style={{
+      '--col': `${col} / span ${span}`, '--mcol': mobileCol, '--mt': push,
+    }}>
+      <button type="button" className={`dr-print${p.film ? ' film' : ''}`} onClick={() => onOpen(i)}
+        aria-label={`Open photo ${i + 1} of ${ALL.length}: ${p.caption}, ${p.place}`}
+        style={{ transform: `rotate(${p.film ? [-1.2, 0.9, -0.6, 1.1][k % 4] : 0}deg)` }}>
+        <span className="dr-img" style={{ aspectRatio: `${p.w} / ${p.h}`, background: p.tone, borderRadius: p.film ? 2 : R.xs }}>
+          <img src={p.src} alt={`${p.caption}, ${p.place}`} loading="lazy" decoding="async" width={p.w} height={p.h} />
+        </span>
+        {p.film && <span className="dr-edge" aria-hidden="true"><span>FUJIFILM 400</span><span>▸ {pad(i + 1)}A</span></span>}
+      </button>
+      <figcaption className="dr-cap">
+        <span style={{ fontFamily: F.mono, fontSize: 12, color: C.red, letterSpacing: '0.06em' }}>№ {pad(i + 1)}</span>
+        <span style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 17, color: C.paper }}>{p.caption}</span>
+        <span style={{ fontFamily: F.label, fontSize: 10, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.dust }}>{p.place}</span>
+      </figcaption>
+    </figure>
+  );
+};
+
+/* phones: landscapes run edge to edge, portraits step left and right */
+const mobileCols = (photos) => {
+  let side = 0;
+  return photos.map((p) => {
+    if (p.w > p.h) return '1 / -1';
+    side += 1;
+    return side % 2 ? '1 / span 5' : '2 / span 5';
+  });
+};
+
+const Roll = ({ r, onOpen }) => {
+  const cols = mobileCols(r.photos);
+  return (
+    <section aria-labelledby={`roll-${r.id}`} style={{ marginTop: 'clamp(96px, 12vw, 160px)' }}>
+      <header style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '12px 40px' }}>
+        <span aria-hidden="true" className="dr-num">{r.n}</span>
+        <div style={{ flex: '1 1 320px', maxWidth: 620, paddingBottom: 'clamp(6px, 1.4vw, 18px)' }}>
+          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.2em', color: C.red }}>ROLL {r.n} · {r.photos.length} FRAMES</span>
+          <h3 id={`roll-${r.id}`} style={{ margin: '8px 0 0', fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(34px, 4.6vw, 56px)', lineHeight: 1, color: C.paper }}>{r.title}</h3>
+          <p style={{ margin: '14px 0 0', fontFamily: F.body, fontSize: 19, lineHeight: 1.55, color: C.glass }}>{r.note}</p>
+        </div>
+      </header>
+      <div className="dr-grid">
+        {r.photos.map((p, k) => <Frame key={p.src} p={p} k={k} mobileCol={cols[k]} onOpen={onOpen} />)}
+      </div>
+    </section>
+  );
+};
+
+/* the index: one long strip of film with every frame on it */
+const ContactStrip = ({ onOpen }) => (
+  <nav aria-label="All photos" className="dr-strip">
+    <div className="dr-strip-row">
+      {ALL.map((p, i) => (
+        <button key={p.src} type="button" onClick={() => onOpen(i)} aria-label={`Open photo ${i + 1}: ${p.caption}`} className="dr-thumb">
+          <img src={p.src} alt="" loading="lazy" decoding="async" style={{ background: p.tone }} />
+          <span aria-hidden="true">{pad(i + 1)}</span>
+        </button>
+      ))}
+    </div>
+  </nav>
+);
+
+const Lightbox = ({ at, setAt, close }) => {
+  const p = ALL[at];
+  const closeBtn = useRef(null);
+  const start = useRef(null);
+  const go = useCallback((d) => setAt((x) => (x + d + ALL.length) % ALL.length), [setAt]);
+
+  useEffect(() => {
+    const prevFocus = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeBtn.current?.focus();
+    return () => { document.body.style.overflow = prevOverflow; prevFocus?.focus?.(); };
+  }, []);
+
+  useEffect(() => {
+    const k = (e) => {
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [go, close]);
+
+  // keep the neighbours warm so arrows feel instant
+  useEffect(() => { [1, -1].forEach((d) => { const img = new Image(); img.src = ALL[(at + d + ALL.length) % ALL.length].src; }); }, [at]);
+
+  const arrow = (d, label) => (
+    <button type="button" className="dr-lb-btn" onClick={() => go(d)} aria-label={label}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        {d > 0 ? <path d="M4 12h15M13 6l6 6-6 6" /> : <path d="M20 12H5M11 6l-6 6 6 6" />}
+      </svg>
+    </button>
+  );
+
+  return (
+    <div role="dialog" aria-modal="true" aria-label={`${p.caption}, ${p.place}`} className="dr-lb"
+      onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+      onPointerDown={(e) => { start.current = e.clientX; }}
+      onPointerUp={(e) => { if (start.current == null) return; const dx = e.clientX - start.current; start.current = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); }}>
+      <div className="dr-lb-top">
+        <span style={{ fontFamily: F.mono, fontSize: 13, color: C.dust }}>{pad(at + 1)} / {pad(ALL.length)} · {p.roll}</span>
+        <button ref={closeBtn} type="button" className="dr-lb-btn" onClick={close} aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <figure key={p.src} className="dr-lb-fig pop" style={{ margin: 0 }}>
+        <img src={p.src} alt={`${p.caption}, ${p.place}`} className={p.film ? 'film' : ''} draggable="false" />
+        <figcaption style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'center', gap: '4px 14px', textAlign: 'center' }}>
+          <span style={{ fontFamily: F.hand, fontSize: 22, color: C.paper }}>{p.caption}</span>
+          <span style={{ fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.dust }}>{p.place}{p.film ? ' · on film' : ''}</span>
+        </figcaption>
+      </figure>
+      <div className="dr-lb-nav">{arrow(-1, 'Previous photo')}{arrow(1, 'Next photo')}</div>
+    </div>
+  );
+};
+
+export const Darkroom = () => {
+  const [open, setOpen] = useState(null);
+  useEffect(() => { note('darkroom', 'Visited the darkroom'); }, []);
+  const close = useCallback(() => setOpen(null), []);
+
+  return (
+    <section id="darkroom" className="dr" style={{ position: 'relative', background: C.film, color: C.paper, padding: '40px 24px 140px' }}>
+      <div aria-hidden="true" className="dr-safelight" />
+      <div style={{ position: 'relative', maxWidth: 1320, margin: '0 auto' }}>
+        <BackLink href="#about" light>{D.back}</BackLink>
+        <div style={{ marginTop: 36, display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '24px 48px' }}>
+          <div>
+            <SectionLabel n="04" light>{D.label}</SectionLabel>
+            <BigTitle style={{ color: C.paper }}>{D.title}</BigTitle>
+          </div>
+          <div style={{ flex: '0 1 440px' }}>
+            <p style={{ margin: 0, fontFamily: F.body, fontSize: 20, lineHeight: 1.55, color: C.glass }}>{D.intro}</p>
+            <p style={{ margin: '12px 0 0', fontFamily: F.label, fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dust }}>{D.hint}</p>
+          </div>
+        </div>
+
+        <ContactStrip onOpen={setOpen} />
+
+        {D.rolls.map((r) => <Roll key={r.id} r={r} onOpen={setOpen} />)}
+
+        <p style={{ marginTop: 140, textAlign: 'center', fontFamily: F.hand, fontSize: 24, color: C.dust }}>More rolls in the drying rack.</p>
+      </div>
+      {open != null && <Lightbox at={open} setAt={setOpen} close={close} />}
+    </section>
+  );
+};
+
+export const DARKROOM_CSS = `
+.dr-safelight { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(60% 420px at 85% 0, rgba(200,66,59,.22), transparent 70%), radial-gradient(40% 300px at 0 30%, rgba(200,66,59,.08), transparent 70%); }
+
+/* the big outlined roll number */
+.dr-num { font-family: ${F.display}; font-size: clamp(110px, 16vw, 220px); line-height: .8; color: transparent;
+  -webkit-text-stroke: 1.5px rgba(238,240,238,.35); letter-spacing: -0.04em; }
+
+/* loose 12-column table: each print picks its column, width and how far it drops */
+.dr-grid { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2.4vw, 36px); row-gap: clamp(48px, 6vw, 88px); align-items: start; }
+.dr-item { grid-column: var(--col); margin: 0; margin-top: calc(var(--mt) * 1px); transition: filter .5s ease, opacity .5s ease; }
+.dr-grid:has(.dr-print:hover) .dr-item:not(:has(.dr-print:hover)) { filter: brightness(.45) saturate(.6); }
+
+.dr-print { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; color: inherit; position: relative;
+  transition: translate .45s cubic-bezier(.2,.7,.2,1), rotate .45s; }
+.dr-print:hover, .dr-print:focus-visible { translate: 0 -8px; rotate: 0deg; }
+.dr-img { display: block; width: 100%; overflow: hidden; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+.dr-img img { width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: brightness(.18) sepia(1) saturate(3) hue-rotate(-28deg); opacity: .55; scale: 1.04;
+  transition: filter 2.4s ease, opacity 1.4s ease, scale 2.4s ease; }
+.developed .dr-img img { filter: none; opacity: 1; scale: 1; }
+.dr-print:hover .dr-img img { scale: 1.025; transition: scale .8s ease; }
+
+/* film border: black frame, sprocket holes, orange edge print */
+.dr-print.film { background: #15110E; padding: 22px 12px; border-radius: 4px; box-shadow: 0 24px 50px rgba(0,0,0,.5); }
+.dr-print.film .dr-img { box-shadow: none; }
+.dr-print.film::before, .dr-print.film::after { content: ''; position: absolute; left: 10px; right: 10px; height: 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 7px, rgba(238,240,238,.82) 7px 17px, transparent 17px 24px); border-radius: 2px; }
+.dr-print.film::before { top: 7px; }
+.dr-print.film::after { bottom: 7px; }
+.dr-edge { position: absolute; left: 16px; right: 16px; bottom: -1px; transform: translateY(100%); display: flex; justify-content: space-between;
+  font-family: ${F.mono}; font-size: 10px; letter-spacing: .14em; color: #E8892B; padding-top: 6px; }
+
+.dr-cap { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.dr-print.film + .dr-cap { margin-top: 26px; }
+
+/* contact strip */
+.dr-strip { margin-top: clamp(48px, 6vw, 72px); overflow-x: auto; background: #15110E; border-radius: 6px; position: relative;
+  scrollbar-width: thin; scrollbar-color: ${C.inkSoft} transparent; }
+.dr-strip-row { display: flex; gap: 10px; padding: 22px 12px; width: max-content; position: relative; }
+.dr-strip-row::before, .dr-strip-row::after { content: ''; position: absolute; left: 0; right: 0; height: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(238,240,238,.7) 6px 14px, transparent 14px 20px); }
+.dr-strip-row::before { top: 7px; }
+.dr-strip-row::after { bottom: 7px; }
+.dr-thumb { position: relative; padding: 0; border: 0; background: none; cursor: pointer; height: 74px; flex-shrink: 0; }
+.dr-thumb img { height: 100%; width: auto; display: block; border-radius: 2px; filter: grayscale(.85) brightness(.75); transition: filter .3s; }
+.dr-thumb:hover img, .dr-thumb:focus-visible img { filter: none; }
+.dr-thumb span { position: absolute; left: 4px; bottom: 2px; font-family: ${F.mono}; font-size: 9px; color: #E8892B; }
+
+/* lightbox */
+.dr-lb { position: fixed; inset: 0; z-index: 200; background: ${C.film}; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 64px 20px 84px; touch-action: pan-y; }
+.dr-lb-top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0 24px; }
+.dr-lb-fig { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
+.dr-lb-fig img { max-width: min(92vw, 1400px); max-height: calc(100vh - 210px); object-fit: contain; border-radius: ${R.xs}px; user-select: none; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.dr-lb-fig img.film { border: 14px solid #15110E; border-radius: 4px; }
+.dr-lb-nav { position: absolute; bottom: 20px; left: 0; right: 0; display: flex; justify-content: center; gap: 16px; }
+.dr-lb-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(238,240,238,.4); background: transparent; color: ${C.paper};
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, color .2s; }
+.dr-lb-btn:hover { background: ${C.gold}; color: ${C.ink}; border-color: ${C.gold}; }
+
+@media (max-width: 760px) {
+  .dr-grid { grid-template-columns: repeat(6, 1fr); row-gap: 48px; }
+  .dr-item { grid-column: var(--mcol); margin-top: 0; }
+  .dr-grid:has(.dr-print:hover) .dr-item:not(:has(.dr-print:hover)) { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-img img { filter: none; opacity: 1; scale: 1; transition: none; }
+  .dr-print, .dr-item { transition: none; }
+}
+`;

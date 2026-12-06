@@ -446,6 +446,7 @@ export const ABOUT = {
       text: 'A few minutes of stillness each day. It keeps me calm enough to listen well, and that makes me better at everything else.' },
   ],
   lab: { label: 'Visit the lab' },
+  darkroom: { label: 'Step into the darkroom' },
 };
 
 /* ---------- The lab (#/lab): full shelf and kitchen ---------- */
@@ -493,4 +494,67 @@ export const SAYHI = {
   contact: 'KEEP IN TOUCH',
   thanks: 'Thank you for visiting. Come back soon!',
   take: 'Take receipt',
+};
+
+/* ---------- The darkroom (#/darkroom): the photo collection ----------
+   Each roll is one chapter. film: true = shot on the Fujifilm QuickSnap (gets the film border).
+   at: [first column, columns wide, push down in px] on a 12-column grid. Phones ignore it and flow on their own.
+   tone: the photo's average color, shown while it loads. Captions marked (?) are guesses: check them. */
+export const DARKROOM = {
+  label: 'The darkroom',
+  title: 'The darkroom.',
+  intro: "Nineteen frames I didn't want to leave in my camera roll. Some on a disposable, most on my phone, all of them somewhere I wanted to remember.",
+  hint: 'Tap any frame to see it big.',
+  back: 'Back to the rack',
+  rolls: [
+    {
+      id: 'disposable', n: '01', title: 'On a disposable',
+      note: 'One Fujifilm QuickSnap, 27 exposures, no screen to check. Idaho to Yellowstone to the Tetons to Montana, and I only saw these when the roll came back.',
+      photos: [
+        { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'The camera that came along', place: 'Home', at: [1, 4, 0] },
+        { src: '/photos/darkroom/film-shoshone.jpg', w: 1600, h: 1081, tone: '#515148', caption: 'Shoshone Falls', place: 'Twin Falls, Idaho', film: true, at: [6, 7, 90] },
+        { src: '/photos/darkroom/film-lodge.jpg', w: 1600, h: 1081, tone: '#324041', caption: 'Lamps in the old lodge', place: 'Yellowstone (?)', film: true, at: [2, 6, 40] },
+        { src: '/photos/darkroom/film-you-are-here.jpg', w: 1600, h: 1081, tone: '#868077', caption: 'You are here', place: 'Jenny Lake', film: true, at: [8, 5, 150] },
+        { src: '/photos/darkroom/film-jenny-lake.jpg', w: 1600, h: 1081, tone: '#898F8D', caption: 'Jenny Lake from Inspiration Point', place: 'Grand Teton', film: true, at: [1, 8, 30] },
+        { src: '/photos/darkroom/film-window.jpg', w: 1600, h: 1081, tone: '#9F928E', caption: 'Us, in the window', place: 'Missoula, Montana (?)', film: true, at: [6, 6, 60] },
+      ],
+    },
+    {
+      id: 'mountain', n: '02', title: 'The mountain',
+      note: 'Rainier, from the trail up to the last light. I kept turning around to look at it.',
+      photos: [
+        { src: '/photos/darkroom/skyline-trail.jpg', w: 1066, h: 1600, tone: '#626C72', caption: 'Skyline Trail', place: 'Mt. Rainier', at: [1, 4, 0] },
+        { src: '/photos/darkroom/rainier-look.jpg', w: 1216, h: 1600, tone: '#4B514E', caption: 'Looking up', place: 'Paradise meadows', at: [6, 5, 120] },
+        { src: '/photos/darkroom/rainier-lichen.jpg', w: 1600, h: 1066, tone: '#6D6E6A', caption: 'Lichen on the rocks', place: 'Mt. Rainier', at: [2, 6, 40] },
+        { src: '/photos/darkroom/paradise-sunset.jpg', w: 1200, h: 1600, tone: '#535658', caption: 'Last light', place: 'Mt. Rainier', at: [9, 4, 0] },
+      ],
+    },
+    {
+      id: 'water', n: '03', title: 'Summer water',
+      note: 'Hot days, cold water, and everyone sitting on the edge of something.',
+      photos: [
+        { src: '/photos/darkroom/idaho-dock.jpg', w: 1200, h: 1600, tone: '#526277', caption: 'Dock day', place: 'Idaho', at: [1, 5, 0] },
+        { src: '/photos/darkroom/canyon-falls.jpg', w: 1125, h: 1500, tone: '#666767', caption: 'Falls in the canyon', place: 'Idaho', at: [7, 3, 220] },
+        { src: '/photos/darkroom/park-bench.jpg', w: 1125, h: 1500, tone: '#62644C', caption: 'Someone else’s quiet afternoon', place: 'By the pond', at: [10, 3, 60] },
+      ],
+    },
+    {
+      id: 'seattle', n: '04', title: 'Seattle, in between',
+      note: 'Flowers, brick, and late afternoon light through old trees.',
+      photos: [
+        { src: '/photos/darkroom/pike-flowers.jpg', w: 1066, h: 1600, tone: '#655955', caption: 'Choosing flowers', place: 'Pike Place Market', at: [2, 4, 90] },
+        { src: '/photos/darkroom/quad-tree.jpg', w: 1125, h: 1500, tone: '#453B25', caption: 'Golden hour under the tree', place: 'University of Washington (?)', at: [6, 3, 0] },
+        { src: '/photos/darkroom/ivy-hall.jpg', w: 1200, h: 1600, tone: '#3E5368', caption: 'Ivy, turning', place: 'University of Washington (?)', at: [9, 4, 300] },
+      ],
+    },
+    {
+      id: 'home', n: '05', title: 'Slow days at home',
+      note: 'A shelf of classics in afternoon sun, and the food that tastes like home.',
+      photos: [
+        { src: '/photos/darkroom/home-shelf.jpg', w: 1200, h: 1600, tone: '#494038', caption: 'The classics shelf', place: 'A Tampa bookstore', at: [2, 3, 0] },
+        { src: '/photos/darkroom/home-meal.jpg', w: 1200, h: 1600, tone: '#7E706C', caption: 'Thịt luộc and canh chua', place: 'Home', at: [6, 4, 160] },
+        { src: '/photos/darkroom/home-tiramisu.jpg', w: 1125, h: 1500, tone: '#61646A', caption: 'Tiramisu on a blue placemat', place: 'Home', at: [10, 3, 40] },
+      ],
+    },
+  ],
 };
