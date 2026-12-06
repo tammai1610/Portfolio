@@ -3,10 +3,10 @@ import { C, F, R } from '../theme';
 import { KEEPSAKES as K } from '../data';
 
 /* Pacing for the read-aloud reveal (ms) */
-const STEP = 50;       // between words
-const SENTENCE = 300;  // extra pause after . ! ?
-const PARAGRAPH = 500; // extra pause between paragraphs
-const MARK_LAG = 180;  // the marker starts once its word has mostly faded in
+const STEP = 26;       // between words
+const SENTENCE = 140;  // extra pause after . ! ?
+const PARAGRAPH = 220; // extra pause between paragraphs
+const MARK_LAG = 120;  // the marker starts once its word has mostly faded in
 
 /* "**word**" marks a highlight. A unit is what animates as one piece:
    a plain word, a highlight (even if it is several words), and any punctuation stuck to it. */
@@ -107,7 +107,7 @@ export const KEEPSAKES_CSS = `
 /* each word: faint, soft, a few px low until it is read */
 .kn-w {
   display: inline-block; opacity: .15; filter: blur(2px); transform: translateY(4px);
-  transition: opacity .38s ease, filter .38s ease, transform .38s ease;
+  transition: opacity .3s ease, filter .3s ease, transform .3s ease;
   transition-delay: var(--d, 0ms);
 }
 .is-on .kn-w { opacity: 1; filter: blur(0); transform: none; }
@@ -117,7 +117,7 @@ export const KEEPSAKES_CSS = `
   font-weight: 700; border-radius: 5px; padding: 0 3px; margin: 0 -3px;
   background-image: linear-gradient(rgba(237,190,92,.4), rgba(237,190,92,.4));
   background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 60%;
-  transition: background-size .4s ease-out; transition-delay: var(--hd, 0ms);
+  transition: background-size .3s ease-out; transition-delay: var(--hd, 0ms);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 .is-on .kn-hl { background-size: 100% 60%; }

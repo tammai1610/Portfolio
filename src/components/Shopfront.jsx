@@ -83,6 +83,22 @@ const Door = ({ side }) => {
 
 /* The counter: the note, the member card and the skill tags in one row.
    Desktop: 45 / 25 / 30. Tablet: note on top, card and tags side by side. Phone: stacked. */
+const Tags = ({ items, start = 0 }) => (
+  <ul aria-label="Skills" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    {items.map((t, k) => (
+      <li key={t.title} style={{
+        display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 16px 10px 32px',
+        background: C.sand, border: `2px solid ${C.ink}`, borderRadius: `${R.xs}px ${R.lg}px ${R.lg}px ${R.xs}px`,
+        position: 'relative', transform: `rotate(${[-0.8, 0.6, -0.5][(start + k) % 3]}deg)`,
+      }}>
+        <span aria-hidden="true" style={{ position: 'absolute', left: 10, top: '50%', marginTop: -6, width: 12, height: 12, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
+        <span style={{ fontFamily: F.label, fontSize: 11, letterSpacing: '0.14em', fontWeight: 700, textTransform: 'uppercase' }}>{t.title}</span>
+        <span style={{ fontFamily: F.body, fontSize: 16, lineHeight: 1.4, color: C.ink }}>{t.items.join(' · ')}</span>
+      </li>
+    ))}
+  </ul>
+);
+
 const Counter = () => (
   <div className="counter-row" style={{ marginTop: 'clamp(48px, 8vw, 80px)', width: '100%', color: C.ink }}>
     <div className="cr-note"><KeepsakesNote /></div>
@@ -100,23 +116,10 @@ const Counter = () => (
           <span style={{ color: C.gold, fontWeight: 700 }}>{S.member.gpa}</span>
         </div>
       </div>
+      <div style={{ marginTop: 24 }}><Tags items={S.skills.slice(-1)} start={2} /></div>
     </Reveal>
 
-    <Reveal className="cr-skills" delay={120}>
-      <ul aria-label="Skills" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12 }}>
-        {S.skills.map((t, i) => (
-          <li key={t.title} style={{
-            display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 16px 10px 32px',
-            background: C.sand, border: `2px solid ${C.ink}`, borderRadius: `${R.xs}px ${R.lg}px ${R.lg}px ${R.xs}px`,
-            position: 'relative', transform: `rotate(${[-0.8, 0.6, -0.5][i % 3]}deg)`,
-          }}>
-            <span aria-hidden="true" style={{ position: 'absolute', left: 10, top: '50%', marginTop: -6, width: 12, height: 12, borderRadius: '50%', background: C.paper, border: `2px solid ${C.ink}` }} />
-            <span style={{ fontFamily: F.label, fontSize: 11, letterSpacing: '0.14em', fontWeight: 700, textTransform: 'uppercase' }}>{t.title}</span>
-            <span style={{ fontFamily: F.body, fontSize: 16, lineHeight: 1.4, color: C.ink }}>{t.items.join(' · ')}</span>
-          </li>
-        ))}
-      </ul>
-    </Reveal>
+    <Reveal className="cr-skills" delay={120}><Tags items={S.skills.slice(0, -1)} /></Reveal>
   </div>
 );
 
