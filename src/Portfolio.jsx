@@ -11,6 +11,7 @@ import { SayHi } from './components/SayHi';
 import { StoryPage } from './components/StoryPage';
 import { Bookshelf } from './components/Bookshelf';
 import { Darkroom, DARKROOM_CSS } from './components/Darkroom';
+import { Prototypes, PROTO_CSS } from './components/Prototypes';
 import { FloatingResume } from './components/FloatingResume';
 import { MusicPlayer } from './components/MusicPlayer';
 
@@ -55,11 +56,12 @@ const Portfolio = () => {
   if (page === 'story') body = <main><StoryPage id={route[1]} /></main>;
   if (page === 'lab') body = <main><Bookshelf /></main>;
   if (page === 'darkroom') body = <main><Darkroom roll={route[1]} /></main>;
+  if (page === 'proto') body = <main><Prototypes which={route[1]} /></main>;
 
   return (
     <div style={{ minHeight: '100vh', background: C.paper, color: C.ink, fontFamily: F.body, fontSize: 18, overflowX: 'clip' }}>
       <link rel="stylesheet" href={FONTS_URL} />
-      <style>{GLOBAL_CSS + KEEPSAKES_CSS + HERO_CSS + DARKROOM_CSS}</style>
+      <style>{GLOBAL_CSS + KEEPSAKES_CSS + HERO_CSS + DARKROOM_CSS + PROTO_CSS}</style>
 
       <TopBar />
       {body}
