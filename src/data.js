@@ -508,7 +508,7 @@ export const SAYHI = {
    film: true = shot on the disposable (gets the film border). Captions marked (?) are guesses: check them. */
 export const DARKROOM = {
   label: 'The darkroom',
-  title: 'The darkroom.',
+  title: 'Life, on film.',
   intro: 'Me, off the clock.',
   hint: 'Tap a photo to open it.',
   back: 'Back to the shop',
@@ -520,9 +520,9 @@ export const DARKROOM = {
   },
   rolls: [
     {
-      id: 'film', n: '01', title: 'On a disposable', note: 'Shot on a Fujifilm QuickSnap.',
+      id: 'film', n: '01', title: 'On a disposable', note: 'Film just makes it memorable.',
       photos: [
-        { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'The camera that came along', place: 'Home' },
+        { src: '/photos/darkroom/quicksnap.jpg', w: 1200, h: 1600, tone: '#858674', caption: 'Favorite duo', place: 'Home' },
         { src: '/photos/darkroom/film-shoshone.jpg', w: 1600, h: 1081, tone: '#515148', caption: 'Shoshone Falls', place: 'Twin Falls, Idaho', film: true },
         { src: '/photos/darkroom/film-lodge.jpg', w: 1600, h: 1081, tone: '#324041', caption: 'Lamps in the old lodge', place: 'Yellowstone', film: true },
         { src: '/photos/darkroom/film-you-are-here.jpg', w: 1600, h: 1081, tone: '#868077', caption: 'You are here', place: 'Jenny Lake', film: true },
