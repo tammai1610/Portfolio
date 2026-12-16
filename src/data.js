@@ -66,7 +66,7 @@ export const FEATURED = {
   readSuffix: 'min read',
   stories: [
     {
-      id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Pre-launch · MVP Dec 6',
+      id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Pre-launch · MVP coming soon',
       title: 'Building a reading app from zero to one',
       dek: 'Three months as the Technical Product Manager on Quiescent, a pre-launch reading app built by a team of nine across design, product, engineering, and a sponsor.',
       period: 'Sep 2026 – Present',
@@ -127,7 +127,7 @@ export const FEATURED = {
         { t: 'p', text: 'Within two weeks, pull requests were moving through review as expected, and developers had started pinging reviewers on their own. Along the way I realized a team’s workflow is a product too, with its own users, friction points, and definition of done.' },
         { t: 'h', text: 'Launch readiness' },
         { t: 'p', text: 'The final stretch is about getting Quiescent into readers’ hands safely.' },
-        { t: 'p', text: 'I am leading the Chrome Web Store submission, covering Manifest V3 compliance, least-privilege permissions, a privacy policy, and a consent flow. The invite for a beta cohort of 30 to 50 external testers is ready for our December 6 MVP. PDF upload is slotted for the post-launch roadmap.' },
+        { t: 'p', text: 'I am leading the Chrome Web Store submission, covering Manifest V3 compliance, least-privilege permissions, a privacy policy, and a consent flow. The invite for a beta cohort of 30 to 50 external testers is ready for the MVP release, coming soon. PDF upload is slotted for the post-launch roadmap.' },
         { t: 'p', text: 'Our North Star is retention: whether readers come back to what they saved.' },
         { t: 'embed', src: 'https://quiescenttest.netlify.app/signin', label: 'quiescenttest.netlify.app' },
         { t: 'h', text: 'What I learned' },
@@ -313,7 +313,7 @@ export const EXPERIENCE = {
         'Benchmarked 8 LLMs on cost, latency and risk for a planned AI assistant, with a daily usage cap and API key security rules',
         'Leading the Chrome Web Store submission (Manifest V3, least-privilege permissions, privacy policy, consent flow) and a beta of 30 to 50 testers',
       ],
-      impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Team of 9, MVP on December 6'],
+      impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Team of 9, MVP coming soon'],
       links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Clickable prototype', href: 'https://quiescenttest.netlify.app/signin' }],
     },
     {
