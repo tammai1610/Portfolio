@@ -35,7 +35,6 @@ export const SHOPFRONT = {
   member: {
     school: 'University of South Florida',
     degree: 'B.S. in AI & Business Analytics',
-    date: 'May 2027',
     gpa: '3.84 GPA',
   },
   skills: [

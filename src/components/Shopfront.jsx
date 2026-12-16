@@ -112,7 +112,7 @@ const Counter = () => (
         <span style={{ fontFamily: F.display, fontSize: 'clamp(24px, 2.6vw, 32px)', lineHeight: 1.1 }}>{S.member.school}</span>
         <span style={{ fontFamily: F.body, fontSize: 16, color: C.glass }}>{S.member.degree}</span>
         <div style={{ marginTop: 8, display: 'flex', justifyContent: 'space-between', borderTop: `1px dashed ${C.inkSoft}`, paddingTop: 10, fontFamily: F.label, fontSize: 13, fontWeight: 500 }}>
-          <span>{S.member.date}</span>
+          {S.member.date ? <span>{S.member.date}</span> : <span />}
           <span style={{ color: C.gold, fontWeight: 700 }}>{S.member.gpa}</span>
         </div>
       </div>
