@@ -129,7 +129,8 @@ export const FEATURED = {
         { t: 'p', text: 'The final stretch is about getting Quiescent into readers’ hands safely.' },
         { t: 'p', text: 'I am leading the Chrome Web Store submission, covering Manifest V3 compliance, least-privilege permissions, a privacy policy, and a consent flow. The invite for a beta cohort of 30 to 50 external testers is ready for the MVP release, coming soon. PDF upload is slotted for the post-launch roadmap.' },
         { t: 'p', text: 'Our North Star is retention: whether readers come back to what they saved.' },
-        { t: 'embed', src: 'https://quiescenttest.netlify.app/signin', label: 'quiescenttest.netlify.app' },
+        // Hidden for now: this embed is the October prototype (Google sign-in). Restore with a current URL.
+        // { t: 'embed', src: 'https://quiescenttest.netlify.app/signin', label: 'quiescenttest.netlify.app' },
         { t: 'h', text: 'What I learned' },
         { t: 'p', text: 'Three months ago, TPM was a title I was still growing into. Now I know what sits under it: building the roadmap one step at a time, making decisions with data, working across functions to hit the deadlines we agreed on, spotting blockers early and resolving them quickly, and staying close to what customers need most.' },
         { t: 'p', text: 'None of it was easy. The skill I value most is adapting when things change: I killed the streak, took the spec to v2, and rebuilt how the team ships.' },
@@ -137,8 +138,7 @@ export const FEATURED = {
       ],
       links: [
         { label: 'GitHub', href: 'https://github.com/quiescent-app/quiescent' },
-        { label: 'Clickable prototype', href: 'https://quiescenttest.netlify.app/signin' },
-        { label: 'Sign-in flow prototype', href: 'https://claude.ai/artifact/HRonVqtQdXK6npNjyFdh4L' },
+        { label: 'Clickable prototype', href: 'https://claude.ai/artifact/P32gWPKqokRMp4arhDeCzH' },
         { label: 'Design handoff', href: 'https://claude.ai/artifact/2y7j5FKa7k8EyKL1L5djg5' },
       ],
     },
@@ -314,7 +314,7 @@ export const EXPERIENCE = {
         'Leading the Chrome Web Store submission (Manifest V3, least-privilege permissions, privacy policy, consent flow) and a beta of 30 to 50 testers',
       ],
       impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Team of 9, MVP coming soon'],
-      links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Clickable prototype', href: 'https://quiescenttest.netlify.app/signin' }],
+      links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Clickable prototype', href: 'https://claude.ai/artifact/P32gWPKqokRMp4arhDeCzH' }],
     },
     {
       id: 'micron', company: 'Micron Technology', role: 'Technical Product Manager Intern', dates: 'May – Aug 2026',
@@ -401,7 +401,7 @@ export const PROJECTS = {
       artifacts: ['Clickable prototype of the sign-in and save flow', 'PRDs and the MVP backlog', 'Interview synthesis', 'LLM evaluation matrix'],
       tools: ['Chrome Extensions (Manifest V3)', 'React + Vite', 'Neon Postgres', 'Netlify', 'Claude', 'User interviews', 'Competitive analysis'],
       results: ['Killed the streak concept in discovery, before any build', 'Scope cut from 18 features to 6', 'AI cost projected under $5/month at 100 users', 'Staging and production environments set up for beta'],
-      links: [{ label: 'Full story', href: '#/story/quiescent', internal: true }, { label: 'Clickable prototype', href: 'https://quiescenttest.netlify.app/signin' }, { label: 'GitHub', href: 'https://github.com/quiescent-app/quiescent' }],
+      links: [{ label: 'Full story', href: '#/story/quiescent', internal: true }, { label: 'Clickable prototype', href: 'https://claude.ai/artifact/P32gWPKqokRMp4arhDeCzH' }, { label: 'GitHub', href: 'https://github.com/quiescent-app/quiescent' }],
     },
     {
       id: 'shop', tab: 'product', name: "'Mai' Memoirs", poster: 'shop',
