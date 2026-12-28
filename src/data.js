@@ -1,5 +1,5 @@
 /* Every word on the site lives here. Edit copy in this file only; layout files never need touching for copy changes.
-   Facts come from Tam_Mai_PM_Resume.pdf (the PM resume, December 2026). Quiescent is pre-launch: no launch or usage numbers,
+   Facts come from Tam_Mai_PM_Resume.pdf (the PM resume, December 2026). Quiescent is live at quiescent.app, with no usage numbers yet,
    discovery was co-led, and the AI assistant is planned, not live. */
 
 export const LINKS = {
@@ -66,9 +66,9 @@ export const FEATURED = {
   readSuffix: 'min read',
   stories: [
     {
-      id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Pre-launch · MVP coming soon',
+      id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Live at quiescent.app',
       title: 'Building a reading app from zero to one',
-      dek: 'Three months as the Technical Product Manager on Quiescent, a pre-launch reading app built by a team of nine across design, product, engineering, and a sponsor.',
+      dek: 'Three months as the Technical Product Manager on Quiescent, a reading app built by a team of nine across design, product, engineering, and a sponsor.',
       period: 'Sep 2026 – Present',
       meta: 'Technical Product Manager · Quiescent · Team of 9',
       excerpt: 'I owned product research, scoping, specs, and engineering execution. We killed our favorite idea before a single screen was designed, cut the MVP from 18 features to 6, and rebuilt how the team ships.',
@@ -127,18 +127,16 @@ export const FEATURED = {
         { t: 'p', text: 'Within two weeks, pull requests were moving through review as expected, and developers had started pinging reviewers on their own. Along the way I realized a team’s workflow is a product too, with its own users, friction points, and definition of done.' },
         { t: 'h', text: 'Launch readiness' },
         { t: 'p', text: 'The final stretch is about getting Quiescent into readers’ hands safely.' },
-        { t: 'p', text: 'I am leading the Chrome Web Store submission, covering Manifest V3 compliance, least-privilege permissions, a privacy policy, and a consent flow. The invite for a beta cohort of 30 to 50 external testers is ready for the MVP release, coming soon. PDF upload is slotted for the post-launch roadmap.' },
+        { t: 'p', text: 'I am leading the Chrome Web Store submission, covering Manifest V3 compliance, least-privilege permissions, a privacy policy, and a consent flow. The invite for a beta cohort of 30 to 50 external testers is ready, and the MVP is now live at quiescent.app. PDF upload is slotted for the post-launch roadmap.' },
         { t: 'p', text: 'Our North Star is retention: whether readers come back to what they saved.' },
-        // Hidden for now: this embed is the October prototype (Google sign-in). Restore with a current URL.
-        // { t: 'embed', src: 'https://quiescenttest.netlify.app/signin', label: 'quiescenttest.netlify.app' },
-        { t: 'h', text: 'What I learned' },
+            { t: 'h', text: 'What I learned' },
         { t: 'p', text: 'Three months ago, TPM was a title I was still growing into. Now I know what sits under it: building the roadmap one step at a time, making decisions with data, working across functions to hit the deadlines we agreed on, spotting blockers early and resolving them quickly, and staying close to what customers need most.' },
         { t: 'p', text: 'None of it was easy. The skill I value most is adapting when things change: I killed the streak, took the spec to v2, and rebuilt how the team ships.' },
         { t: 'p', text: 'If your team is building something people should come back to, I’d love to talk: tammaingocphuong@gmail.com.' },
       ],
       links: [
         { label: 'GitHub', href: 'https://github.com/quiescent-app/quiescent' },
-        { label: 'Clickable prototype', href: 'https://claude.ai/artifact/P32gWPKqokRMp4arhDeCzH' },
+        { label: 'Live app', href: 'https://quiescent.app/' },
         { label: 'Design handoff', href: 'https://claude.ai/artifact/2y7j5FKa7k8EyKL1L5djg5' },
       ],
     },
@@ -313,8 +311,8 @@ export const EXPERIENCE = {
         'Benchmarked 8 LLMs on cost, latency and risk for a planned AI assistant, with a daily usage cap and API key security rules',
         'Leading the Chrome Web Store submission (Manifest V3, least-privilege permissions, privacy policy, consent flow) and a beta of 30 to 50 testers',
       ],
-      impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Team of 9, MVP coming soon'],
-      links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Clickable prototype', href: 'https://claude.ai/artifact/P32gWPKqokRMp4arhDeCzH' }],
+      impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Team of 9, MVP live'],
+      links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Live app', href: 'https://quiescent.app/' }],
     },
     {
       id: 'micron', company: 'Micron Technology', role: 'Technical Product Manager Intern', dates: 'May – Aug 2026',
@@ -401,7 +399,7 @@ export const PROJECTS = {
       artifacts: ['Clickable prototype of the sign-in and save flow', 'PRDs and the MVP backlog', 'Interview synthesis', 'LLM evaluation matrix'],
       tools: ['Chrome Extensions (Manifest V3)', 'React + Vite', 'Neon Postgres', 'Netlify', 'Claude', 'User interviews', 'Competitive analysis'],
       results: ['Killed the streak concept in discovery, before any build', 'Scope cut from 18 features to 6', 'AI cost projected under $5/month at 100 users', 'Staging and production environments set up for beta'],
-      links: [{ label: 'Full story', href: '#/story/quiescent', internal: true }, { label: 'Clickable prototype', href: 'https://claude.ai/artifact/P32gWPKqokRMp4arhDeCzH' }, { label: 'GitHub', href: 'https://github.com/quiescent-app/quiescent' }],
+      links: [{ label: 'Full story', href: '#/story/quiescent', internal: true }, { label: 'Live app', href: 'https://quiescent.app/' }, { label: 'GitHub', href: 'https://github.com/quiescent-app/quiescent' }],
     },
     {
       id: 'shop', tab: 'product', name: "'Mai' Memoirs", poster: 'shop',
