@@ -68,7 +68,7 @@ export const FEATURED = {
     {
       id: 'quiescent', kicker: 'Product', cover: 'quiescent', status: 'Live at quiescent.app',
       title: 'Building a reading app from zero to one',
-      dek: 'Three months as the Technical Product Manager on Quiescent, a reading app built by a team of nine across design, product, engineering, and a sponsor.',
+      dek: 'Three months as the Technical Product Manager on Quiescent, a live reading app built by a team of nine across design, product, engineering, and a sponsor.',
       period: 'Sep 2026 – Present',
       meta: 'Technical Product Manager · Quiescent · Team of 9',
       excerpt: 'I owned product research, scoping, specs, and engineering execution. We killed our favorite idea before a single screen was designed, cut the MVP from 18 features to 6, and rebuilt how the team ships.',
@@ -311,7 +311,7 @@ export const EXPERIENCE = {
         'Benchmarked 8 LLMs on cost, latency and risk for a planned AI assistant, with a daily usage cap and API key security rules',
         'Leading the Chrome Web Store submission (Manifest V3, least-privilege permissions, privacy policy, consent flow) and a beta of 30 to 50 testers',
       ],
-      impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Team of 9, MVP live'],
+      impact: ['Streak concept killed before any screen was built', '95% save success target', '~$0.0005 per query, under $5/month at 100 users', 'Live reading app, built by a team of 9'],
       links: [{ label: 'Full story', href: '#/story/quiescent' }, { label: 'Live app', href: 'https://quiescent.app/' }],
     },
     {
@@ -388,7 +388,7 @@ export const PROJECTS = {
   projects: [
     {
       id: 'quiescent', tab: 'product', name: 'Quiescent', poster: 'quiescent',
-      line: 'A Chrome extension that helps readers save, revisit, and remember what they read.', dates: 'September 2026 – Present',
+      line: 'A live reading app (web + Chrome extension) that helps readers save, revisit, and remember what they read.', dates: 'September 2026 – Present',
       problem: 'Readers save far more than they ever reopen. Highlights and links scatter across tabs, PDFs, and note apps. The job to be done: help me remember what mattered.',
       contribution: [
         'Co-led discovery: 18 user interviews and a 5-tool competitive teardown, synthesized into the core user problem',
